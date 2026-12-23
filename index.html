@@ -155,7 +155,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--fill);padding:1px 
 .kb-chev{color:#98989E;flex-shrink:0}
 
 /* bottom tab bar */
-.tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px 34px;background:rgba(248,248,250,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep)}
+.tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px 34px;background:rgba(248,248,250,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep)}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:12px;font-size:var(--fs-12);font-weight:500;color:var(--muted);transition:color .15s var(--ease)}
 .tab.active{color:var(--blue);font-weight:600}
 .tab-ico{position:relative;display:flex}
@@ -337,6 +337,78 @@ pre.code{font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;backgro
 .k-section li{position:relative;padding-left:16px;font-size:var(--fs-15);line-height:1.65;color:var(--label);word-break:break-word}
 .k-section li::before{content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
 .k-section li code{font-size:var(--fs-13)}
+
+/* big questions / code lab */
+.big-banner{margin-top:12px}
+.big-hero{padding:16px;display:flex;flex-direction:column;gap:10px}
+.big-hero-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.big-hero-top span{font-size:var(--fs-13);color:var(--muted)}
+.big-hero-top b{font-size:var(--fs-22);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2}
+.big-hero-top b small{font-size:var(--fs-13);font-weight:500;color:var(--muted)}
+.big-hero-note{font-size:var(--fs-13);line-height:1.55;color:var(--muted)}
+.big-badge{font-size:var(--fs-12);font-weight:600;padding:4px 9px;border-radius:999px;background:var(--green-soft);color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.big-badge.todo{background:var(--fill);color:var(--muted)}
+.big-top{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.big-top-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.big-top-sub{font-size:var(--fs-13);color:var(--muted);line-height:1.4}
+.big-top-main b{font-size:var(--fs-17);font-weight:600;letter-spacing:-.01em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big-pts{font-size:var(--fs-13);font-weight:600;color:var(--blue);background:var(--blue-soft);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.big-desc{padding:16px}
+.big-desc .q-meta{margin-bottom:8px}
+.big-text{font-size:var(--fs-15);line-height:1.7;color:var(--label);word-break:break-word}
+.big-io{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#F7F7FA;font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;color:var(--label);white-space:pre-wrap;word-break:break-word}
+.big-tip{margin-top:10px;font-size:var(--fs-13);line-height:1.6;color:var(--muted)}
+.big-rubric{margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep)}
+.big-rubric-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.big-rubric-chip{font-size:var(--fs-12);font-weight:500;line-height:1.45;color:var(--label);background:var(--fill);border-radius:999px;padding:4px 9px}
+.big-editor{margin-top:14px;overflow:hidden;background:#1C1C1E;border-radius:18px;box-shadow:var(--shadow-card)}
+.editor-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px 8px;color:#A1A1AA;font-size:var(--fs-12);border-bottom:1px solid rgba(255,255,255,.08)}
+.editor-file{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:600;color:#D4D4D8}
+.editor-dot{width:8px;height:8px;border-radius:50%;background:#30D158;display:inline-block}
+.env-badge{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:500}
+.env-badge.loading{color:#FFD60A}
+.env-badge.error{color:#FF6961}
+.env-badge.ready{color:#30D158}
+.code-area{display:block;width:100%;min-height:220px;height:260px;resize:vertical;border:0;outline:0;background:transparent;color:#F5F5F7;font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;padding:12px 14px;tab-size:4;white-space:pre;overflow:auto;-webkit-text-size-adjust:100%}
+.code-area:focus{box-shadow:inset 0 0 0 2px rgba(10,132,255,.7)}
+.editor-tools{display:flex;gap:8px;margin-top:12px}
+.editor-tools .btn{flex:1;min-width:0;padding:0 8px}
+.big-stdin{margin-top:12px}
+.big-stdin summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--fill);font-size:var(--fs-13);font-weight:500;color:var(--muted);cursor:pointer}
+.big-stdin summary::-webkit-details-marker{display:none}
+.big-stdin[open] summary{border-radius:12px 12px 0 0}
+.big-stdin .stdin-area{border-radius:0 0 12px 12px}
+.stdin-area{display:block;width:100%;min-height:64px;border:1px solid var(--sep);background:#F7F7FA;padding:10px 12px;font-family:var(--mono);font-size:var(--fs-13);line-height:1.55;color:var(--label);resize:vertical;outline:0}
+.stdin-area:focus{border-color:var(--blue);background:#fff}
+.big-out-card{margin-top:16px;padding:16px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow-card);border:.5px solid rgba(60,60,67,.05)}
+.big-out-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.big-out-head h3{font-size:var(--fs-17);font-weight:600;letter-spacing:-.01em}
+.big-out-tag{font-size:var(--fs-12);font-weight:600;color:var(--muted);white-space:nowrap}
+.out-pre{margin:0;padding:12px;border-radius:12px;background:#1C1C1E;color:#F5F5F7;font-family:var(--mono);font-size:var(--fs-13);line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
+.out-error{margin-top:4px;padding:10px 12px;border-radius:12px;background:var(--red-soft);color:var(--red);font-size:var(--fs-13);line-height:1.55;font-family:var(--mono);white-space:pre-wrap;word-break:break-word}
+.out-empty{font-size:var(--fs-13);color:var(--muted);padding:4px 0 8px}
+.big-out-card .fb-label{margin-top:10px}
+.big-out-card .fb-label:first-of-type{margin-top:0}
+.big-score-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.big-score-head b{font-size:var(--fs-22);font-weight:700;letter-spacing:-.01em;line-height:1.2;font-variant-numeric:tabular-nums}
+.big-score-head b.good{color:var(--green)}
+.big-score-head b small{font-size:var(--fs-13);font-weight:500;color:var(--muted)}
+.point-list{display:flex;flex-direction:column;margin-top:10px}
+.point-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:.5px solid var(--sep)}
+.point-row:first-child{border-top:0;padding-top:4px}
+.point-ico{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.point-ico.ok{background:var(--green-soft);color:var(--green)}
+.point-ico.no{background:var(--red-soft);color:var(--red)}
+.point-main{flex:1;min-width:0}
+.point-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:var(--fs-15);font-weight:500;line-height:1.45}
+.point-pts{font-size:var(--fs-13);font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.point-row.ok .point-pts{color:var(--green)}
+.point-detail{margin-top:3px;font-size:var(--fs-13);line-height:1.55;color:var(--muted);word-break:break-word}
+.big-solution{margin-top:12px}
+.big-solution pre.code{margin:8px 0 0}
+.big-loading{display:flex;align-items:center;gap:10px;font-size:var(--fs-15);font-weight:500;color:var(--label);padding:4px 0}
+.spinner{width:18px;height:18px;border-radius:50%;border:2px solid var(--fill);border-top-color:var(--blue);animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* empty state */
 .empty{padding:28px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}
@@ -804,6 +876,127 @@ const KNOWLEDGE = [
 ];
 
 'use strict';
+/* ---------- 编程大题：基础题 + 得分点规则 ---------- */
+var BIG = [
+  {
+    id: 'big1',
+    ch: 3,
+    title: '成绩等级判定',
+    pts: 10,
+    tags: ['分支'],
+    desc: '输入一个 0～100 的整数成绩，按下面的规则输出对应等级：`90` 及以上输出 `A`，`80～89` 输出 `B`，`70～79` 输出 `C`，`60～69` 输出 `D`，`60` 以下输出 `E`。',
+    io: '输入：一个整数 score（0～100）\n输出：一个大写字母（A～E）',
+    tip: '用 `input()` 读入成绩并转换成整数；`input()` 里不要写提示文字，输出只保留等级字母。',
+    starter: '# 请读入成绩并按 90/80/70/60 划分等级\n',
+    scoring: [
+      { label: '能读入并转换成绩', pts: 2, kind: 'regex', pattern: 'int\\s*\\(\\s*input\\s*\\(', hint: '用 int(input()) 读取整数' },
+      { label: '使用 if/elif 多分支', pts: 2, kind: 'regex', pattern: '\\belif\\b', hint: '用 if/elif/else 划分等级区间' },
+      { label: '90 分边界（90 → A）', pts: 2, kind: 'test', input: '90', expected: 'A' },
+      { label: '中间区间（75 → C）', pts: 2, kind: 'test', input: '75', expected: 'C' },
+      { label: '最低区间（59 → E）', pts: 2, kind: 'test', input: '59', expected: 'E' }
+    ],
+    solution: 'score = int(input())\nif score >= 90:\n    print("A")\nelif score >= 80:\n    print("B")\nelif score >= 70:\n    print("C")\nelif score >= 60:\n    print("D")\nelse:\n    print("E")\n'
+  },
+  {
+    id: 'big2',
+    ch: 3,
+    title: '偶数之和',
+    pts: 10,
+    tags: ['循环', '累加'],
+    desc: '输入一个正整数 `n`，输出 `1` 到 `n`（包含 `n`）中所有偶数的和。例如 `n = 10` 时，偶数和为 `2 + 4 + 6 + 8 + 10 = 30`。',
+    io: '输入：一个正整数 n\n输出：1～n 中所有偶数的和',
+    tip: '可以用循环遍历，也可以让 `range` 从 2 开始、步长为 2。',
+    starter: '# 请计算 1～n 中所有偶数的和并输出\n',
+    scoring: [
+      { label: '使用循环结构', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '用 for 或 while 循环求和' },
+      { label: '判断偶数或使用步长 2', pts: 2, kind: 'regex', pattern: '%\\s*2|,\\s*2\\s*\\)', hint: '用 i % 2 == 0 判断偶数，或 range(..., 2)' },
+      { label: 'n = 10 输出 30', pts: 2, kind: 'test', input: '10', expected: '30' },
+      { label: 'n = 1 输出 0', pts: 2, kind: 'test', input: '1', expected: '0' },
+      { label: 'n = 100 输出 2550', pts: 2, kind: 'test', input: '100', expected: '2550' }
+    ],
+    solution: 'n = int(input())\ntotal = 0\nfor i in range(2, n + 1, 2):\n    total += i\nprint(total)\n'
+  },
+  {
+    id: 'big3',
+    ch: 5,
+    title: '素数判断函数',
+    pts: 12,
+    tags: ['函数', '循环'],
+    desc: '编写函数 `is_prime(n)`，判断正整数 `n` 是否为素数并返回 `True` 或 `False`。再读入一个正整数，输出 `是素数` 或 `不是素数`。（`1` 不是素数，`2` 是素数。）',
+    io: '输入：一个正整数 n\n输出：是素数 或 不是素数',
+    tip: '素数只能被 1 和它本身整除；可以枚举 2 到 n 的平方根。',
+    starter: '# 请定义 is_prime(n) 函数，再读入 n 判断并输出结果\n',
+    scoring: [
+      { label: '定义 is_prime(n) 函数', pts: 2, kind: 'regex', pattern: 'def\\s+is_prime\\s*\\(', hint: '定义 def is_prime(n):' },
+      { label: '函数使用 return 返回结果', pts: 2, kind: 'regex', pattern: '\\breturn\\b', hint: '在函数中用 return 返回 True/False' },
+      { label: '7 → 是素数', pts: 2, kind: 'test', input: '7', expected: '是素数' },
+      { label: '9 → 不是素数', pts: 2, kind: 'test', input: '9', expected: '不是素数' },
+      { label: '2 → 是素数', pts: 2, kind: 'test', input: '2', expected: '是素数' },
+      { label: '1 → 不是素数', pts: 2, kind: 'test', input: '1', expected: '不是素数' }
+    ],
+    solution: 'def is_prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n\nn = int(input())\nif is_prime(n):\n    print("是素数")\nelse:\n    print("不是素数")\n'
+  },
+  {
+    id: 'big4',
+    ch: 4,
+    title: '字符频次统计',
+    pts: 10,
+    tags: ['字典', '循环'],
+    desc: '输入一行字符串（不含空格），按字符第一次出现的顺序统计每个字符出现的次数，每行输出 `字符:次数`。例如输入 `abaca`，输出三行：`a:3`、`b:1`、`c:1`。',
+    io: '输入：一行字符串，例如 abaca\n输出：每行“字符:次数”，按字符首次出现顺序',
+    tip: '字典的键是字符、值是次数；按字符遍历原字符串，正好保持第一次出现的顺序。',
+    starter: '# 请统计字符串 s 中每个字符出现的次数，按首次出现顺序输出\ns = input().strip()\n',
+    scoring: [
+      { label: '使用字典统计', pts: 2, kind: 'regex', pattern: '=\\s*\\{\\s*\\}|\\bdict\\s*\\(|\\.get\\s*\\(', hint: '用空字典 {} 或 dict() 存字符次数' },
+      { label: '使用循环遍历字符', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '用 for 循环遍历字符串' },
+      { label: '输入 abaca 时输出正确', pts: 2, kind: 'test', input: 'abaca', expected: 'a:3\nb:1\nc:1' },
+      { label: '输入 hello 时输出正确', pts: 2, kind: 'test', input: 'hello', expected: 'h:1\ne:1\nl:2\no:1' },
+      { label: '输入 aaa 时输出正确', pts: 2, kind: 'test', input: 'aaa', expected: 'a:3' }
+    ],
+    solution: 's = input().strip()\ncount = {}\nfor ch in s:\n    count[ch] = count.get(ch, 0) + 1\nfor ch in count:\n    print(f"{ch}:{count[ch]}")\n'
+  },
+  {
+    id: 'big5',
+    ch: 4,
+    title: '列表去重与排序',
+    pts: 10,
+    tags: ['列表', '排序'],
+    desc: '输入一行以空格分隔的整数，去掉重复的数字，并把剩下的数字按从小到大排序后输出（数字之间用一个空格隔开）。',
+    io: '输入：一行整数，例如 `3 1 2 3 1`\n输出：去重并升序后的结果，例如 `1 2 3`',
+    tip: '先拆分并转成整数；集合可以去重，`sorted()` 可以排序。',
+    starter: '# 请读入一行整数，去重并升序输出\n',
+    scoring: [
+      { label: '拆分输入的整数', pts: 2, kind: 'regex', pattern: 'split\\s*\\(', hint: '用 input().split() 拆分一行输入' },
+      { label: '使用 set 或排序函数', pts: 2, kind: 'regex', pattern: '\\bset\\s*\\(|\\bsorted\\s*\\(|\\.sort\\s*\\(', hint: '用 set() 去重或 sorted()/sort() 排序' },
+      { label: '输入 3 1 2 3 1 时输出正确', pts: 2, kind: 'test', input: '3 1 2 3 1', expected: '1 2 3' },
+      { label: '输入 5 5 5 时输出正确', pts: 2, kind: 'test', input: '5 5 5', expected: '5' },
+      { label: '输入 -1 4 -1 0 时输出正确', pts: 2, kind: 'test', input: '-1 4 -1 0', expected: '-1 0 4' }
+    ],
+    solution: 'nums = list(map(int, input().split()))\nresult = sorted(set(nums))\nprint(" ".join(map(str, result)))\n'
+  },
+  {
+    id: 'big6',
+    ch: 5,
+    title: '阶乘函数与组合数',
+    pts: 12,
+    tags: ['函数', '调用'],
+    desc: '编写函数 `fact(n)` 计算 `n` 的阶乘（`n ≥ 0`），用它计算组合数 `C(n, m) = n! / (m!(n−m)!)`。输入两个整数 `n` 和 `m`（`0 ≤ m ≤ n`），输出组合数的值。',
+    io: '输入：两个整数 n m，例如 `5 2`\n输出：组合数 C(n, m)，例如 `10`',
+    tip: '阶乘可以用循环也可以递归；组合数可用 `fact(n) // (fact(m) * fact(n - m))` 计算。',
+    starter: '# 请定义 fact(n) 函数，再计算组合数 C(n, m) 并输出\nn, m = map(int, input().split())\n',
+    scoring: [
+      { label: '定义 fact(n) 函数', pts: 2, kind: 'regex', pattern: 'def\\s+fact\\s*\\(', hint: '定义 def fact(n):' },
+      { label: '用循环或递归计算阶乘', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b|fact\\s*\\(\\s*\\w+\\s*-\\s*1\\s*\\)', hint: '用循环累乘，或递归调用 fact(n - 1)' },
+      { label: '用 fact 计算组合数', pts: 2, kind: 'regex', pattern: 'fact\\s*\\([^)]*\\)\\s*(//|/|\\*)', hint: '使用 fact 的返回值来计算组合数' },
+      { label: '输入 5 2 时输出 10', pts: 2, kind: 'test', input: '5 2', expected: '10' },
+      { label: '输入 0 0 时输出 1', pts: 2, kind: 'test', input: '0 0', expected: '1' },
+      { label: '输入 10 3 时输出 120', pts: 2, kind: 'test', input: '10 3', expected: '120' }
+    ],
+    solution: 'def fact(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n\nn, m = map(int, input().split())\nprint(fact(n) // (fact(m) * fact(n - m)))\n'
+  }
+];
+
+'use strict';
 
 var CH_META = {
   1: {name:'绪论', desc:'历史 · 特点 · 运行方式'},
@@ -816,9 +1009,12 @@ var CH_ORDER = [1, 2, 3, 4, 5];
 var LETTERS = 'ABCD';
 var BY_ID = {};
 BANK.forEach(function (q) { BY_ID[q.id] = q; });
+var BIG_BY_ID = {};
+BIG.forEach(function (q) { BIG_BY_ID[q.id] = q; });
 
 var K_WRONG = 'pyrev.wrong';
 var K_REPORT = 'pyrev.reports';
+var K_BIG = 'pyrev.big';
 
 var P = {
   play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
@@ -837,7 +1033,8 @@ var P = {
   redo: '<path d="M20 9A8 8 0 1 0 20 15"/><path d="M20 4v5h-5"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/>',
-  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'
 };
 
 function ic(name, size) {
@@ -965,6 +1162,18 @@ var toastTid = null;
 var notesQuery = '';
 var notesCh = 0;
 var openKnow = {};
+var _bigCache = null;
+var bigCur = null;
+var bigStdin = '';
+var bigEnv = 'idle';
+var bigEnvVer = '';
+var bigBusy = false;
+var bigOut = null;
+var bigTask = null;
+var bigWorker = null;
+var bigReqNo = 0;
+var bigActiveReq = 0;
+var bigTimer = null;
 
 var FOOT = '<p class="foot-note">题库依据课堂课件整理 · 选项每次随机打乱<br>练习记录只保存在本机浏览器</p>';
 
@@ -1005,6 +1214,7 @@ function tabbar() {
   var w = wrongList().filter(function (x) { return BY_ID[x.id]; }).length;
   return '<nav class="tabbar" aria-label="主导航">' +
     tabBtn('home', 'play', '练习') +
+    tabBtn('big', 'code', '大题') +
     tabBtn('wrong', 'flag', '错题', w > 0 ? w : '') +
     tabBtn('report', 'chart', '报告') +
     tabBtn('notes', 'book', '知识点') +
@@ -1062,7 +1272,7 @@ function renderHome() {
   return '<header class="page-head">' +
       '<div class="head-topline"><span class="eyebrow">PYTHON · 期末复习</span><span class="pill">第 1–5 章</span></div>' +
       '<h1 class="large-title">今天也来<br>过几道题</h1>' +
-      '<p class="page-desc">题库来自课堂课件，概念、读代码、写结果都有。答错的题自动收进错题本，重做答对就会移出。</p>' +
+      '<p class="page-desc">选择、读代码、写结果，还有能在线运行的编程大题。答错自动收进错题本，重做答对自动移出。</p>' +
     '</header>' +
     hero +
     '<section class="section">' +
@@ -1073,6 +1283,11 @@ function renderHome() {
         quickBtn('exam', 'clock', 'tone-blue', '综合小测', '10 题 · 限时 10 分钟') +
         quickBtn('all', 'layers', 'tone-teal', '全部 77 题', '完整过一遍题库') +
       '</div>' +
+      '<button type="button" class="card know-banner big-banner" data-act="tab" data-tab="big">' +
+        '<span class="tile tone-blue">' + ic('code', 22) + '</span>' +
+        '<span class="kb-main"><b>编程大题</b><span>' + BIG.length + ' 道基础题 · 在线运行 · 得分点判分</span></span>' +
+        '<span class="kb-chev">' + ic('chev', 20) + '</span>' +
+      '</button>' +
     '</section>' +
     '<section class="section">' +
       '<div class="section-head"><h2 class="section-title">按章节练习</h2><span class="section-note">选项随机打乱</span></div>' +
@@ -1228,6 +1443,7 @@ function renderReport() {
   var ws = wrongList().filter(function (x) { return BY_ID[x.id]; }).length;
   var ov = overallStats();
   var cs = chapterStats();
+  var bs = bigSummary();
 
   var stats = '<div class="rep-grid">' +
     statCard('tone-blue', 'redo', reports.length, '练习次数') +
@@ -1274,7 +1490,18 @@ function renderReport() {
         '<button type="button" class="btn soft sm" data-act="tab" data-tab="home">去练一组</button>' +
       '</section>';
 
-  var danger = (reports.length || ws)
+  var bigCard = '<section class="card pad section">' +
+      '<div class="card-head"><h3>编程大题</h3><span class="section-note">最佳成绩</span></div>' +
+      '<div class="rep-row first">' +
+        '<div class="rep-row-main">' +
+          '<div class="rep-row-title">已答 ' + bs.attempted + ' / ' + bs.count + ' 道 · 满分 ' + bs.done + ' 道</div>' +
+          '<div class="rep-row-time">每题取历次提交的最高分</div>' +
+        '</div>' +
+        '<span class="score-pill">' + bs.bestSum + ' / ' + bs.total + ' 分</span>' +
+      '</div>' +
+    '</section>';
+
+  var danger = (reports.length || ws || bs.attempted)
     ? '<div class="danger-zone"><button type="button" class="btn danger-ghost sm" data-act="clear-report">清空学习记录</button></div>'
     : '';
 
@@ -1283,7 +1510,426 @@ function renderReport() {
       '<h1 class="large-title">数据不会骗人</h1>' +
       '<p class="page-desc">练习次数、平均正确率和章节掌握情况都来自本机的做题记录。</p>' +
     '</header>' +
-    stats + chapterCard + recentCard + danger + FOOT;
+    stats + chapterCard + recentCard + bigCard + danger + FOOT;
+}
+
+/* ---------- big questions: store ---------- */
+function getBigStore() {
+  if (!_bigCache) {
+    var s = loadLS(K_BIG, null);
+    _bigCache = (s && typeof s === 'object') ? s : {};
+    if (!_bigCache.best || typeof _bigCache.best !== 'object' || Array.isArray(_bigCache.best)) _bigCache.best = {};
+    if (!_bigCache.code || typeof _bigCache.code !== 'object' || Array.isArray(_bigCache.code)) _bigCache.code = {};
+  }
+  return _bigCache;
+}
+function getBigCode(id) {
+  var q = BIG_BY_ID[id];
+  var s = getBigStore();
+  return typeof s.code[id] === 'string' ? s.code[id] : (q ? q.starter : '');
+}
+function saveBigCode(id, code) {
+  var s = getBigStore();
+  s.code[id] = code;
+  saveLS(K_BIG, s);
+}
+function getBigBest(id) {
+  var s = getBigStore();
+  return typeof s.best[id] === 'number' ? s.best[id] : null;
+}
+function setBigBest(id, score) {
+  var s = getBigStore();
+  s.best[id] = score;
+  saveLS(K_BIG, s);
+}
+function bigSummary() {
+  var s = getBigStore();
+  var total = 0, bestSum = 0, attempted = 0, done = 0;
+  BIG.forEach(function (q) {
+    total += q.pts;
+    if (typeof s.best[q.id] === 'number') {
+      attempted++;
+      bestSum += s.best[q.id];
+      if (s.best[q.id] >= q.pts) done++;
+    }
+  });
+  return { total: total, bestSum: bestSum, attempted: attempted, done: done, count: BIG.length };
+}
+function bigEnvLabel() {
+  if (bigEnv === 'ready') return 'Python 已就绪';
+  if (bigEnv === 'loading') return '环境加载中…';
+  if (bigEnv === 'error') return '环境加载失败';
+  return '环境未启动';
+}
+function stripCode(code) {
+  return String(code || '').replace(/#[^\n]*/g, '');
+}
+function normOut(s) {
+  return String(s == null ? '' : s).replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').trim();
+}
+
+/* ---------- big questions: Python worker ---------- */
+function bigWorkerMain() {
+  var pyodide = null;
+  var bases = [
+    'https://fastly.jsdelivr.net/pyodide/v0.27.2/full/',
+    'https://gcore.jsdelivr.net/pyodide/v0.27.2/full/',
+    'https://cdn.jsdelivr.net/pyodide/v0.27.2/full/'
+  ];
+  var helper = [
+    'import io, sys, builtins, traceback, json',
+    'def _pyrev_run():',
+    '    src = _user_code',
+    '    data = _stdin_text or ""',
+    '    buf = io.StringIO()',
+    '    errbuf = io.StringIO()',
+    '    old_stdin, old_stdout, old_stderr = sys.stdin, sys.stdout, sys.stderr',
+    '    ns = {"__name__": "__main__", "__builtins__": builtins}',
+    '    sys.stdin = io.StringIO(data + "\\n" if data and not data.endswith("\\n") else data)',
+    '    sys.stdout = buf',
+    '    sys.stderr = errbuf',
+    '    error = ""',
+    '    try:',
+    '        exec(compile(src, "<user>", "exec"), ns, ns)',
+    '    except SystemExit as e:',
+    '        if e.code not in (None, 0):',
+    '            error = "SystemExit: " + str(e.code)',
+    '    except BaseException:',
+    '        tb = traceback.format_exc().strip().splitlines()',
+    '        error = tb[-1] if tb else "运行出错"',
+    '    finally:',
+    '        sys.stdin, sys.stdout, sys.stderr = old_stdin, old_stdout, old_stderr',
+    '    return json.dumps({"stdout": buf.getvalue(), "error": error})'
+  ].join('\n');
+  async function boot() {
+    var lastErr = null;
+    for (var i = 0; i < bases.length; i++) {
+      try {
+        importScripts(bases[i] + 'pyodide.js');
+        pyodide = await loadPyodide({ indexURL: bases[i] });
+        await pyodide.runPythonAsync(helper);
+        return;
+      } catch (e) {
+        lastErr = e;
+        pyodide = null;
+      }
+    }
+    throw lastErr || new Error('Python 运行环境加载失败');
+  }
+  self.onmessage = async function (ev) {
+    var msg = ev.data || {};
+    if (msg.type === 'init') {
+      if (pyodide) { self.postMessage({ type: 'ready', version: pyodide.version }); return; }
+      try {
+        await boot();
+        self.postMessage({ type: 'ready', version: pyodide.version });
+      } catch (e) {
+        self.postMessage({ type: 'init-error', error: String((e && e.message) || e) });
+      }
+    } else if (msg.type === 'run') {
+      var out = [];
+      if (!pyodide) {
+        self.postMessage({ type: 'result', id: msg.id, results: msg.tests.map(function () { return { stdout: '', error: 'Python 运行环境尚未就绪' }; }) });
+        return;
+      }
+      for (var j = 0; j < msg.tests.length; j++) {
+        try {
+          pyodide.globals.set('_user_code', msg.code);
+          pyodide.globals.set('_stdin_text', msg.tests[j].input || '');
+          var raw = pyodide.runPython('_pyrev_run()');
+          out.push(JSON.parse(raw));
+        } catch (e) {
+          out.push({ stdout: '', error: String((e && e.message) || e) });
+        }
+      }
+      self.postMessage({ type: 'result', id: msg.id, results: out });
+    }
+  };
+}
+
+function ensureBigWorker() {
+  if (bigWorker) return bigWorker;
+  try {
+    var src = '(' + bigWorkerMain.toString() + ')();';
+    var blobUrl = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    var w = new Worker(blobUrl);
+    URL.revokeObjectURL(blobUrl);
+    bigWorker = w;
+    bigEnv = 'loading';
+    w.onmessage = onBigWorkerMessage;
+    w.onerror = function (ev) {
+      if (bigWorker === w) bigWorker = null;
+      try { w.terminate(); } catch (e2) {}
+      bigEnv = 'error';
+      bigBusy = false; bigTask = null;
+      if (bigTimer) { clearTimeout(bigTimer); bigTimer = null; }
+      bigOut = { type: 'error', title: 'Python 运行环境出错', msg: (ev && ev.message) || '在线运行环境启动失败，请检查网络后重试。' };
+      render();
+    };
+    w.postMessage({ type: 'init' });
+  } catch (err) {
+    bigWorker = null;
+    bigEnv = 'error';
+    bigBusy = false; bigTask = null;
+    bigOut = { type: 'error', title: '在线运行环境启动失败', msg: String((err && err.message) || err) };
+    render();
+  }
+  return bigWorker;
+}
+
+function onBigWorkerMessage(ev) {
+  var msg = ev.data || {};
+  if (msg.type === 'ready') {
+    bigEnv = 'ready'; bigEnvVer = msg.version || '';
+    if (bigTask && bigBusy && !bigTask.sent) sendBigTask();
+    else if (!bigBusy) render();
+    return;
+  }
+  if (msg.type === 'init-error') {
+    if (bigWorker) { try { bigWorker.terminate(); } catch (e) {} bigWorker = null; }
+    bigEnv = 'error';
+    bigBusy = false; bigTask = null;
+    if (bigTimer) { clearTimeout(bigTimer); bigTimer = null; }
+    bigOut = { type: 'error', title: 'Python 运行环境加载失败', msg: '首次运行需要联网加载 Python 运行环境（约 12 MB），可以检查网络后重试。\n' + (msg.error || '') };
+    render();
+    return;
+  }
+  if (msg.type === 'result') {
+    if (msg.id !== bigActiveReq) return;
+    if (bigTimer) { clearTimeout(bigTimer); bigTimer = null; }
+    handleBigResults(msg.results || []);
+  }
+}
+
+function sendBigTask() {
+  if (!bigWorker || !bigTask) return;
+  bigTask.sent = true;
+  bigActiveReq = ++bigReqNo;
+  var id = bigActiveReq;
+  var tests = bigTask.tests.map(function (t) { return { input: t.input || '' }; });
+  bigWorker.postMessage({ type: 'run', id: id, code: bigTask.code, tests: tests });
+  if (bigTimer) clearTimeout(bigTimer);
+  bigTimer = setTimeout(function () { onBigTimeout(id); }, bigTask.kind === 'judge' ? 12000 : 6000);
+}
+
+function onBigTimeout(id) {
+  if (id !== bigActiveReq || !bigBusy) return;
+  if (bigWorker) { try { bigWorker.terminate(); } catch (e) {} bigWorker = null; }
+  bigEnv = 'idle'; bigEnvVer = '';
+  if (bigTimer) { clearTimeout(bigTimer); bigTimer = null; }
+  var wasJudge = bigTask && bigTask.kind === 'judge';
+  bigBusy = false; bigTask = null;
+  bigOut = { type: 'error', title: '运行超时', msg: '代码运行超过 ' + (wasJudge ? '12' : '6') + ' 秒，可能有死循环或一直在等待输入。已停止本次' + (wasJudge ? '判分' : '运行') + '，检查循环条件和 input() 后重试。' };
+  render();
+  showToast('运行超时，已停止');
+}
+
+function startBig(kind) {
+  if (bigBusy) return;
+  var q = BIG_BY_ID[bigCur];
+  if (!q) return;
+  var code = getBigCode(q.id);
+  if (!String(code).trim()) { showToast('先写点代码再运行'); return; }
+  var task;
+  if (kind === 'run') {
+    task = { kind: 'run', qid: q.id, code: code, tests: [{ input: bigStdin || '' }], stdin: bigStdin || '', regs: [] };
+  } else {
+    var tests = [], regs = [];
+    q.scoring.forEach(function (sp, i) {
+      if (sp.kind === 'regex') {
+        var ok = false;
+        try { ok = new RegExp(sp.pattern).test(stripCode(code)); } catch (e) { ok = false; }
+        regs.push({ idx: i, ok: ok });
+      } else if (sp.kind === 'test') {
+        tests.push({ input: sp.input || '', idx: i });
+      }
+    });
+    task = { kind: 'judge', qid: q.id, code: code, tests: tests, regs: regs, stdin: '' };
+  }
+  bigTask = task;
+  bigBusy = true;
+  bigOut = { type: 'pending', kind: kind };
+  render();
+  if (bigEnv === 'ready' && bigWorker) sendBigTask();
+  else ensureBigWorker();
+}
+
+function handleBigResults(results) {
+  var task = bigTask;
+  var q = task && BIG_BY_ID[task.qid];
+  if (!task || !q) { bigBusy = false; bigTask = null; render(); return; }
+  if (task.kind === 'run') {
+    var r = results[0] || {};
+    bigOut = { type: 'run', stdin: task.stdin || '', stdout: r.stdout || '', error: r.error || '' };
+  } else {
+    var regMap = {}, testMap = {};
+    (task.regs || []).forEach(function (x) { regMap[x.idx] = x.ok; });
+    (task.tests || []).forEach(function (t, j) { testMap[t.idx] = results[j] || {}; });
+    var pts = [], score = 0, total = 0;
+    q.scoring.forEach(function (sp, i) {
+      total += sp.pts;
+      var ok = false, detail = '', expected = '', got = '', err = '';
+      if (sp.kind === 'regex') {
+        ok = !!regMap[i];
+        detail = ok ? '代码结构符合要求' : (sp.hint ? '代码中未检测到：' + sp.hint : '代码中没有检测到该结构');
+      } else {
+        var r = testMap[i] || {};
+        expected = normOut(sp.expected);
+        got = normOut(r.stdout || '');
+        err = r.error || '';
+        if (err) ok = false;
+        else ok = got === expected;
+      }
+      if (ok) score += sp.pts;
+      pts.push({ label: sp.label, pts: sp.pts, ok: ok, kind: sp.kind, detail: detail, input: sp.input || '', expected: expected, got: got, err: err });
+    });
+    var prev = getBigBest(q.id);
+    var isNew = prev === null || score > prev;
+    var best = prev === null ? score : Math.max(prev, score);
+    if (isNew) setBigBest(q.id, best);
+    bigOut = { type: 'judge', qid: q.id, score: score, total: total, points: pts, best: best, isNewBest: isNew };
+  }
+  bigBusy = false; bigTask = null;
+  render();
+}
+
+/* ---------- big questions: render ---------- */
+function renderBigList() {
+  var sm = bigSummary();
+  var rows = BIG.map(function (q, i) {
+    var b = getBigBest(q.id);
+    var badge = b === null
+      ? '<span class="big-badge todo">未做</span>'
+      : '<span class="big-badge' + (b >= q.pts ? '' : ' todo') + '">' + b + '/' + q.pts + '</span>';
+    return '<button type="button" class="list-row" data-act="big-open" data-id="' + q.id + '">' +
+      '<span class="ch-icon tone-' + q.ch + '">' + (i + 1) + '</span>' +
+      '<span class="row-main"><span class="row-title">' + esc(q.title) + '</span>' +
+      '<span class="row-sub">第 ' + q.ch + ' 章 · ' + q.pts + ' 分 · ' + esc(q.tags.join(' · ')) + '</span></span>' +
+      '<span class="row-right">' + badge + ic('chev', 20) + '</span>' +
+    '</button>';
+  }).join('');
+  return '<header class="page-head">' +
+      '<div class="head-topline"><span class="eyebrow">编程大题</span><span class="pill">' + sm.count + ' 道 · ' + sm.total + ' 分</span></div>' +
+      '<h1 class="large-title">把思路<br>写成代码</h1>' +
+      '<p class="page-desc">基础编程题，支持在线运行。按得分点判分：代码结构和运行结果都能拿分，写错也能看到卡在哪。</p>' +
+    '</header>' +
+    '<section class="card big-hero">' +
+      '<div class="big-hero-top"><span>当前最佳总分</span><b>' + sm.bestSum + '<small> / ' + sm.total + '</small></b></div>' +
+      '<div class="bar"><i style="width:' + (sm.total ? Math.round(sm.bestSum * 100 / sm.total) : 0) + '%"></i></div>' +
+      '<p class="big-hero-note">已完成 ' + sm.done + ' / ' + sm.count + ' 道。首次运行会加载 Python 运行环境（约 12 MB），需要联网，之后会走缓存。</p>' +
+    '</section>' +
+    '<section class="section">' +
+      '<div class="section-head"><h2 class="section-title">基础大题</h2><span class="section-note">点开写代码</span></div>' +
+      '<div class="card list-card">' + rows + '</div>' +
+    '</section>' + FOOT;
+}
+
+function renderBigDetail() {
+  var q = BIG_BY_ID[bigCur];
+  if (!q) { bigCur = null; return renderBigList(); }
+  var code = getBigCode(q.id);
+  var envCls = bigEnv === 'ready' ? 'ready' : (bigEnv === 'loading' ? 'loading' : (bigEnv === 'error' ? 'error' : ''));
+  var rubric = q.scoring.map(function (sp) {
+    return '<span class="big-rubric-chip">' + esc(sp.label) + ' · ' + sp.pts + ' 分</span>';
+  }).join('');
+  var disabled = bigBusy ? ' disabled' : '';
+  return '<div class="big-top">' +
+      '<button type="button" class="icon-btn" data-act="big-back" aria-label="返回编程大题列表"' + disabled + '>' + ic('back', 20) + '</button>' +
+      '<div class="big-top-main"><span class="big-top-sub">第 ' + q.ch + ' 章 · ' + esc(CH_META[q.ch].name) + '</span><b>' + esc(q.title) + '</b></div>' +
+      '<span class="big-pts">' + q.pts + ' 分</span>' +
+    '</div>' +
+    '<section class="card big-desc">' +
+      '<p class="big-text">' + fmt(q.desc) + '</p>' +
+      '<pre class="big-io">' + esc(q.io) + '</pre>' +
+      (q.tip ? '<p class="big-tip">' + fmt(q.tip) + '</p>' : '') +
+      '<div class="big-rubric"><span class="fb-label">得分点</span><div class="big-rubric-list">' + rubric + '</div></div>' +
+    '</section>' +
+    '<section class="big-editor" aria-label="代码编辑器">' +
+      '<div class="editor-bar">' +
+        '<span class="editor-file"><i class="editor-dot"></i>main.py</span>' +
+        '<span class="env-badge ' + envCls + '" id="big-env">' + bigEnvLabel() + '</span>' +
+      '</div>' +
+      '<textarea id="big-code" class="code-area" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python 代码编辑器">' + esc(code) + '</textarea>' +
+    '</section>' +
+    '<div class="editor-tools">' +
+      '<button type="button" class="btn soft sm" data-act="big-reset"' + disabled + '>重置</button>' +
+      '<button type="button" class="btn soft sm" data-act="big-run"' + disabled + '>运行</button>' +
+      '<button type="button" class="btn primary sm" data-act="big-judge"' + disabled + '>提交判分</button>' +
+    '</div>' +
+    '<details class="big-stdin"' + (bigStdin ? ' open' : '') + '>' +
+      '<summary><span>运行时的测试输入（可留空）</span>' + ic('down', 16) + '</summary>' +
+      '<textarea id="big-stdin" class="stdin-area" spellcheck="false" autocomplete="off" placeholder="每行一项，例如：90" aria-label="运行时的标准输入">' + esc(bigStdin) + '</textarea>' +
+    '</details>' +
+    renderBigOut() +
+    FOOT;
+}
+
+function renderBigOut() {
+  var o = bigOut;
+  if (!o) return '';
+  if (o.type === 'pending') {
+    var msg = bigEnv === 'loading'
+      ? '正在加载 Python 运行环境（约 12 MB，首次稍慢）…'
+      : (o.kind === 'judge' ? '正在运行代码并按得分点判分…' : '正在运行代码…');
+    return '<section class="big-out-card" aria-live="polite">' +
+      '<div class="big-loading"><span class="spinner"></span><span>' + msg + '</span></div>' +
+      (bigEnv === 'loading' ? '<p class="big-tip">只需要联网下载这一次，之后会使用浏览器缓存。加载完成后会自动继续。</p>' : '') +
+    '</section>';
+  }
+  if (o.type === 'error') {
+    return '<section class="big-out-card" aria-live="polite">' +
+      '<div class="big-out-head"><h3>' + esc(o.title || '出错了') + '</h3></div>' +
+      '<p class="big-tip">' + esc(o.msg || '').replace(/\n/g, '<br>') + '</p>' +
+    '</section>';
+  }
+  if (o.type === 'run') {
+    var html = '<section class="big-out-card" aria-live="polite">' +
+      '<div class="big-out-head"><h3>运行结果</h3><span class="big-out-tag">' + (o.error ? '有错误' : '运行完成') + '</span></div>';
+    if (o.stdin) html += '<div class="fb-label">输入</div><pre class="out-pre">' + esc(o.stdin) + '</pre>';
+    html += '<div class="fb-label">输出</div>';
+    if (o.stdout) html += '<pre class="out-pre">' + esc(o.stdout) + '</pre>';
+    else html += '<p class="out-empty">（没有输出）</p>';
+    if (o.error) html += '<div class="fb-label">错误信息</div><div class="out-error">' + esc(o.error) + '</div>';
+    return html + '</section>';
+  }
+  if (o.type === 'judge') {
+    var q = BIG_BY_ID[o.qid];
+    var tag = (o.isNewBest && o.score > 0) ? '新的最佳成绩' : '最佳 ' + o.best + ' / ' + o.total + ' 分';
+    var rows = o.points.map(function (p) {
+      var detail = '';
+      if (p.kind === 'regex') {
+        detail = p.detail;
+      } else {
+        var inp = p.input === '' ? '（无输入）' : '「' + p.input + '」';
+        if (p.err) detail = '输入 ' + inp + ' 时运行出错：' + p.err;
+        else if (p.ok) detail = '输入 ' + inp + ' → 输出「' + p.got + '」';
+        else detail = '输入 ' + inp + ' → 期望「' + p.expected + '」，实际' + (p.got ? '「' + p.got + '」' : '（无输出）');
+      }
+      return '<div class="point-row ' + (p.ok ? 'ok' : 'no') + '">' +
+        '<span class="point-ico ' + (p.ok ? 'ok' : 'no') + '">' + ic(p.ok ? 'check' : 'x', 14) + '</span>' +
+        '<div class="point-main">' +
+          '<div class="point-title"><span>' + esc(p.label) + '</span><span class="point-pts">' + (p.ok ? p.pts : 0) + ' / ' + p.pts + ' 分</span></div>' +
+          '<div class="point-detail">' + esc(detail) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    var html2 = '<section class="big-out-card" aria-live="polite">' +
+      '<div class="big-out-head"><h3>判分结果</h3><span class="big-out-tag">' + esc(tag) + '</span></div>' +
+      '<div class="big-score-head"><b class="' + (o.score >= o.total ? 'good' : '') + '">' + o.score + '<small> / ' + o.total + ' 分</small></b></div>' +
+      '<div class="bar"><i style="width:' + (o.total ? Math.round(o.score * 100 / o.total) : 0) + '%"></i></div>' +
+      '<div class="point-list">' + rows + '</div>';
+    if (q) {
+      html2 += '<details class="disclosure big-solution"><summary>查看参考代码 <span class="chev">' + ic('down', 18) + '</span></summary>' +
+        '<pre class="code">' + esc(q.solution) + '</pre></details>';
+    }
+    return html2 + '</section>';
+  }
+  return '';
+}
+
+function renderBig() {
+  if (bigCur) return renderBigDetail();
+  return renderBigList();
 }
 
 /* ---------- shell ---------- */
@@ -1292,6 +1938,7 @@ function renderShell() {
   if (tab === 'wrong') body = renderWrong();
   else if (tab === 'report') body = renderReport();
   else if (tab === 'notes') body = renderNotes();
+  else if (tab === 'big') body = renderBig();
   else body = renderHome();
   return '<main class="page">' + body + tabbar() + '</main>';
 }
@@ -1676,7 +2323,13 @@ function doOk(act) {
   if (act === 'clear-wrong') { writeWrong([]); dialog = null; render(); showToast('错题本已清空'); return; }
   if (act === 'clear-all') {
     writeWrong([]); saveLS(K_REPORT, []);
+    saveLS(K_BIG, { best: {}, code: {} });
+    _bigCache = null; bigOut = null; bigCur = null; bigStdin = '';
     dialog = null; render(); showToast('学习记录已清空'); return;
+  }
+  if (act === 'big-reset-do') {
+    if (bigCur && BIG_BY_ID[bigCur]) { saveBigCode(bigCur, BIG_BY_ID[bigCur].starter); bigOut = null; }
+    dialog = null; render(); return;
   }
   dialog = null; render();
 }
@@ -1691,8 +2344,10 @@ function onClick(e) {
 
   if (act === 'pick') { pickOption(Number(host.dataset.opt)); return; }
   if (act === 'tab') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
     clearTimer(); session = null; sheetOpen = false; dialog = null;
     view = 'home'; tab = host.dataset.tab;
+    if (tab === 'big') { bigCur = null; bigOut = null; bigStdin = ''; }
     render(); window.scrollTo(0, 0); return;
   }
   if (act === 'start') { startSet(host.dataset.set, Number(host.dataset.ch)); return; }
@@ -1727,9 +2382,27 @@ function onClick(e) {
     return;
   }
   if (act === 'clear-report') {
-    ask('清空学习记录？', '练习记录和错题本都会被清空，无法恢复。', '清空', true, 'clear-all');
+    ask('清空学习记录？', '练习记录、编程题成绩与代码、错题本都会被清空，无法恢复。', '清空', true, 'clear-all');
     return;
   }
+  if (act === 'big-open') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+    if (!BIG_BY_ID[host.dataset.id]) return;
+    bigCur = host.dataset.id; bigOut = null; bigStdin = '';
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'big-back') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+    bigCur = null; bigOut = null; bigStdin = '';
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'big-reset') {
+    if (bigBusy) return;
+    ask('重置代码？', '当前代码会恢复为初始模板，已有得分记录不受影响。', '重置', true, 'big-reset-do');
+    return;
+  }
+  if (act === 'big-run') { startBig('run'); return; }
+  if (act === 'big-judge') { startBig('judge'); return; }
   if (act === 'notes-filter') {
     notesCh = Number(host.dataset.ch) || 0;
     refreshNotes();
@@ -1749,9 +2422,38 @@ function onInput(e) {
     notesQuery = e.target.value || '';
     refreshNotes();
   }
+  if (e.target && e.target.id === 'big-code' && bigCur) {
+    saveBigCode(bigCur, e.target.value);
+  }
+  if (e.target && e.target.id === 'big-stdin') {
+    bigStdin = e.target.value;
+  }
 }
 
 function onKey(e) {
+  var t = e.target;
+  if (t && t.id === 'big-code') {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      var s = t.selectionStart, val = t.value;
+      t.setRangeText('    ', s, t.selectionEnd, 'end');
+      if (bigCur) saveBigCode(bigCur, t.value);
+      return;
+    }
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      var pos = t.selectionStart, v = t.value;
+      var lineStart = v.lastIndexOf('\n', pos - 1) + 1;
+      var line = v.slice(lineStart, pos);
+      var indent = (line.match(/^[ \t]*/) || [''])[0];
+      if (/:\s*$/.test(line)) indent += '    ';
+      t.setRangeText('\n' + indent, pos, t.selectionEnd, 'end');
+      if (bigCur) saveBigCode(bigCur, t.value);
+      return;
+    }
+    if (e.key === 'Escape') { t.blur(); return; }
+    return;
+  }
   if (e.key === 'Escape') {
     if (dialog) { dialog = null; render(); }
     else if (sheetOpen) { sheetOpen = false; render(); }
