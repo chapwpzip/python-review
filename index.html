@@ -361,6 +361,18 @@ pre.code{font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;backgro
 .big-rubric{margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep)}
 .big-rubric-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .big-rubric-chip{font-size:var(--fs-12);font-weight:500;line-height:1.45;color:var(--label);background:var(--fill);border-radius:999px;padding:4px 9px}
+.bhint{margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep)}
+.bhint-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhint-title{font-size:var(--fs-13);font-weight:600;color:var(--label)}
+.bhint-count{font-size:var(--fs-12);color:var(--muted)}
+.bhint-list{list-style:none;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.bhint-item{display:flex;gap:8px;font-size:var(--fs-13);line-height:1.6;color:var(--label)}
+.bhint-no{flex:0 0 18px;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:var(--fs-12);font-weight:700;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
+.bhint-txt{flex:1;min-width:0;word-break:break-word}
+.bhint-btn{margin-top:10px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(10,132,255,.35);background:var(--blue-soft);color:var(--blue);font-family:inherit;font-size:var(--fs-13);font-weight:600;cursor:pointer}
+.bhint-btn:active{transform:scale(.97)}
+.bhint-btn:disabled{opacity:.45}
+.bhint-done{margin-top:8px;font-size:var(--fs-12);line-height:1.5;color:var(--muted)}
 .big-editor{margin-top:14px;overflow:hidden;background:#1C1C1E;border-radius:18px;box-shadow:var(--shadow-card)}
 .editor-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px 8px;color:#A1A1AA;font-size:var(--fs-12);border-bottom:1px solid rgba(255,255,255,.08)}
 .editor-file{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:600;color:#D4D4D8}
@@ -377,9 +389,24 @@ pre.code{font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;backgro
 .big-stdin summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--fill);font-size:var(--fs-13);font-weight:500;color:var(--muted);cursor:pointer}
 .big-stdin summary::-webkit-details-marker{display:none}
 .big-stdin[open] summary{border-radius:12px 12px 0 0}
-.big-stdin .stdin-area{border-radius:0 0 12px 12px}
+.big-stdin .stdin-area{border-radius:0}
 .stdin-area{display:block;width:100%;min-height:64px;border:1px solid var(--sep);background:#F7F7FA;padding:10px 12px;font-family:var(--mono);font-size:var(--fs-13);line-height:1.55;color:var(--label);resize:vertical;outline:0}
 .stdin-area:focus{border-color:var(--blue);background:#fff}
+.big-helper{padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.08)}
+.helper-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:var(--fs-12);color:#A1A1AA}
+.helper-note{color:#7C7C85}
+.helper-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.helper-bar::-webkit-scrollbar{display:none}
+.snip-btn{flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#EDEDF0;font-family:var(--mono);font-size:var(--fs-12);font-weight:500;white-space:nowrap;cursor:pointer}
+.snip-btn:active{background:rgba(255,255,255,.2)}
+.snip-btn:disabled{opacity:.4}
+.stdinsuggest-placeholder{display:none}
+.stdin-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;background:#F7F7FA;border:1px solid var(--sep);border-top:0;border-radius:0 0 12px 12px}
+.stdin-suggest-label{font-size:var(--fs-12);color:var(--muted);margin-right:2px}
+.stdin-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.mini-chip{min-height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(60,60,67,.12);background:#fff;color:var(--label);font-family:var(--mono);font-size:var(--fs-12);font-weight:500;white-space:nowrap;cursor:pointer}
+.mini-chip.ghost{color:var(--muted);font-family:inherit}
+.mini-chip:active{transform:scale(.97)}
 .big-out-card{margin-top:16px;padding:16px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow-card);border:.5px solid rgba(60,60,67,.05)}
 .big-out-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .big-out-head h3{font-size:var(--fs-17);font-weight:600;letter-spacing:-.01em}
@@ -424,6 +451,22 @@ pre.code{font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;backgro
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes dialogIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+
+/* free practice */
+.new-proj{display:flex;gap:8px;align-items:center;margin-top:12px}
+.new-proj-input{flex:1;min-width:0;height:44px;border:1px solid var(--sep);border-radius:12px;background:#fff;padding:0 12px;font:inherit;font-size:var(--fs-15);color:var(--label);outline:0}
+.new-proj-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,132,255,.14)}
+.new-proj-input::placeholder{color:var(--muted)}
+.new-proj .btn{min-height:44px;padding:0 18px;flex-shrink:0}
+.new-proj-hint{margin-top:8px;font-size:var(--fs-12);color:var(--muted);line-height:1.5}
+.import-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.import-note{font-size:var(--fs-12);color:var(--muted);line-height:1.4}
+.free-code{min-height:260px;height:300px}
+.proj-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding:0 6px}
+.proj-actions .text-btn{min-height:36px;font-size:var(--fs-13);font-weight:500}
+.proj-actions .text-btn.danger{color:var(--red)}
+.dialog-input{display:block;width:100%;height:44px;border:1px solid var(--sep);border-radius:12px;background:#fff;padding:0 12px;font:inherit;font-size:var(--fs-15);color:var(--label);outline:0;margin:0 0 14px}
+.dialog-input:focus{border-color:var(--blue)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -887,6 +930,11 @@ var BIG = [
     desc: '输入一个 0～100 的整数成绩，按下面的规则输出对应等级：`90` 及以上输出 `A`，`80～89` 输出 `B`，`70～79` 输出 `C`，`60～69` 输出 `D`，`60` 以下输出 `E`。',
     io: '输入：一个整数 score（0～100）\n输出：一个大写字母（A～E）',
     tip: '用 `input()` 读入成绩并转换成整数；`input()` 里不要写提示文字，输出只保留等级字母。',
+    hints: [
+      '用 `input()` 读入一行，再套上 `int()` 得到整数成绩。',
+      '从高到低依次判断：`>= 90`、`>= 80`、`>= 70`、`>= 60`，剩下的情况就是 E。',
+      '用 `if / elif / else` 串起来，`print` 里只输出等级字母，不要输出提示文字。'
+    ],
     starter: '# 请读入成绩并按 90/80/70/60 划分等级\n',
     scoring: [
       { label: '能读入并转换成绩', pts: 2, kind: 'regex', pattern: 'int\\s*\\(\\s*input\\s*\\(', hint: '用 int(input()) 读取整数' },
@@ -906,6 +954,11 @@ var BIG = [
     desc: '输入一个正整数 `n`，输出 `1` 到 `n`（包含 `n`）中所有偶数的和。例如 `n = 10` 时，偶数和为 `2 + 4 + 6 + 8 + 10 = 30`。',
     io: '输入：一个正整数 n\n输出：1～n 中所有偶数的和',
     tip: '可以用循环遍历，也可以让 `range` 从 2 开始、步长为 2。',
+    hints: [
+      '需要一个累加变量，先写 `total = 0`，循环里把偶数加到它上面。',
+      '判断偶数可以用 `i % 2 == 0`，也可以让 `range(2, n + 1, 2)` 每次加 2。',
+      '循环结束后再 `print(total)`；`n = 1` 时没有偶数，结果是 0。'
+    ],
     starter: '# 请计算 1～n 中所有偶数的和并输出\n',
     scoring: [
       { label: '使用循环结构', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '用 for 或 while 循环求和' },
@@ -925,6 +978,11 @@ var BIG = [
     desc: '编写函数 `is_prime(n)`，判断正整数 `n` 是否为素数并返回 `True` 或 `False`。再读入一个正整数，输出 `是素数` 或 `不是素数`。（`1` 不是素数，`2` 是素数。）',
     io: '输入：一个正整数 n\n输出：是素数 或 不是素数',
     tip: '素数只能被 1 和它本身整除；可以枚举 2 到 n 的平方根。',
+    hints: [
+      '先定义 `def is_prime(n):`，函数里用 `return True / False` 返回结果。',
+      '`n < 2` 直接返回 `False`；再从 `i = 2` 试到 `i * i <= n`，能整除就返回 `False`。',
+      '主程序读入 n，根据 `is_prime(n)` 的结果输出“是素数”或“不是素数”。'
+    ],
     starter: '# 请定义 is_prime(n) 函数，再读入 n 判断并输出结果\n',
     scoring: [
       { label: '定义 is_prime(n) 函数', pts: 2, kind: 'regex', pattern: 'def\\s+is_prime\\s*\\(', hint: '定义 def is_prime(n):' },
@@ -945,6 +1003,11 @@ var BIG = [
     desc: '输入一行字符串（不含空格），按字符第一次出现的顺序统计每个字符出现的次数，每行输出 `字符:次数`。例如输入 `abaca`，输出三行：`a:3`、`b:1`、`c:1`。',
     io: '输入：一行字符串，例如 abaca\n输出：每行“字符:次数”，按字符首次出现顺序',
     tip: '字典的键是字符、值是次数；按字符遍历原字符串，正好保持第一次出现的顺序。',
+    hints: [
+      '用一个字典 `count = {}` 存“字符 → 次数”。',
+      '遍历字符串：`count[ch] = count.get(ch, 0) + 1`。',
+      '再遍历 `for ch in count:`（字典保持插入顺序），输出每行“字符:次数”。'
+    ],
     starter: '# 请统计字符串 s 中每个字符出现的次数，按首次出现顺序输出\ns = input().strip()\n',
     scoring: [
       { label: '使用字典统计', pts: 2, kind: 'regex', pattern: '=\\s*\\{\\s*\\}|\\bdict\\s*\\(|\\.get\\s*\\(', hint: '用空字典 {} 或 dict() 存字符次数' },
@@ -964,6 +1027,11 @@ var BIG = [
     desc: '输入一行以空格分隔的整数，去掉重复的数字，并把剩下的数字按从小到大排序后输出（数字之间用一个空格隔开）。',
     io: '输入：一行整数，例如 `3 1 2 3 1`\n输出：去重并升序后的结果，例如 `1 2 3`',
     tip: '先拆分并转成整数；集合可以去重，`sorted()` 可以排序。',
+    hints: [
+      '用 `list(map(int, input().split()))` 把一行输入变成整数列表。',
+      '用 `set(nums)` 去重，再用 `sorted(...)` 从小到大排序。',
+      '输出时用 `" ".join(map(str, result))` 把数字拼成一行。'
+    ],
     starter: '# 请读入一行整数，去重并升序输出\n',
     scoring: [
       { label: '拆分输入的整数', pts: 2, kind: 'regex', pattern: 'split\\s*\\(', hint: '用 input().split() 拆分一行输入' },
@@ -983,6 +1051,11 @@ var BIG = [
     desc: '编写函数 `fact(n)` 计算 `n` 的阶乘（`n ≥ 0`），用它计算组合数 `C(n, m) = n! / (m!(n−m)!)`。输入两个整数 `n` 和 `m`（`0 ≤ m ≤ n`），输出组合数的值。',
     io: '输入：两个整数 n m，例如 `5 2`\n输出：组合数 C(n, m)，例如 `10`',
     tip: '阶乘可以用循环也可以递归；组合数可用 `fact(n) // (fact(m) * fact(n - m))` 计算。',
+    hints: [
+      '先写 `def fact(n):`：从 1 开始乘到 n，返回结果；注意 `fact(0)` 等于 1。',
+      '读入两个整数：`n, m = map(int, input().split())`。',
+      '组合数用 `fact(n) // (fact(m) * fact(n - m))` 计算，再输出。'
+    ],
     starter: '# 请定义 fact(n) 函数，再计算组合数 C(n, m) 并输出\nn, m = map(int, input().split())\n',
     scoring: [
       { label: '定义 fact(n) 函数', pts: 2, kind: 'regex', pattern: 'def\\s+fact\\s*\\(', hint: '定义 def fact(n):' },
@@ -1011,10 +1084,29 @@ var BY_ID = {};
 BANK.forEach(function (q) { BY_ID[q.id] = q; });
 var BIG_BY_ID = {};
 BIG.forEach(function (q) { BIG_BY_ID[q.id] = q; });
+var BIG_SNIPS = [
+  { id: 'input', label: 'input()', text: 'input()', caret: 6 },
+  { id: 'intin', label: 'int(input())', text: 'int(input())', caret: 10 },
+  { id: 'print', label: 'print()', text: 'print()', caret: 6 },
+  { id: 'for', label: 'for 循环', text: 'for i in range(1, n + 1):\n    ' },
+  { id: 'while', label: 'while ', text: 'while ', caret: 6 },
+  { id: 'if', label: 'if ', text: 'if ', caret: 3 },
+  { id: 'elif', label: 'elif ', text: 'elif ', caret: 5 },
+  { id: 'else', label: 'else:', text: 'else:\n    ' },
+  { id: 'def', label: 'def ', text: 'def ', caret: 4 },
+  { id: 'return', label: 'return ', text: 'return ', caret: 7 },
+  { id: 'range', label: 'range()', text: 'range()', caret: 6 },
+  { id: 'len', label: 'len()', text: 'len()', caret: 4 },
+  { id: 'dict', label: '{}', text: '{}', caret: 1 },
+  { id: 'list', label: '[]', text: '[]', caret: 1 }
+];
+var BIG_SNIP_BY = {};
+BIG_SNIPS.forEach(function (s) { BIG_SNIP_BY[s.id] = s; });
 
 var K_WRONG = 'pyrev.wrong';
 var K_REPORT = 'pyrev.reports';
 var K_BIG = 'pyrev.big';
+var K_FREE = 'pyrev.free';
 
 var P = {
   play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
@@ -1034,7 +1126,8 @@ var P = {
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-  code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'
+  code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+  terminal: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 10l3 2-3 2M12.5 14H17"/>'
 };
 
 function ic(name, size) {
@@ -1174,8 +1267,12 @@ var bigWorker = null;
 var bigReqNo = 0;
 var bigActiveReq = 0;
 var bigTimer = null;
+var _freeCache = null;
+var freeCur = null;
+var newFreeName = '';
 
 var FOOT = '<p class="foot-note">题库依据课堂课件整理 · 选项每次随机打乱<br>练习记录只保存在本机浏览器</p>';
+var FREE_FOOT = '<p class="foot-note">自由练习项目只保存在本机浏览器<br>需要带走时点「导出 .py」保存到设备</p>';
 
 function showToast(msg) {
   var el = document.getElementById('toast');
@@ -1272,7 +1369,7 @@ function renderHome() {
   return '<header class="page-head">' +
       '<div class="head-topline"><span class="eyebrow">PYTHON · 期末复习</span><span class="pill">第 1–5 章</span></div>' +
       '<h1 class="large-title">今天也来<br>过几道题</h1>' +
-      '<p class="page-desc">选择、读代码、写结果，还有能在线运行的编程大题。答错自动收进错题本，重做答对自动移出。</p>' +
+      '<p class="page-desc">选择、读代码、写结果，还有在线编程大题和自由练习 Python 环境。答错自动收进错题本，重做答对自动移出。</p>' +
     '</header>' +
     hero +
     '<section class="section">' +
@@ -1286,6 +1383,11 @@ function renderHome() {
       '<button type="button" class="card know-banner big-banner" data-act="tab" data-tab="big">' +
         '<span class="tile tone-blue">' + ic('code', 22) + '</span>' +
         '<span class="kb-main"><b>编程大题</b><span>' + BIG.length + ' 道基础题 · 在线运行 · 得分点判分</span></span>' +
+        '<span class="kb-chev">' + ic('chev', 20) + '</span>' +
+      '</button>' +
+      '<button type="button" class="card know-banner big-banner" data-act="tab" data-tab="free">' +
+        '<span class="tile tone-teal">' + ic('terminal', 22) + '</span>' +
+        '<span class="kb-main"><b>自由练习</b><span>独立 Python 环境 · 新建项目 · 保存到本地</span></span>' +
         '<span class="kb-chev">' + ic('chev', 20) + '</span>' +
       '</button>' +
     '</section>' +
@@ -1520,6 +1622,7 @@ function getBigStore() {
     _bigCache = (s && typeof s === 'object') ? s : {};
     if (!_bigCache.best || typeof _bigCache.best !== 'object' || Array.isArray(_bigCache.best)) _bigCache.best = {};
     if (!_bigCache.code || typeof _bigCache.code !== 'object' || Array.isArray(_bigCache.code)) _bigCache.code = {};
+    if (!_bigCache.hint || typeof _bigCache.hint !== 'object' || Array.isArray(_bigCache.hint)) _bigCache.hint = {};
   }
   return _bigCache;
 }
@@ -1541,6 +1644,149 @@ function setBigBest(id, score) {
   var s = getBigStore();
   s.best[id] = score;
   saveLS(K_BIG, s);
+}
+function getBigHint(id) {
+  var s = getBigStore();
+  return typeof s.hint[id] === 'number' ? s.hint[id] : 0;
+}
+function setBigHint(id, n) {
+  var s = getBigStore();
+  s.hint[id] = n;
+  saveLS(K_BIG, s);
+}
+function insertSnipInto(ta, snipId) {
+  var sn = BIG_SNIP_BY[snipId];
+  if (!sn || !ta) return false;
+  var start = ta.selectionStart, end = ta.selectionEnd, v = ta.value;
+  var text = sn.text;
+  var caret = sn.caret == null ? text.length : sn.caret;
+  if (text.indexOf('\n') >= 0) {
+    var lineStart = v.lastIndexOf('\n', start - 1) + 1;
+    var base = (v.slice(lineStart, start).match(/^[ \t]*/) || [''])[0];
+    text = text.split('\n').map(function (line, i) { return i === 0 ? line : base + line; }).join('\n');
+    caret = text.length;
+  }
+  ta.focus();
+  ta.setRangeText(text, start, end, 'end');
+  var pos = start + caret;
+  try { ta.setSelectionRange(pos, pos); } catch (err) {}
+  return true;
+}
+function insertBigSnippet(snipId) {
+  var ta = document.getElementById('big-code');
+  if (!ta || !bigCur) return;
+  if (insertSnipInto(ta, snipId)) saveBigCode(bigCur, ta.value);
+}
+function insertFreeSnippet(snipId) {
+  var ta = document.getElementById('free-code');
+  if (!ta || !freeCur) return;
+  if (insertSnipInto(ta, snipId)) saveFreeCode(freeCur, ta.value);
+}
+
+/* ---------- free practice: store & actions ---------- */
+function getFreeStore() {
+  if (!_freeCache) {
+    var s = loadLS(K_FREE, null);
+    _freeCache = { projects: [] };
+    if (s && Array.isArray(s.projects)) {
+      s.projects.forEach(function (p) {
+        if (!p || typeof p.id !== 'string') return;
+        _freeCache.projects.push({
+          id: p.id,
+          name: (typeof p.name === 'string' && p.name.trim()) ? p.name : '未命名项目',
+          code: typeof p.code === 'string' ? p.code : '',
+          stdin: typeof p.stdin === 'string' ? p.stdin : '',
+          created: Number(p.created) || Date.now(),
+          updated: Number(p.updated) || Date.now()
+        });
+      });
+    }
+  }
+  return _freeCache;
+}
+function saveFreeStore() { saveLS(K_FREE, getFreeStore()); }
+function getFreeProject(id) {
+  var list = getFreeStore().projects;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function createFreeProject(name) {
+  var s = getFreeStore();
+  var id = 'p' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+  var p = { id: id, name: name, code: 'print("Hello, Python!")\n', stdin: '', created: Date.now(), updated: Date.now() };
+  s.projects.unshift(p);
+  saveFreeStore();
+  return p;
+}
+function saveFreeCode(id, code) {
+  var p = getFreeProject(id);
+  if (!p) return;
+  p.code = code; p.updated = Date.now();
+  saveFreeStore();
+}
+function saveFreeStdin(id, stdin) {
+  var p = getFreeProject(id);
+  if (!p) return;
+  p.stdin = stdin; p.updated = Date.now();
+  saveFreeStore();
+}
+function startFreeRun() {
+  if (bigBusy) return;
+  var p = getFreeProject(freeCur);
+  if (!p) return;
+  if (!String(p.code || '').trim()) { showToast('先写点代码再运行'); return; }
+  bigTask = { kind: 'free', pid: p.id, code: p.code, tests: [{ input: p.stdin || '' }], stdin: p.stdin || '' };
+  bigBusy = true;
+  bigOut = { type: 'pending', kind: 'run' };
+  render();
+  if (bigEnv === 'ready' && bigWorker) sendBigTask();
+  else ensureBigWorker();
+}
+function safeFileName(name) {
+  var n = String(name || 'python').replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, ' ').trim();
+  return (n || 'python').slice(0, 40);
+}
+function exportFreeProject() {
+  var p = getFreeProject(freeCur);
+  if (!p) return;
+  var fname = safeFileName(p.name) + '.py';
+  try {
+    var blob = new Blob([p.code || ''], { type: 'text/x-python;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    showToast('已导出 ' + fname);
+  } catch (err) {
+    showToast('导出失败，请重试');
+  }
+}
+function decodePyBytes(buf) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(buf);
+  } catch (err) {
+    try { return new TextDecoder('gbk').decode(buf); }
+    catch (err2) { return new TextDecoder('utf-8').decode(buf); }
+  }
+}
+function importFreeFile(file) {
+  if (!file) return;
+  if (!/\.py$/i.test(file.name)) { showToast('只支持 .py 文件'); return; }
+  if (file.size > 200 * 1024) { showToast('文件超过 200 KB，精简后再导入'); return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var text = decodePyBytes(reader.result || new ArrayBuffer(0));
+    text = String(text).replace(/^\uFEFF/, '');
+    var base = file.name.replace(/\.py$/i, '').trim().slice(0, 24) || '导入项目';
+    var p = createFreeProject(base);
+    saveFreeCode(p.id, text);
+    freeCur = p.id; bigOut = null; newFreeName = '';
+    render(); window.scrollTo(0, 0);
+    showToast('已导入 ' + file.name);
+  };
+  reader.onerror = function () { showToast('文件读取失败，请重试'); };
+  reader.readAsArrayBuffer(file);
 }
 function bigSummary() {
   var s = getBigStore();
@@ -1756,8 +2002,16 @@ function startBig(kind) {
 
 function handleBigResults(results) {
   var task = bigTask;
+  if (!task) { bigBusy = false; bigTask = null; render(); return; }
+  if (task.kind === 'free') {
+    var rf = results[0] || {};
+    bigBusy = false; bigTask = null;
+    bigOut = { type: 'run', stdin: task.stdin || '', stdout: rf.stdout || '', error: rf.error || '' };
+    render();
+    return;
+  }
   var q = task && BIG_BY_ID[task.qid];
-  if (!task || !q) { bigBusy = false; bigTask = null; render(); return; }
+  if (!q) { bigBusy = false; bigTask = null; render(); return; }
   if (task.kind === 'run') {
     var r = results[0] || {};
     bigOut = { type: 'run', stdin: task.stdin || '', stdout: r.stdout || '', error: r.error || '' };
@@ -1833,6 +2087,32 @@ function renderBigDetail() {
     return '<span class="big-rubric-chip">' + esc(sp.label) + ' · ' + sp.pts + ' 分</span>';
   }).join('');
   var disabled = bigBusy ? ' disabled' : '';
+  var qHints = q.hints || [];
+  var hintN = Math.min(getBigHint(q.id), qHints.length);
+  var hintItems = '';
+  for (var hi = 0; hi < hintN; hi++) {
+    hintItems += '<li class="bhint-item"><span class="bhint-no">' + (hi + 1) + '</span><span class="bhint-txt">' + fmt(qHints[hi]) + '</span></li>';
+  }
+  var hintBlock = '';
+  if (qHints.length) {
+    hintBlock = '<div class="bhint">' +
+      '<div class="bhint-head"><span class="bhint-title">提示</span><span class="bhint-count">已看 ' + hintN + ' / ' + qHints.length + ' 条</span></div>' +
+      (hintItems ? '<ul class="bhint-list">' + hintItems + '</ul>' : '') +
+      (hintN < qHints.length
+        ? '<button type="button" class="bhint-btn" data-act="big-hint" data-id="' + q.id + '"' + disabled + '>看第 ' + (hintN + 1) + ' 条提示</button>'
+        : '<p class="bhint-done">提示已经全部展开，试着自己把代码写出来。</p>') +
+    '</div>';
+  }
+  var snipBtns = BIG_SNIPS.map(function (sn) {
+    return '<button type="button" class="snip-btn" data-act="big-ins" data-snip="' + sn.id + '"' + disabled + '>' + esc(sn.label) + '</button>';
+  }).join('');
+  var stdinSeen = {}, stdinChips = '';
+  q.scoring.forEach(function (sp) {
+    if (sp.kind === 'test' && sp.input != null && !stdinSeen[sp.input]) {
+      stdinSeen[sp.input] = 1;
+      stdinChips += '<button type="button" class="mini-chip" data-act="big-fill-in" data-val="' + esc(sp.input) + '">' + esc(sp.input) + '</button>';
+    }
+  });
   return '<div class="big-top">' +
       '<button type="button" class="icon-btn" data-act="big-back" aria-label="返回编程大题列表"' + disabled + '>' + ic('back', 20) + '</button>' +
       '<div class="big-top-main"><span class="big-top-sub">第 ' + q.ch + ' 章 · ' + esc(CH_META[q.ch].name) + '</span><b>' + esc(q.title) + '</b></div>' +
@@ -1843,6 +2123,7 @@ function renderBigDetail() {
       '<pre class="big-io">' + esc(q.io) + '</pre>' +
       (q.tip ? '<p class="big-tip">' + fmt(q.tip) + '</p>' : '') +
       '<div class="big-rubric"><span class="fb-label">得分点</span><div class="big-rubric-list">' + rubric + '</div></div>' +
+      hintBlock +
     '</section>' +
     '<section class="big-editor" aria-label="代码编辑器">' +
       '<div class="editor-bar">' +
@@ -1850,6 +2131,10 @@ function renderBigDetail() {
         '<span class="env-badge ' + envCls + '" id="big-env">' + bigEnvLabel() + '</span>' +
       '</div>' +
       '<textarea id="big-code" class="code-area" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python 代码编辑器">' + esc(code) + '</textarea>' +
+      '<div class="big-helper">' +
+        '<div class="helper-head"><span>辅助输入</span><span class="helper-note">点一下，插入到光标处</span></div>' +
+        '<div class="helper-bar">' + snipBtns + '</div>' +
+      '</div>' +
     '</section>' +
     '<div class="editor-tools">' +
       '<button type="button" class="btn soft sm" data-act="big-reset"' + disabled + '>重置</button>' +
@@ -1859,6 +2144,7 @@ function renderBigDetail() {
     '<details class="big-stdin"' + (bigStdin ? ' open' : '') + '>' +
       '<summary><span>运行时的测试输入（可留空）</span>' + ic('down', 16) + '</summary>' +
       '<textarea id="big-stdin" class="stdin-area" spellcheck="false" autocomplete="off" placeholder="每行一项，例如：90" aria-label="运行时的标准输入">' + esc(bigStdin) + '</textarea>' +
+      '<div class="stdin-suggest"><span class="stdin-suggest-label">快捷填入</span><div class="stdin-chips">' + stdinChips + '<button type="button" class="mini-chip ghost" data-act="big-fill-clear">清空</button></div></div>' +
     '</details>' +
     renderBigOut() +
     FOOT;
@@ -1932,6 +2218,88 @@ function renderBig() {
   return renderBigList();
 }
 
+/* ---------- free practice: render ---------- */
+function renderFreeList() {
+  var store = getFreeStore();
+  var rows = store.projects.map(function (p) {
+    var lines = String(p.code || '').split('\n').length;
+    return '<button type="button" class="list-row" data-act="free-open" data-id="' + esc(p.id) + '">' +
+      '<span class="ch-icon tone-4">' + ic('terminal', 18) + '</span>' +
+      '<span class="row-main"><span class="row-title">' + esc(p.name) + '</span>' +
+      '<span class="row-sub">' + fmtTime(p.updated) + ' 更新 · ' + lines + ' 行代码</span></span>' +
+      '<span class="row-right">' + ic('chev', 20) + '</span>' +
+    '</button>';
+  }).join('');
+  var listCard = store.projects.length
+    ? '<div class="card list-card">' + rows + '</div>'
+    : '<div class="card empty"><span class="empty-ico">' + ic('terminal', 26) + '</span><h3>还没有项目</h3><p>在上面起个名字，点「新建」就能开始写 Python。</p></div>';
+  return '<header class="page-head">' +
+      '<div class="head-topline"><span class="eyebrow">自由练习</span><span class="pill">独立 Python 环境</span></div>' +
+      '<h1 class="large-title">打开编辑器<br>写自己的代码</h1>' +
+      '<p class="page-desc">相当于一个随身的 Python 环境：新建项目、跑代码、存到本机。代码自动保存在浏览器里，也能导出成 .py 文件。</p>' +
+    '</header>' +
+    '<input id="free-import-file" type="file" accept=".py,text/x-python" hidden style="display:none">' +
+    '<section class="card pad section">' +
+      '<div class="card-head"><h3>新建项目</h3><span class="section-note">名字可以之后再改</span></div>' +
+      '<div class="new-proj">' +
+        '<input id="free-new-name" class="new-proj-input" type="text" maxlength="24" placeholder="项目名称，例如：九九乘法表" autocomplete="off" value="' + esc(newFreeName) + '">' +
+        '<button type="button" class="btn primary sm" data-act="free-create">新建</button>' +
+      '</div>' +
+      '<p class="new-proj-hint">新建后自动打开编辑器，边写边自动保存；运行前不用手动保存。</p>' +
+      '<div class="import-row">' +
+        '<button type="button" class="btn soft sm" data-act="free-import">导入 .py</button>' +
+        '<span class="import-note">从设备导入已有代码，生成新项目</span>' +
+      '</div>' +
+    '</section>' +
+    '<section class="section">' +
+      '<div class="section-head"><h2 class="section-title">我的项目</h2><span class="section-note">共 ' + store.projects.length + ' 个</span></div>' +
+      listCard +
+    '</section>' +
+    FREE_FOOT;
+}
+function renderFreeDetail() {
+  var p = getFreeProject(freeCur);
+  if (!p) { freeCur = null; return renderFreeList(); }
+  var envCls = bigEnv === 'ready' ? 'ready' : (bigEnv === 'loading' ? 'loading' : (bigEnv === 'error' ? 'error' : ''));
+  var disabled = bigBusy ? ' disabled' : '';
+  var snipBtns = BIG_SNIPS.map(function (sn) {
+    return '<button type="button" class="snip-btn" data-act="free-ins" data-snip="' + sn.id + '"' + disabled + '>' + esc(sn.label) + '</button>';
+  }).join('');
+  return '<div class="big-top">' +
+      '<button type="button" class="icon-btn" data-act="free-back" aria-label="返回项目列表"' + disabled + '>' + ic('back', 20) + '</button>' +
+      '<div class="big-top-main"><span class="big-top-sub">自由练习 · 自动保存到本机</span><b>' + esc(p.name) + '</b></div>' +
+    '</div>' +
+    '<section class="big-editor" aria-label="自由练习代码编辑器">' +
+      '<div class="editor-bar">' +
+        '<span class="editor-file"><i class="editor-dot"></i>' + esc(safeFileName(p.name)) + '.py</span>' +
+        '<span class="env-badge ' + envCls + '" id="free-env">' + bigEnvLabel() + '</span>' +
+      '</div>' +
+      '<textarea id="free-code" class="code-area free-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python 代码编辑器">' + esc(p.code) + '</textarea>' +
+      '<div class="big-helper">' +
+        '<div class="helper-head"><span>辅助输入</span><span class="helper-note">点一下，插入到光标处</span></div>' +
+        '<div class="helper-bar">' + snipBtns + '</div>' +
+      '</div>' +
+    '</section>' +
+    '<div class="editor-tools">' +
+      '<button type="button" class="btn soft sm" data-act="free-save"' + disabled + '>保存</button>' +
+      '<button type="button" class="btn soft sm" data-act="free-export"' + disabled + '>导出 .py</button>' +
+      '<button type="button" class="btn primary sm" data-act="free-run"' + disabled + '>运行</button>' +
+    '</div>' +
+    '<details class="big-stdin"' + (p.stdin ? ' open' : '') + '>' +
+      '<summary><span>运行时的标准输入（可留空）</span>' + ic('down', 16) + '</summary>' +
+      '<textarea id="free-stdin" class="stdin-area" spellcheck="false" autocomplete="off" placeholder="每行一项，例如：90" aria-label="运行时的标准输入">' + esc(p.stdin) + '</textarea>' +
+    '</details>' +
+    '<div class="proj-actions">' +
+      '<button type="button" class="text-btn" data-act="free-rename"' + disabled + '>重命名</button>' +
+      '<button type="button" class="text-btn danger" data-act="free-delete"' + disabled + '>删除项目</button>' +
+    '</div>' +
+    renderBigOut() +
+    FREE_FOOT;
+}
+function renderFree() {
+  return freeCur ? renderFreeDetail() : renderFreeList();
+}
+
 /* ---------- shell ---------- */
 function renderShell() {
   var body;
@@ -1939,6 +2307,7 @@ function renderShell() {
   else if (tab === 'report') body = renderReport();
   else if (tab === 'notes') body = renderNotes();
   else if (tab === 'big') body = renderBig();
+  else if (tab === 'free') body = renderFree();
   else body = renderHome();
   return '<main class="page">' + body + tabbar() + '</main>';
 }
@@ -2051,6 +2420,9 @@ function renderDialog() {
     '<div class="dialog" data-stop="1">' +
       '<h3>' + esc(dialog.title) + '</h3>' +
       '<p>' + esc(dialog.msg) + '</p>' +
+      (dialog.input
+        ? '<input id="dialog-input" class="dialog-input" type="text" maxlength="' + (dialog.input.maxlength || 24) + '" placeholder="' + esc(dialog.input.placeholder || '') + '" value="' + esc(dialog.input.value || '') + '" autocomplete="off">'
+        : '') +
       '<div class="dialog-actions">' +
         '<button type="button" class="btn ghost" data-act="dialog-cancel">取消</button>' +
         '<button type="button" class="btn ' + (dialog.danger ? 'danger-ghost' : 'primary') + '" data-act="dialog-ok" data-okact="' + esc(dialog.okAct) + '">' + esc(dialog.okText) + '</button>' +
@@ -2331,6 +2703,20 @@ function doOk(act) {
     if (bigCur && BIG_BY_ID[bigCur]) { saveBigCode(bigCur, BIG_BY_ID[bigCur].starter); bigOut = null; }
     dialog = null; render(); return;
   }
+  if (act === 'free-del-do') {
+    var fs = getFreeStore();
+    fs.projects = fs.projects.filter(function (x) { return x.id !== freeCur; });
+    saveFreeStore();
+    freeCur = null; bigOut = null; dialog = null; render(); showToast('项目已删除'); return;
+  }
+  if (act === 'free-rename-do') {
+    var fp = getFreeProject(freeCur);
+    if (fp) {
+      var newName = dialog && dialog.input ? String(dialog.input.value || '').trim() : '';
+      if (newName) { fp.name = newName.slice(0, 24); fp.updated = Date.now(); saveFreeStore(); }
+    }
+    dialog = null; render(); return;
+  }
   dialog = null; render();
 }
 
@@ -2347,7 +2733,9 @@ function onClick(e) {
     if (bigBusy) { showToast('代码运行中，请稍候'); return; }
     clearTimer(); session = null; sheetOpen = false; dialog = null;
     view = 'home'; tab = host.dataset.tab;
-    if (tab === 'big') { bigCur = null; bigOut = null; bigStdin = ''; }
+    bigOut = null;
+    if (tab === 'big') { bigCur = null; bigStdin = ''; }
+    if (tab === 'free') { freeCur = null; }
     render(); window.scrollTo(0, 0); return;
   }
   if (act === 'start') { startSet(host.dataset.set, Number(host.dataset.ch)); return; }
@@ -2382,7 +2770,72 @@ function onClick(e) {
     return;
   }
   if (act === 'clear-report') {
-    ask('清空学习记录？', '练习记录、编程题成绩与代码、错题本都会被清空，无法恢复。', '清空', true, 'clear-all');
+    ask('清空学习记录？', '练习记录、编程题成绩与代码、错题本都会被清空（自由练习项目不受影响），无法恢复。', '清空', true, 'clear-all');
+    return;
+  }
+  if (act === 'free-import') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+    var fi = document.getElementById('free-import-file');
+    if (fi) { fi.value = ''; fi.click(); }
+    return;
+  }
+  if (act === 'free-create') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+    var fstores = getFreeStore();
+    var fname = String(newFreeName || '').trim().slice(0, 24);
+    if (!fname) fname = '未命名项目 ' + (fstores.projects.length + 1);
+    var np = createFreeProject(fname);
+    newFreeName = '';
+    freeCur = np.id; bigOut = null;
+    render(); window.scrollTo(0, 0);
+    showToast('已新建项目「' + np.name + '」');
+    return;
+  }
+  if (act === 'free-open') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+    if (!getFreeProject(host.dataset.id)) return;
+    freeCur = host.dataset.id; bigOut = null;
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'free-back') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+    freeCur = null; bigOut = null;
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'free-save') {
+    if (bigBusy) return;
+    var fsp = getFreeProject(freeCur);
+    if (!fsp) return;
+    fsp.updated = Date.now(); saveFreeStore();
+    showToast('已保存到本机');
+    return;
+  }
+  if (act === 'free-run') { startFreeRun(); return; }
+  if (act === 'free-export') {
+    if (bigBusy) return;
+    exportFreeProject();
+    return;
+  }
+  if (act === 'free-rename') {
+    if (bigBusy) return;
+    var frp = getFreeProject(freeCur);
+    if (!frp) return;
+    dialog = { title: '重命名项目', msg: '给项目起个新名字，最多 24 个字。', okText: '保存', danger: false, okAct: 'free-rename-do', input: { value: frp.name, placeholder: '项目名称', maxlength: 24 } };
+    render();
+    var dInp = document.getElementById('dialog-input');
+    if (dInp) { try { dInp.focus(); dInp.select(); } catch (e) {} }
+    return;
+  }
+  if (act === 'free-delete') {
+    if (bigBusy) return;
+    var fdp = getFreeProject(freeCur);
+    if (!fdp) return;
+    ask('删除项目？', '「' + fdp.name + '」会从本机删除，无法恢复。', '删除', true, 'free-del-do');
+    return;
+  }
+  if (act === 'free-ins') {
+    if (bigBusy) return;
+    insertFreeSnippet(host.dataset.snip);
     return;
   }
   if (act === 'big-open') {
@@ -2403,6 +2856,36 @@ function onClick(e) {
   }
   if (act === 'big-run') { startBig('run'); return; }
   if (act === 'big-judge') { startBig('judge'); return; }
+  if (act === 'big-hint') {
+    if (bigBusy) return;
+    var hq = BIG_BY_ID[host.dataset.id];
+    if (!hq) return;
+    var curHint = getBigHint(hq.id);
+    if (curHint < (hq.hints ? hq.hints.length : 0)) {
+      setBigHint(hq.id, curHint + 1);
+      render();
+    }
+    return;
+  }
+  if (act === 'big-ins') {
+    if (bigBusy) return;
+    insertBigSnippet(host.dataset.snip);
+    return;
+  }
+  if (act === 'big-fill-in') {
+    bigStdin = host.dataset.val || '';
+    var stdinEl = document.getElementById('big-stdin');
+    if (stdinEl) stdinEl.value = bigStdin;
+    showToast('已填入测试输入：' + bigStdin);
+    return;
+  }
+  if (act === 'big-fill-clear') {
+    bigStdin = '';
+    var stdinEl2 = document.getElementById('big-stdin');
+    if (stdinEl2) stdinEl2.value = '';
+    showToast('测试输入已清空');
+    return;
+  }
   if (act === 'notes-filter') {
     notesCh = Number(host.dataset.ch) || 0;
     refreshNotes();
@@ -2428,16 +2911,41 @@ function onInput(e) {
   if (e.target && e.target.id === 'big-stdin') {
     bigStdin = e.target.value;
   }
+  if (e.target && e.target.id === 'free-new-name') {
+    newFreeName = e.target.value || '';
+  }
+  if (e.target && e.target.id === 'free-code' && freeCur) {
+    saveFreeCode(freeCur, e.target.value);
+  }
+  if (e.target && e.target.id === 'free-stdin' && freeCur) {
+    saveFreeStdin(freeCur, e.target.value);
+  }
+  if (e.target && e.target.id === 'dialog-input' && dialog && dialog.input) {
+    dialog.input.value = e.target.value;
+  }
 }
 
 function onKey(e) {
   var t = e.target;
-  if (t && t.id === 'big-code') {
+  if (t && t.id === 'dialog-input' && e.key === 'Enter' && !e.isComposing) {
+    e.preventDefault();
+    var dOk = document.querySelector('[data-act="dialog-ok"]');
+    if (dOk) dOk.click();
+    return;
+  }
+  if (t && t.id === 'free-new-name' && e.key === 'Enter' && !e.isComposing) {
+    e.preventDefault();
+    var fBtn = document.querySelector('[data-act="free-create"]');
+    if (fBtn) fBtn.click();
+    return;
+  }
+  if (t && (t.id === 'big-code' || t.id === 'free-code')) {
+    var isFreeEditor = t.id === 'free-code';
     if (e.key === 'Tab') {
       e.preventDefault();
-      var s = t.selectionStart, val = t.value;
-      t.setRangeText('    ', s, t.selectionEnd, 'end');
-      if (bigCur) saveBigCode(bigCur, t.value);
+      t.setRangeText('    ', t.selectionStart, t.selectionEnd, 'end');
+      if (isFreeEditor) { if (freeCur) saveFreeCode(freeCur, t.value); }
+      else if (bigCur) saveBigCode(bigCur, t.value);
       return;
     }
     if (e.key === 'Enter' && !e.isComposing) {
@@ -2448,7 +2956,8 @@ function onKey(e) {
       var indent = (line.match(/^[ \t]*/) || [''])[0];
       if (/:\s*$/.test(line)) indent += '    ';
       t.setRangeText('\n' + indent, pos, t.selectionEnd, 'end');
-      if (bigCur) saveBigCode(bigCur, t.value);
+      if (isFreeEditor) { if (freeCur) saveFreeCode(freeCur, t.value); }
+      else if (bigCur) saveBigCode(bigCur, t.value);
       return;
     }
     if (e.key === 'Escape') { t.blur(); return; }
@@ -2475,8 +2984,17 @@ function onKey(e) {
   else if (k === 'arrowright') nextQuestion();
 }
 
+function onChange(e) {
+  if (e.target && e.target.id === 'free-import-file') {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (f) importFreeFile(f);
+  }
+}
+
 document.getElementById('app').addEventListener('click', onClick);
 document.getElementById('app').addEventListener('input', onInput);
+document.addEventListener('change', onChange);
 document.addEventListener('keydown', onKey);
 document.addEventListener('toggle', function (e) {
   var t = e.target;
