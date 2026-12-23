@@ -468,6 +468,129 @@ pre.code{font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;backgro
 .dialog-input{display:block;width:100%;height:44px;border:1px solid var(--sep);border-radius:12px;background:#fff;padding:0 12px;font:inherit;font-size:var(--fs-15);color:var(--label);outline:0;margin:0 0 14px}
 .dialog-input:focus{border-color:var(--blue)}
 
+/* home tools */
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tool{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:12px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow-card);border:.5px solid rgba(60,60,67,.05);transition:transform .16s var(--ease)}
+.tool:active{transform:scale(.97)}
+.tool-top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.tool-top .tile{width:38px;height:38px;border-radius:11px}
+.tool-top>svg{color:var(--muted)}
+.tool b{display:block;font-size:var(--fs-15);font-weight:600;letter-spacing:-.01em;line-height:1.3;white-space:nowrap}
+.tool small{display:block;font-size:var(--fs-12);color:var(--muted);line-height:1.4;white-space:nowrap}
+
+/* textbook reader */
+.notes-switch{margin-bottom:4px}
+.tb-reader{padding:18px 16px}
+.tb-head .pill{display:inline-block;margin-bottom:8px}
+.tb-title{font-size:var(--fs-22);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.tb-intro{margin-top:8px;font-size:var(--fs-15);line-height:1.7;color:var(--muted);word-break:break-word}
+.tb-sec,.tb-examples,.tb-foot{margin-top:22px;padding-top:18px;border-top:.5px solid var(--sep)}
+.tb-h{display:flex;align-items:center;gap:8px;font-size:var(--fs-17);font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.tb-h>span{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:7px;background:var(--blue-soft);color:var(--blue);font-size:var(--fs-12);font-weight:700;flex-shrink:0;font-variant-numeric:tabular-nums}
+.tb-p{margin-top:10px;font-size:var(--fs-15);line-height:1.75;color:var(--label);word-break:break-word}
+.tb-list{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-15);line-height:1.7;color:var(--label);word-break:break-word}
+.tb-code{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tb-note{display:flex;gap:10px;margin-top:12px;padding:12px;border-radius:12px;background:var(--blue-soft)}
+.tb-note span{flex-shrink:0;font-size:var(--fs-12);font-weight:600;color:var(--blue);white-space:nowrap;padding-top:2px}
+.tb-note p{font-size:var(--fs-13);line-height:1.65;color:var(--label);word-break:break-word}
+.tb-example{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 2px;border-top:.5px solid var(--sep);text-align:left;color:var(--label);transition:opacity .15s var(--ease)}
+.tb-examples .tb-h+.tb-example{border-top:0;margin-top:6px}
+.tb-example:active{opacity:.6}
+.tb-ex-src{flex-shrink:0;font-size:var(--fs-12);font-weight:600;color:var(--blue);background:var(--blue-soft);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.tb-ex-title{flex:1;min-width:0;font-size:var(--fs-15);font-weight:500;line-height:1.4}
+.tb-example svg{color:var(--muted);flex-shrink:0}
+.tb-foot-note{margin-top:10px;font-size:var(--fs-12);line-height:1.5;color:var(--muted);text-align:center}
+
+/* ---------- desktop ---------- */
+@media (min-width:980px){
+  .tabbar{left:0;right:0;top:0;bottom:auto;transform:none;width:100%;max-width:none;min-height:66px;display:flex;align-items:center;justify-content:center;gap:4px;padding:12px 32px;background:rgba(250,250,252,.82);border-top:0;border-bottom:.5px solid var(--sep)}
+  .tabbar::before{content:"Python 复习";position:absolute;left:32px;top:50%;transform:translateY(-50%);font-size:var(--fs-15);font-weight:700;letter-spacing:-.01em;color:var(--label)}
+  .tab{flex-direction:row;gap:7px;min-height:44px;padding:0 16px;border-radius:10px;font-size:var(--fs-15);font-weight:500;color:var(--muted)}
+  .tab.active{color:var(--blue);font-weight:600;background:var(--blue-soft)}
+  .tab-badge{top:-6px;left:12px}
+
+  .page{max-width:1120px;padding:96px 32px 64px}
+  .page.page-tb{max-width:920px}
+  .page-head{margin:0 0 24px}
+  .page-desc{max-width:64ch}
+  .foot-note{margin-top:32px}
+
+  .home-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-areas:"hero quick" "chapters tools";gap:26px 24px;align-items:start}
+  .home-hero{grid-area:hero;min-width:0;align-self:stretch}
+  .home-quick{grid-area:quick;min-width:0}
+  .home-tools{grid-area:tools;min-width:0}
+  .home-chapters{grid-area:chapters;min-width:0}
+  .home-grid .section{margin-top:0}
+  .home-hero .hero{padding:24px;gap:18px;height:100%;justify-content:space-between}
+  .quick-grid,.tool-grid{gap:14px}
+  .quick{min-height:126px;padding:16px}
+  .tool{padding:14px}
+
+  .seg-scroll{margin:12px 0 0;padding:0 0 2px}
+  .page-notes .search-box{max-width:560px}
+  .page-notes .note-summary{margin:18px 0 0}
+  #notes-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  #notes-list .know-card{margin-top:0}
+
+  .page-tb .tb-reader{padding:30px 34px}
+  .page-tb .tb-top{margin-bottom:18px}
+  .page-tb .tb-sec,.page-tb .tb-examples,.page-tb .tb-foot{margin-top:26px;padding-top:22px}
+  .page-tb .tb-example{min-height:56px}
+  .page-tb .tb-intro,.page-tb .tb-p{line-height:1.85}
+
+  .page-big .list-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;box-shadow:none;border:0;border-radius:0;overflow:visible;padding:0}
+  .page-big .list-card .list-row{background:var(--surface);border-radius:16px;box-shadow:var(--shadow-card);border:.5px solid rgba(60,60,67,.05);min-height:78px}
+  .page-big .list-card .list-row + .list-row::before{display:none}
+  .page-big .big-hero{padding:18px 20px}
+  .big-work{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:start}
+  .big-work-left,.big-work-right{min-width:0}
+  .big-work-right .big-editor{margin-top:0}
+  .big-work .big-desc{padding:20px}
+  .big-editor .code-area{height:330px}
+
+  .free-cols{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;margin-top:24px}
+  .free-cols .section{margin-top:0}
+  .page-free > .big-top,.page-free > .big-editor,.page-free > .editor-tools,.page-free > .big-stdin,.page-free > .proj-actions,.page-free > .big-out-card{max-width:960px;margin-left:auto;margin-right:auto}
+  .page-free .big-editor{margin-top:14px}
+  .free-code{height:420px;min-height:320px}
+  .page-free .proj-actions{padding:0}
+
+  .wrong-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin-top:8px}
+  .wrong-grid .wrong-card{margin-top:0;padding:20px}
+  .page-wrong .wrong-tools .btn.primary{flex:0 0 auto}
+
+  .rep-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .report-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 16px;align-items:start;margin-top:16px}
+  .report-cols > .section{margin-top:0}
+  .report-cols > .section:first-child{grid-row:span 2}
+
+  .quiz-shell{max-width:760px;padding:0 24px 104px}
+  .quiz-top{top:0;margin:0 -24px;padding:24px 24px 12px}
+  .quiz-body{padding-top:24px}
+  .quiz-foot{max-width:760px;padding:14px 24px 22px}
+  .result-shell{padding-bottom:64px}
+  .overlay{align-items:center;padding:24px}
+  .sheet{max-width:480px;border-radius:24px;padding:18px 22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.18);animation:dialogIn .24s var(--ease)}
+  .sheet-grid{max-width:360px;margin-left:auto;margin-right:auto}
+  .sheet-foot{max-width:360px;margin-left:auto;margin-right:auto}
+  .grabber{display:none}
+  .dialog{max-width:340px}
+  .rev-item summary{padding:16px 20px}
+  .rev-body{padding:14px 20px 18px}
+  .toast{bottom:100px}
+}
+@media (min-width:980px) and (hover:hover){
+  .quick,.tool{transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+  .quick:hover,.tool:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+  .btn.primary:hover{background:var(--blue-dark)}
+  .btn.soft:hover,.btn.ghost:hover{filter:brightness(.97)}
+  .list-row:hover{background:#F5F5F8}
+  .tab:not(.active):hover{background:rgba(118,118,128,.08);color:var(--label)}
+  .opt:hover:not(:disabled){border-color:#C7C7CC}
+  .tb-example:hover{opacity:.72}
+  .snip-btn:hover:not(:disabled){background:rgba(255,255,255,.16)}
+  .icon-btn:hover{filter:brightness(.96)}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1066,8 +1189,480 @@ var BIG = [
       { label: '输入 10 3 时输出 120', pts: 2, kind: 'test', input: '10 3', expected: '120' }
     ],
     solution: 'def fact(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n\nn, m = map(int, input().split())\nprint(fact(n) // (fact(m) * fact(n - m)))\n'
+  },
+  {
+    id: 'tb1', group: 'textbook', src: '例3.12', ch: 3, title: '统计字符分类', pts: 10, tags: ['字符串', '循环'],
+    desc: '课本例 3.12：输入一行字符串，分别统计其中英文字母、数字、空格和其他字符的个数。例如输入 `abc 123!`，输出字母 3 个、数字 3 个、空格 1 个、其他 1 个。',
+    io: '输入：一行字符串（可以包含空格）\n输出：四行统计结果\n字母:x\n数字:x\n空格:x\n其他:x',
+    tip: '用 `for` 遍历字符串的每个字符，再配合 `isalpha()`、`isdigit()`、`isspace()` 分类计数。',
+    hints: [
+      '先定义四个计数器：`letters = digits = spaces = others = 0`。',
+      '遍历 `s = input()` 读到的每个字符：用 `ch.isalpha()` 判断字母、`ch.isdigit()` 判断数字、`ch.isspace()` 判断空格，其余归到其他。',
+      '最后按“字母 / 数字 / 空格 / 其他”四行输出，冒号用英文冒号。'
+    ],
+    starter: '# 请统计一行字符串中字母、数字、空格、其他字符的个数\ns = input()\n',
+    scoring: [
+      { label: '使用循环遍历字符串', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '用 for ch in s 遍历每个字符' },
+      { label: '使用 isalpha/isdigit/isspace 分类', pts: 2, kind: 'regex', pattern: 'isalpha|isdigit|isspace', hint: '用字符判断方法分类' },
+      { label: '输入 abc 123! 时输出正确', pts: 2, kind: 'test', input: 'abc 123!', expected: '字母:3\n数字:3\n空格:1\n其他:1' },
+      { label: '输入 Python 3.5 时输出正确', pts: 2, kind: 'test', input: 'Python 3.5', expected: '字母:6\n数字:2\n空格:1\n其他:1' },
+      { label: '输入三个空格时输出正确', pts: 2, kind: 'test', input: '   ', expected: '字母:0\n数字:0\n空格:3\n其他:0' }
+    ],
+    solution: 's = input()\nletters = digits = spaces = others = 0\nfor ch in s:\n    if ch.isalpha():\n        letters += 1\n    elif ch.isdigit():\n        digits += 1\n    elif ch.isspace():\n        spaces += 1\n    else:\n        others += 1\nprint(f"字母:{letters}")\nprint(f"数字:{digits}")\nprint(f"空格:{spaces}")\nprint(f"其他:{others}")\n'
+  },
+  {
+    id: 'tb2', group: 'textbook', src: '例3.17', ch: 3, title: '阶乘之和', pts: 10, tags: ['循环', '累加'],
+    desc: '课本例 3.17：计算并输出 `1! + 2! + 3! + … + 20!` 的值。',
+    io: '输入：无\n输出：一个整数，即阶乘之和',
+    tip: '用一个变量 `fact` 保存当前阶乘，每轮先乘 i 再加上去，避免重复计算。',
+    hints: [
+      '设累加和 `total = 0`、当前阶乘 `fact = 1`。',
+      '在 `for i in range(1, 21):` 里，先 `fact *= i`，再 `total += fact`。',
+      '循环结束后 `print(total)`，不要自己算出数字再直接打印。'
+    ],
+    starter: '# 请计算 1! + 2! + ... + 20! 并输出\n',
+    scoring: [
+      { label: '使用循环结构', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '用 for/while 循环计算' },
+      { label: '用累乘计算阶乘', pts: 2, kind: 'regex', pattern: '\\*=', hint: '用 *= 累乘当前阶乘' },
+      { label: '输出阶乘之和', pts: 6, kind: 'test', input: '', expected: '2561327494111820313' }
+    ],
+    solution: 'total = 0\nfact = 1\nfor i in range(1, 21):\n    fact *= i\n    total += fact\nprint(total)\n'
+  },
+  {
+    id: 'tb3', group: 'textbook', src: '例3.23', ch: 3, title: '百钱买百鸡', pts: 10, tags: ['穷举'],
+    desc: '课本例 3.23：公鸡 5 文一只、母鸡 3 文一只、小鸡 1 文 3 只。用 100 文钱恰好买 100 只鸡，输出所有方案，每行一种：`鸡翁 x 鸡母 y 鸡雏 z`（数字之间一个空格），按公鸡数量从小到大。',
+    io: '输入：无\n输出：每行一种方案\n鸡翁 x 鸡母 y 鸡雏 z',
+    tip: '公鸡最多 20 只、母鸡最多 33 只；小鸡数量要能被 3 整除，并且三种鸡一共 100 只。',
+    hints: [
+      '用两层循环枚举公鸡 `cock`（0～20）和母鸡 `hen`（0～33），小鸡 `chick = 100 - cock - hen`。',
+      '判断三个条件：`chick >= 0`、`chick % 3 == 0`、`5 * cock + 3 * hen + chick // 3 == 100`。',
+      '每找到一种方案，输出“鸡翁 … 鸡母 … 鸡雏 …”，用 f-string 最方便。'
+    ],
+    starter: '# 请输出 100 文买 100 只鸡的所有方案\n',
+    scoring: [
+      { label: '使用循环枚举', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '用 for 枚举公鸡和母鸡数量' },
+      { label: '判断小鸡数量能被 3 整除', pts: 2, kind: 'regex', pattern: '%\\s*3|//\\s*3', hint: '用 chick % 3 == 0 和 chick // 3' },
+      { label: '输出全部 4 种方案', pts: 6, kind: 'test', input: '', expected: '鸡翁 0 鸡母 25 鸡雏 75\n鸡翁 4 鸡母 18 鸡雏 78\n鸡翁 8 鸡母 11 鸡雏 81\n鸡翁 12 鸡母 4 鸡雏 84' }
+    ],
+    solution: 'for cock in range(0, 21):\n    for hen in range(0, 34):\n        chick = 100 - cock - hen\n        if chick >= 0 and chick % 3 == 0 and 5 * cock + 3 * hen + chick // 3 == 100:\n            print(f"鸡翁 {cock} 鸡母 {hen} 鸡雏 {chick}")\n'
+  },
+  {
+    id: 'tb4', group: 'textbook', src: '例3.24', ch: 3, title: '斐波那契前 20 项', pts: 10, tags: ['迭代'],
+    desc: '课本例 3.24：斐波那契数列前两项都是 1，从第 3 项起每一项等于前两项之和。输出前 20 项，用空格隔开。',
+    io: '输入：无\n输出：前 20 项，一行空格分隔',
+    tip: '用 `a, b = 1, 1` 保存相邻两项，循环 20 次：先输出 a，再让 a、b 一起向前推进。',
+    hints: [
+      '初始化 `a, b = 1, 1`，准备循环 20 次。',
+      '每轮把 `a` 加进结果列表，然后执行 `a, b = b, a + b`。',
+      '最后 `print(" ".join(map(str, ans)))`，注意输出里不要有多余空行。'
+    ],
+    starter: '# 请输出斐波那契数列的前 20 项\n',
+    scoring: [
+      { label: '使用循环结构', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '用循环生成 20 项' },
+      { label: '体现相邻两项相加的递推', pts: 2, kind: 'regex', pattern: '\\w+\\s*\\+\\s*\\w+', hint: '用 a + b 计算下一项' },
+      { label: '输出前 20 项', pts: 6, kind: 'test', input: '', expected: '1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765' }
+    ],
+    solution: 'a, b = 1, 1\nans = []\nfor _ in range(20):\n    ans.append(a)\n    a, b = b, a + b\nprint(" ".join(map(str, ans)))\n'
+  },
+  {
+    id: 'tb5', group: 'textbook', src: '例3.5', ch: 3, title: '阶梯电价计算', pts: 10, tags: ['多分支'],
+    desc: '课本例 3.5：阶梯电价规则——用电量不超过 260 度的部分 0.68 元/度；261～600 度的部分 0.73 元/度；超过 600 度的部分 0.98 元/度。输入用电量（整数度），输出应交电费，保留两位小数。',
+    io: '输入：一个整数，表示用电量（度）\n输出：电费，保留两位小数\n例如输入 650，输出 474.00',
+    tip: '分三段计算：前 260 度始终按 0.68；第二段只对超出 260 的部分按 0.73；第三段只对超出 600 的部分按 0.98。',
+    hints: [
+      '读入整数 `n = int(input())`，用 if/elif/else 分三档。',
+      '第一档 `n <= 260`：`price = n * 0.68`；第二档 `n <= 600`：`260 * 0.68 + (n - 260) * 0.73`。',
+      '第三档：前 260 度 + 260 到 600 的 340 度 + 超出 600 的部分，最后 `print(f"{price:.2f}")`。'
+    ],
+    starter: '# 请按阶梯电价规则计算电费，保留两位小数\n',
+    scoring: [
+      { label: '使用 if/elif 多分支', pts: 2, kind: 'regex', pattern: '\\belif\\b', hint: '用 if/elif/else 分档计算' },
+      { label: '使用 0.68/0.73/0.98 阶梯单价', pts: 2, kind: 'regex', pattern: '0\\.68.*0\\.73|0\\.73.*0\\.98', hint: '分段用到 0.68、0.73、0.98 三个单价' },
+      { label: '输入 100 输出 68.00', pts: 2, kind: 'test', input: '100', expected: '68.00' },
+      { label: '输入 300 输出 206.00', pts: 2, kind: 'test', input: '300', expected: '206.00' },
+      { label: '输入 650 输出 474.00', pts: 2, kind: 'test', input: '650', expected: '474.00' }
+    ],
+    solution: 'n = int(input())\nif n <= 260:\n    price = n * 0.68\nelif n <= 600:\n    price = 260 * 0.68 + (n - 260) * 0.73\nelse:\n    price = 260 * 0.68 + 340 * 0.73 + (n - 600) * 0.98\nprint(f"{price:.2f}")\n'
+  },
+  {
+    id: 'tb6', group: 'textbook', src: '例4.5', ch: 4, title: 'GDP 降序排序', pts: 10, tags: ['列表', '排序'],
+    desc: '课本例 4.5：把城市名称和 GDP 存成“列表嵌套元组”，按 GDP 从高到低排序，并逐行输出城市名称。编辑器里已给出 6 个城市的数据，直接排序即可。',
+    io: '输出：按 GDP 从高到低，每行一个城市名\n苏州\n南京\n无锡\n南通\n常州\n徐州',
+    tip: '用 `data.sort(key=lambda x: x[1], reverse=True)`，其中 `x[1]` 是元组里的 GDP。',
+    hints: [
+      '每个元素是 `(城市, GDP)` 元组，GDP 在元组的下标 1 位置。',
+      '用 `data.sort(key=lambda x: x[1], reverse=True)` 原地按 GDP 降序排序。',
+      '排序后再遍历：`for name, gdp in data: print(name)`。'
+    ],
+    starter: '# 请按 GDP 从高到低排序并逐行输出城市名\ndata = [("南京", 16907), ("苏州", 23958), ("无锡", 14850), ("南通", 11380), ("常州", 9550), ("徐州", 8458)]\n',
+    scoring: [
+      { label: '使用 sort 或 sorted 排序', pts: 3, kind: 'regex', pattern: '\\.sort\\s*\\(|\\bsorted\\s*\\(', hint: '用 sort() 或 sorted() 排序' },
+      { label: '用 key/lambda 指定 GDP 排序依据', pts: 3, kind: 'regex', pattern: 'key\\s*=|lambda', hint: '用 key=lambda x: x[1] 指定按 GDP 排序' },
+      { label: '输出正确顺序', pts: 4, kind: 'test', input: '', expected: '苏州\n南京\n无锡\n南通\n常州\n徐州' }
+    ],
+    solution: 'data = [("南京", 16907), ("苏州", 23958), ("无锡", 14850), ("南通", 11380), ("常州", 9550), ("徐州", 8458)]\ndata.sort(key=lambda x: x[1], reverse=True)\nfor name, gdp in data:\n    print(name)\n'
+  },
+  {
+    id: 'tb7', group: 'textbook', src: '例5.23', ch: 5, title: '递归阶乘', pts: 10, tags: ['函数', '递归'],
+    desc: '课本例 5.23：用递归函数计算 n 的阶乘。输入一个非负整数 n，输出 n!（规定 0! = 1）。',
+    io: '输入：一个整数 n（n ≥ 0）\n输出：n 的阶乘',
+    tip: '递归要有出口：`n <= 1` 时返回 1；否则返回 `n * fac(n - 1)`。',
+    hints: [
+      '先写 `def fac(n):`。',
+      '递归出口：`if n <= 1: return 1`；递归关系：`return n * fac(n - 1)`。',
+      '主程序读入 n 并 `print(fac(n))`；注意 `fac(0)` 也要等于 1。'
+    ],
+    starter: '# 请用递归函数计算 n! 并输出\n',
+    scoring: [
+      { label: '定义函数', pts: 2, kind: 'regex', pattern: '\\bdef\\s+\\w+\\s*\\(', hint: '用 def 定义递归函数' },
+      { label: '函数递归调用自身', pts: 2, kind: 'regex', pattern: '\\w+\\s*\\(\\s*n\\s*-\\s*1\\s*\\)', hint: '在函数中调用自身，如 fac(n - 1)' },
+      { label: '输入 4 输出 24', pts: 2, kind: 'test', input: '4', expected: '24' },
+      { label: '输入 1 输出 1', pts: 2, kind: 'test', input: '1', expected: '1' },
+      { label: '输入 10 输出 3628800', pts: 2, kind: 'test', input: '10', expected: '3628800' }
+    ],
+    solution: 'def fac(n):\n    if n <= 1:\n        return 1\n    return n * fac(n - 1)\n\nn = int(input())\nprint(fac(n))\n'
+  },
+  {
+    id: 'tb8', group: 'textbook', src: '例5.24', ch: 5, title: '递归二分查找', pts: 12, tags: ['函数', '递归'],
+    desc: '课本例 5.24：用递归实现二分查找。第一行输入若干已升序排列的整数，第二行输入目标值 target。找到就输出它在列表中的下标（从 0 开始），找不到输出 -1。',
+    io: '输入：\n第一行：升序整数，空格分隔\n第二行：目标值 target\n输出：下标 或 -1',
+    tip: '每次取中点 mid，比较 nums[mid] 与 target，把查找范围缩小到左半段或右半段。',
+    hints: [
+      '定义函数 `def bs(nums, target, left, right):`，边界是 `left > right` 时返回 -1。',
+      '算中点 `mid = (left + right) // 2`；相等返回 mid；小于目标就递归查右半段 `mid + 1` 到 `right`，否则查左半段。',
+      '主程序读取第一行整数列表和第二行 target，输出 `bs(nums, target, 0, len(nums) - 1)`。'
+    ],
+    starter: '# 请用递归实现二分查找\n',
+    scoring: [
+      { label: '定义二分查找函数', pts: 2, kind: 'regex', pattern: '\\bdef\\s+\\w+\\s*\\(', hint: '用 def 定义二分查找函数' },
+      { label: '函数递归缩小查找区间', pts: 2, kind: 'regex', pattern: '\\w+\\s*\\([^\\n]*mid\\s*[+-]\\s*1', hint: '递归调用时传入 mid + 1 或 mid - 1' },
+      { label: '查找 7 返回下标 3', pts: 2, kind: 'test', input: '1 3 5 7 9 11\n7', expected: '3' },
+      { label: '查找第一个元素 1 返回 0', pts: 2, kind: 'test', input: '1 3 5 7 9 11\n1', expected: '0' },
+      { label: '查找不存在的 8 返回 -1', pts: 2, kind: 'test', input: '1 3 5 7 9 11\n8', expected: '-1' },
+      { label: '查找 4 返回下标 1', pts: 2, kind: 'test', input: '2 4 6\n4', expected: '1' }
+    ],
+    solution: 'def bs(nums, target, left, right):\n    if left > right:\n        return -1\n    mid = (left + right) // 2\n    if nums[mid] == target:\n        return mid\n    if nums[mid] < target:\n        return bs(nums, target, mid + 1, right)\n    return bs(nums, target, left, mid - 1)\n\nnums = list(map(int, input().split()))\ntarget = int(input())\nprint(bs(nums, target, 0, len(nums) - 1))\n'
+  },
+  {
+    id: 'tb9', group: 'textbook', src: '例5.29', ch: 5, title: '输出 2～20 的素数', pts: 10, tags: ['函数', '循环'],
+    desc: '课本例 5.29：编写函数判断一个数是否为素数，再输出 2～20 之间（包含 2 和 20）的所有素数，用空格隔开。',
+    io: '输入：无\n输出：2～20 之间的素数，空格分隔',
+    tip: '先写 `is_prime(n)`：小于 2 不是素数；再从 2 试到 `int(n ** 0.5)`，能整除就不是素数。',
+    hints: [
+      '定义 `def is_prime(n):`，`n < 2` 返回 `False`。',
+      '用 `for i in range(2, int(n ** 0.5) + 1):` 检查能否整除，能整除返回 `False`；否则返回 `True`。',
+      '最后一行用 `" ".join(...)` 把 `range(2, 21)` 中满足条件的素数拼起来输出。'
+    ],
+    starter: '# 请定义素数判断函数，输出 2～20 之间的所有素数\n',
+    scoring: [
+      { label: '定义函数', pts: 2, kind: 'regex', pattern: '\\bdef\\s+\\w+\\s*\\(', hint: '用 def 定义素数判断函数' },
+      { label: '使用循环判断', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '在函数或主程序中用循环' },
+      { label: '输出正确的素数序列', pts: 6, kind: 'test', input: '', expected: '2 3 5 7 11 13 17 19' }
+    ],
+    solution: 'def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprint(" ".join(str(x) for x in range(2, 21) if is_prime(x)))\n'
+  },
+  {
+    id: 'tb10', group: 'textbook', src: '例5.30', ch: 5, title: '水仙花数', pts: 10, tags: ['函数', '循环'],
+    desc: '课本例 5.30：利用函数求 1000 以内所有 3 位数水仙花数（各位数字的立方和等于它本身），用空格隔开输出。',
+    io: '输入：无\n输出：所有 3 位水仙花数，空格分隔',
+    tip: '三位数拆位：百位 `n // 100`、十位 `n // 10 % 10`、个位 `n % 10`，再判断立方和是否等于 n。',
+    hints: [
+      '定义函数 `def is_narcissistic(n):` 返回 True/False。',
+      '拆出百位、十位、个位，比较 `a ** 3 + b ** 3 + c ** 3 == n`。',
+      '遍历 `range(100, 1000)`，把满足条件的数用空格拼成一行输出。'
+    ],
+    starter: '# 请定义函数求 1000 以内的 3 位水仙花数并输出\n',
+    scoring: [
+      { label: '定义函数', pts: 2, kind: 'regex', pattern: '\\bdef\\s+\\w+\\s*\\(', hint: '用 def 定义水仙花数判断函数' },
+      { label: '使用循环遍历 3 位数', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '遍历 100～999' },
+      { label: '输出所有水仙花数', pts: 6, kind: 'test', input: '', expected: '153 370 371 407' }
+    ],
+    solution: 'def is_narcissistic(n):\n    a = n // 100\n    b = n // 10 % 10\n    c = n % 10\n    return n == a ** 3 + b ** 3 + c ** 3\n\nprint(" ".join(str(x) for x in range(100, 1000) if is_narcissistic(x)))\n'
+  },
+  {
+    id: 'tb11', group: 'textbook', src: '训练5.9', ch: 5, title: '1000 以内的完数', pts: 10, tags: ['函数', '循环'],
+    desc: '训练 5.9：一个数恰好等于它除自身以外的所有因子之和，就称为“完数”。例如 6 = 1 + 2 + 3。编程找出 1000 以内的所有完数，用空格隔开输出。',
+    io: '输入：无\n输出：1000 以内（不含 1000）的所有完数，空格分隔',
+    tip: '对每个数 n，从 1 到 n-1 枚举因子并累加，最后判断因子和是否等于 n。',
+    hints: [
+      '写一个函数 `def is_perfect(n):`：用 `total = 0` 累加因子。',
+      '`for i in range(1, n): if n % i == 0: total += i`，返回 `total == n`。',
+      '遍历 `range(2, 1000)`，把完数用空格拼成一行输出。'
+    ],
+    starter: '# 请找出 1000 以内的所有完数并输出\n',
+    scoring: [
+      { label: '使用循环结构', pts: 2, kind: 'regex', pattern: '\\b(for|while)\\b', hint: '用循环枚举因子' },
+      { label: '枚举因子并累加', pts: 2, kind: 'regex', pattern: '%\\s*\\w+|\\bsum\\s*\\(', hint: '用 n % i 判断因子并累加' },
+      { label: '输出全部完数', pts: 6, kind: 'test', input: '', expected: '6 28 496' }
+    ],
+    solution: 'def is_perfect(n):\n    total = 0\n    for i in range(1, n):\n        if n % i == 0:\n            total += i\n    return total == n\n\nprint(" ".join(str(x) for x in range(2, 1000) if is_perfect(x)))\n'
+  },
+  {
+    id: 'tb12', group: 'textbook', src: '训练5.5', ch: 5, title: '平均值与低于平均值个数', pts: 10, tags: ['函数', '参数'],
+    desc: '训练 5.5：编写函数 cacluate，接收任意多个数，返回一个元组：第一个值是这些数的平均值，第二个值是其中小于平均值的数的个数（函数名按教材拼写 cacluate）。输入第一行是整数 n，第二行是 n 个整数；输出平均值（保留两位小数）和个数，用空格隔开。',
+    io: '输入：\n第一行：整数 n\n第二行：n 个整数，空格分隔\n输出：平均值（保留 2 位小数） 小于平均值的个数\n例如：\n4\n10 20 30 40\n→ 25.00 2',
+    tip: '用 `*nums` 接收任意多个实参；求平均后统计 `< avg` 的个数，最后返回二元组。',
+    hints: [
+      '定义 `def cacluate(*nums):`，`*nums` 会把传入的所有数收集成元组。',
+      '`avg = sum(nums) / len(nums)`，再数一数 `x < avg` 的个数。',
+      '`return avg, count`；主程序读入 n、再读第二行整数，解包后用 `print(f"{avg:.2f} {count}")` 输出。'
+    ],
+    starter: '# 请定义 cacluate(*nums)，返回平均值和小于平均值的个数\n',
+    scoring: [
+      { label: '定义 cacluate 函数', pts: 2, kind: 'regex', pattern: '\\bdef\\s+cacluate\\s*\\(', hint: '定义 def cacluate(...)' },
+      { label: '用可变长参数接收任意多个数', pts: 2, kind: 'regex', pattern: '\\*\\s*\\w+', hint: '用 *nums 接收任意多个参数' },
+      { label: '输入 10 20 30 40 时输出 25.00 2', pts: 2, kind: 'test', input: '4\n10 20 30 40', expected: '25.00 2' },
+      { label: '输入 1 2 3 4 5 时输出 3.00 2', pts: 2, kind: 'test', input: '5\n1 2 3 4 5', expected: '3.00 2' },
+      { label: '输入 1 2 4 时输出 2.33 2', pts: 2, kind: 'test', input: '3\n1 2 4', expected: '2.33 2' }
+    ],
+    solution: 'def cacluate(*nums):\n    avg = sum(nums) / len(nums)\n    count = 0\n    for x in nums:\n        if x < avg:\n            count += 1\n    return avg, count\n\nn = int(input())\nnums = list(map(int, input().split()))\navg, count = cacluate(*nums)\nprint(f"{avg:.2f} {count}")\n'
   }
 ];
+
+'use strict';
+/* ---------- 课本精读：按小节重新排版的第 1–5 章导读 ---------- */
+var TEXTBOOK = [
+  {
+    ch: 1, title: '第 1 章 · 绪论', sub: 'Python 的历史、特点与运行方式', minutes: 3,
+    intro: '先弄清楚 Python 是一门什么样的语言、它的名字从哪里来，以及我们平时写的 .py 文件是如何被运行的。',
+    sections: [
+      {
+        h: '1.1 Python 的由来与版本',
+        blocks: [
+          { t: 'p', x: 'Python 由荷兰人 Guido van Rossum（吉多·范罗苏姆）于 1989 年圣诞节期间开始设计，1991 年 2 月发布第一个公开版本。Python 这个名字取自英国喜剧团体 Monty Python，和“蟒蛇”并没有关系。' },
+          { t: 'p', x: 'Python 3.x 与 Python 2.x 并不兼容；Python 2 早已停止维护，现在写新程序直接使用 Python 3。我们课程和考试使用的都是 Python 3.x。' },
+          { t: 'note', x: 'Python 是解释型语言：写好的 `.py` 源代码由解释器逐条执行，不需要先编译成机器码。' }
+        ]
+      },
+      {
+        h: '1.2 语言特点与优缺点',
+        blocks: [
+          { t: 'p', x: 'Python 的设计哲学强调代码的可读性。它被广泛使用，主要有下面这些特点：' },
+          { t: 'ul', x: ['语法优美、简单易学，同样功能往往代码更短；', '开源、可扩展、可移植：同一份代码通常可以在 Windows、macOS、Linux 上运行；', '有丰富的标准库和第三方库，开发效率高。'] },
+          { t: 'p', x: '它的缺点也要心里有数：解释执行导致运行速度相对较慢；源代码以文本形式发布，加密困难。常见的解释器有 CPython（官方实现，用 C 语言编写）、PyPy、Jython 等。' }
+        ]
+      },
+      {
+        h: '1.3 运行 Python 的两种方式',
+        blocks: [
+          { t: 'p', x: '第一种是交互式：在终端输入 `python` 进入交互环境，提示符是 `>>>`，输入一行执行一行，适合验证小段代码。第二种是文件方式：把代码写进扩展名为 `.py` 的文件，再运行 `python first.py`。' },
+          { t: 'code', x: '>>> 2 + 3\n5\n>>> print("Hello, Python!")\nHello, Python!' },
+          { t: 'code', x: '# first.py\nprint("Hello, Python!")' },
+          { t: 'p', x: 'IDLE 是 Python 自带的简易开发环境；PyCharm 是常用的第三方 IDE，有社区版和专业版。IDLE 和 PyCharm 都不是解释器，真正执行代码的是 Python 解释器。' }
+        ]
+      },
+      {
+        h: '1.4 应用领域与学习建议',
+        blocks: [
+          { t: 'p', x: 'Python 常见于 Web 开发、网络爬虫、数据分析与科学计算、人工智能、自动化运维等方向。而操作系统内核、浏览器引擎等对性能要求极高的底层软件，仍然常用 C/C++ 编写。' },
+          { t: 'ul', x: ['看懂一段代码不够，要在编辑器里亲手敲一遍；', '遇到报错先读错误信息的最后一行；', '每学完一章，用选择题和上机题各练一遍。'] },
+          { t: 'note', x: '本章没有需要编程的课本例题，先把运行方式练熟：能独立写出并运行 `first.py`。' }
+        ]
+      }
+    ],
+    examples: []
+  },
+  {
+    ch: 2, title: '第 2 章 · 语法基础', sub: '标识符、数据类型、运算符与输入输出', minutes: 5,
+    intro: '这一章是整门课的地基：变量怎么起名、字符串怎么切片、运算符怎么算、input 和 print 怎么写格式。',
+    sections: [
+      {
+        h: '2.1 标识符、关键字与变量',
+        blocks: [
+          { t: 'p', x: '标识符就是给变量、函数等起的名字。它只能由字母、数字和下划线组成，不能以数字开头，不能和关键字重名，并且区分大小写。`if`、`else`、`for`、`while`、`def`、`class`、`import`、`return`、`True`、`False`、`None` 都是关键字。' },
+          { t: 'p', x: 'Python 的变量不需要提前声明类型，给变量赋值的同时就创建了它：`score = 95`。变量可以理解为贴在值上的一个标签，之后再赋值会指向新的值。' },
+          { t: 'code', x: 'name = "小明"\nscore = 95\nscore = score + 5      # 变量可以重新赋值\nprint(name, score)     # 小明 100' },
+          { t: 'note', x: '变量名要见名知意：普通变量用小写加下划线（如 `max_score`），常量习惯全大写（如 `PI`）。' }
+        ]
+      },
+      {
+        h: '2.2 数字与字符串',
+        blocks: [
+          { t: 'p', x: '数字类型包括整数 `int`、浮点数 `float`、复数 `complex`，以及只有 `True` 和 `False` 两个值的布尔型。整数可以直接写二进制（`0b1010`）、八进制（`0o17`）、十六进制（`0x1f`）。' },
+          { t: 'p', x: '字符串用单引号、双引号或三引号括起来。它支持索引和切片：下标从 0 开始，也可以从 -1 倒着数；切片 `s[start:stop:step]` 含头不含尾，`s[::-1]` 可以把字符串反转。`+` 用来拼接，`*` 用来重复。' },
+          { t: 'code', x: 's = "Python"\nprint(s[0], s[-1])     # P n\nprint(s[1:4])           # yth\nprint(s[::-1])          # nohtyP\nprint(len(s))           # 6' }
+        ]
+      },
+      {
+        h: '2.3 运算符与表达式',
+        blocks: [
+          { t: 'p', x: '运算符分为算术运算（`+ - * / // % **`）、赋值运算（`=` 以及 `+=` 等）、比较运算、逻辑运算（`and or not`）、位运算、成员运算（`in`、`not in`）和身份运算（`is`、`is not`）。' },
+          { t: 'p', x: '比较运算符可以连写，例如 `60 <= score < 80` 表示“大于等于 60 并且小于 80”。逻辑运算 `and` 两边都为真才为真，`or` 有一边为真就为真，`not` 取反。' },
+          { t: 'code', x: 'score = 75\nprint(60 <= score < 80)        # True\nprint(score >= 60 and score < 80)  # True\nprint(7 // 2, 7 % 2, 2 ** 10)  # 3 1 1024' }
+        ]
+      },
+      {
+        h: '2.4 输入、输出与格式化',
+        blocks: [
+          { t: 'p', x: '`input()` 从键盘读入一行，返回值永远是字符串。要当作数字使用，必须用 `int()` 或 `float()` 转换。`print()` 默认以空格分隔多个值、以换行结尾，可以用 `sep` 和 `end` 修改。' },
+          { t: 'code', x: 'name = input()\nage = int(input())\nprint(f"{name} 今年 {age} 岁，明年 {age + 1} 岁")\nprint("{:>8}".format("Python"))' },
+          { t: 'p', x: '格式化输出有三代写法：`%` 占位符、`format()` 方法和 f-string。f-string 以 `f` 开头，在花括号里直接写表达式，后面可以加格式说明符：`.2f` 保留两位小数，`08d` 表示宽度 8、左边补 0，`<`、`>`、`^` 分别表示左对齐、右对齐、居中。' },
+          { t: 'code', x: 'x = 12345.456\nprint(f"{x:.2f}")       # 12345.46\nprint(f"{123:08d}")    # 00000123\nprint(f"{7:<5d}|")    # 7    |' },
+          { t: 'note', x: '在线判题时不要给 `input()` 加提示文字，否则提示语会被输出、导致答案格式不符。' }
+        ]
+      },
+      {
+        h: '2.5 注释、缩进与代码规范',
+        blocks: [
+          { t: 'p', x: '`#` 之后是单行注释，三引号可以写多行字符串（放在函数开头时通常作为文档字符串）。Python 用缩进表示代码块，一般采用 4 个空格，不能把 Tab 和空格混用。' },
+          { t: 'ul', x: ['运算符两边加空格，逗号后面加空格；', '函数和类之间空两行，逻辑相关的代码放在一起；', '起名用英文单词加下划线，避免用拼音和单个字母（循环变量 i、j 除外）。'] }
+        ]
+      }
+    ],
+    examples: []
+  },
+  {
+    ch: 3, title: '第 3 章 · 流程控制', sub: '分支、循环、穷举法与迭代', minutes: 6,
+    intro: '程序不再一条道走到黑：用 if 做判断，用 for/while 重复执行，用穷举和迭代解决“算得出来”的问题。',
+    sections: [
+      {
+        h: '3.1 分支结构：让程序会判断',
+        blocks: [
+          { t: 'p', x: '分支结构有单分支 `if`、双分支 `if-else`、多分支 `if-elif-else` 以及嵌套分支。条件后面要写冒号，下一行的代码块要缩进。程序从上往下依次检查条件，只会执行第一个成立的分支。' },
+          { t: 'code', x: 'score = int(input())\nif score >= 90:\n    print("A")\nelif score >= 80:\n    print("B")\nelif score >= 70:\n    print("C")\nelse:\n    print("继续加油")' },
+          { t: 'p', x: '条件表达式 `A if 条件 else B` 可以把简单的双分支压成一行，例如 `grade = "及格" if score >= 60 else "不及格"`。' }
+        ]
+      },
+      {
+        h: '3.2 循环结构：重复做一件事',
+        blocks: [
+          { t: 'p', x: '`while` 是条件循环：条件为真就一直执行，适合次数不确定的情况；`for-in` 是遍历循环：依次取出序列中的元素，配合 `range()` 可以实现计数循环。写循环前先想清楚三要素：初始值、循环条件、循环变量的更新。' },
+          { t: 'code', x: 'total = 0\nfor i in range(1, 101):\n    total += i\nprint(total)          # 5050' }
+        ]
+      },
+      {
+        h: '3.3 循环控制与嵌套',
+        blocks: [
+          { t: 'p', x: '`break` 立即结束整个循环；`continue` 只跳过本次循环剩下的语句，进入下一次循环。一个循环里面还可以再放循环，这就是循环嵌套——外层循环每执行一次，内层循环要完整地跑一遍。' },
+          { t: 'code', x: 'total = 0\nfact = 1\nfor i in range(1, 21):\n    fact *= i\n    total += fact\nprint(total)          # 2561327494111820313' },
+          { t: 'note', x: '嵌套循环里，`break` 只跳出它所在的那一层循环。' }
+        ]
+      },
+      {
+        h: '3.4 穷举法与迭代',
+        blocks: [
+          { t: 'p', x: '穷举法（枚举法）：把可能的情况一一列举出来，再用条件筛选出正确答案。它不需要多聪明的算法，只需要把循环的范围和判断条件写对。迭代：确定迭代变量和递推关系，让前一步的结果推出后一步的结果。' },
+          { t: 'code', x: '# 百钱买百鸡\nfor cock in range(0, 21):\n    for hen in range(0, 34):\n        chick = 100 - cock - hen\n        if chick >= 0 and chick % 3 == 0 and 5 * cock + 3 * hen + chick // 3 == 100:\n            print(cock, hen, chick)' },
+          { t: 'code', x: '# 斐波那契数列的前 20 项\na, b = 1, 1\nfor _ in range(20):\n    print(a, end=" ")\n    a, b = b, a + b' }
+        ]
+      }
+    ],
+    examples: [
+      { src: '例3.5', title: '阶梯电价计算', bigId: 'tb5' },
+      { src: '例3.12', title: '统计字符分类', bigId: 'tb1' },
+      { src: '例3.17', title: '阶乘之和', bigId: 'tb2' },
+      { src: '例3.23', title: '百钱买百鸡', bigId: 'tb3' },
+      { src: '例3.24', title: '斐波那契前 20 项', bigId: 'tb4' }
+    ]
+  },
+  {
+    ch: 4, title: '第 4 章 · 高级数据类型', sub: '列表、元组、字典与集合', minutes: 6,
+    intro: '前面一次只能存一个值，这一章一次存一组：列表能改、元组不许改、字典用名字查值、集合专门去重。',
+    sections: [
+      {
+        h: '4.1 列表与列表生成式',
+        blocks: [
+          { t: 'p', x: '列表 `list` 是有序、可变的序列，用方括号写，可以存放不同类型的数据。下标从 0 开始，也可以切片。常用操作：`append()` 末尾追加、`extend()` 合并、`insert()` 插入、`pop()` 删除并返回、`remove()` 按值删除、`sort()` 原地排序。' },
+          { t: 'code', x: 'nums = [3, 1, 4, 1, 5]\nnums.append(9)\nnums.sort(reverse=True)\nprint(nums)       # [9, 5, 4, 3, 1, 1]\n\nsquares = [x * x for x in range(6) if x % 2 == 0]\nprint(squares)    # [0, 4, 16]' },
+          { t: 'note', x: '`sort()` 会直接修改原列表并返回 `None`；`sorted()` 不改原列表，返回一个新的有序列表。' }
+        ]
+      },
+      {
+        h: '4.2 元组：不能改的序列',
+        blocks: [
+          { t: 'p', x: '元组 `tuple` 用圆括号写，和列表很像，但一旦创建就不能修改。只含一个元素的元组要写成 `(1,)`，那个逗号不能省略。元组可以用来让函数一次返回多个值，也常用于“列表嵌套元组”表示一行行数据。' },
+          { t: 'code', x: 'point = (3, 5)\nx, y = point\nprint(x + y)          # 8\nnums = tuple([1, 2, 3])\nprint(nums[1:])       # (2, 3)' }
+        ]
+      },
+      {
+        h: '4.3 字典：用名字查值',
+        blocks: [
+          { t: 'p', x: '字典 `dict` 保存的是“键:值”对。键必须唯一，而且只能是不可变类型（字符串、数字、元组），值可以是任意类型。用 `d[key]` 取值，如果键不存在会报错；用 `d.get(key, 默认值)` 更安全。`keys()`、`values()`、`items()` 分别遍历键、值和键值对。' },
+          { t: 'code', x: 'counts = {}\nfor ch in "abaca":\n    counts[ch] = counts.get(ch, 0) + 1\nfor k, v in counts.items():\n    print(k, v)\n# a 3\n# b 1\n# c 1' }
+        ]
+      },
+      {
+        h: '4.4 集合：去重与判重',
+        blocks: [
+          { t: 'p', x: '集合 `set` 里的元素不重复、也没有顺序。空集合要写成 `set()`，因为 `{}` 是空字典。集合最常用的两个场景：把列表里的重复元素去掉；快速判断一个元素是否在集合中。集合只能用 `for-in` 遍历，不能按下标访问。' },
+          { t: 'code', x: 'nums = [1, 2, 2, 3, 3, 3]\ns = set(nums)\nprint(s)          # {1, 2, 3}\nprint(2 in s)     # True\nprint(list(s))    # 顺序不确定' }
+        ]
+      },
+      {
+        h: '4.5 四种容器怎么选',
+        blocks: [
+          { t: 'ul', x: ['元素有序、后面还要增删改 → 列表；', '元素固定不改、想让函数返回多个值 → 元组；', '要用“名字”去查对应的值 → 字典；', '只关心“有没有”、需要去重 → 集合。'] },
+          { t: 'code', x: 'data = [("南京", 16907), ("苏州", 23958), ("无锡", 14850)]\ndata.sort(key=lambda x: x[1], reverse=True)\nfor name, gdp in data:\n    print(name, gdp)' }
+        ]
+      }
+    ],
+    examples: [
+      { src: '例4.5', title: 'GDP 降序排序', bigId: 'tb6' }
+    ]
+  },
+  {
+    ch: 5, title: '第 5 章 · 函数', sub: '参数、作用域、lambda、递归与模块', minutes: 8,
+    intro: '把一段反复使用的代码包装成函数，是写程序最重要的习惯。这一章内容最多：参数、lambda、作用域、递归、main 与模块，考试也最爱考。',
+    sections: [
+      {
+        h: '5.1 函数的定义与调用',
+        blocks: [
+          { t: 'p', x: '用 `def 函数名(参数列表):` 定义函数，函数体要缩进，用 `return` 把结果交回给调用者。没有 `return` 的函数返回 `None`。用 `函数名(实参)` 调用。' },
+          { t: 'code', x: 'def c_f(c):\n    return 32 + c * 1.8\n\nprint(c_f(30))    # 86.0' },
+          { t: 'note', x: '`return` 结束函数并返回值；`print` 只是把内容显示在屏幕上，二者不能混为一谈。' }
+        ]
+      },
+      {
+        h: '5.2 参数：默认、关键字与可变长',
+        blocks: [
+          { t: 'p', x: '定义函数时的参数叫形式参数，调用时传入的值叫实际参数。默认参数：`def power(x, n=2):`，默认参数必须放在参数列表的最后。关键字参数：调用时写 `student(age=18, name="张三", sex="男")`，顺序可以打乱。' },
+          { t: 'ul', x: ['`*args` 把多余的实参收集成一个元组；', '`**kwargs` 把多余的关键字参数收集成一个字典；', '可变参数通常放在普通参数后面，如 `def example(a, *args, **kwargs):`。'] },
+          { t: 'code', x: 'def power(x, n=2):\n    return x ** n\nprint(power(5))       # 25\nprint(power(4, 3))    # 64\n\ndef student(name, sex, **others):\n    info = {"name": name, "sex": sex}\n    info.update(others)\n    print(info)\nstudent("张三", "男", age=18, college="计算机")' }
+        ]
+      },
+      {
+        h: '5.3 lambda 与高阶函数',
+        blocks: [
+          { t: 'p', x: 'lambda 是一种写简单匿名函数的写法：`lambda 参数: 表达式`，它的结果就是表达式算出来的值，函数体里不能写语句。lambda 最常用来配合 `map`、`filter`、`sorted` 使用。' },
+          { t: 'code', x: 'square = lambda x: x * x\nprint(square(5))                          # 25\nprint(list(map(lambda x: x ** 2, [1, 2, 3])))  # [1, 4, 9]\nprint(list(filter(lambda x: x % 2 == 0, range(6))))  # [0, 2, 4]\nprint(sorted([(2, "b"), (1, "a")], key=lambda p: p[0]))' }
+        ]
+      },
+      {
+        h: '5.4 变量的作用域',
+        blocks: [
+          { t: 'p', x: '在函数内部定义的变量是局部变量，只在函数内部有效；在所有函数之外定义的变量是全局变量。函数内部可以读取全局变量；如果要在函数内部修改全局变量，必须先写 `global 变量名` 声明。' },
+          { t: 'code', x: 'gcount = 0\n\ndef add_one():\n    global gcount\n    gcount += 1\n\nadd_one()\nprint(gcount)   # 1' },
+          { t: 'note', x: '如果函数里给变量赋值、又没有写 global，Python 会把它当作局部变量；这时再去读取它就会报 `UnboundLocalError`。' }
+        ]
+      },
+      {
+        h: '5.5 递归函数',
+        blocks: [
+          { t: 'p', x: '递归就是函数在内部调用自己。写递归抓住两件事：递归出口（什么时候直接返回）和递推关系（怎样把规模变小）。每次调用都要向出口靠近，否则会无限递归。' },
+          { t: 'code', x: 'def fac(n):\n    if n <= 1:\n        return 1\n    return n * fac(n - 1)\n\nprint(fac(4))   # 24' },
+          { t: 'code', x: 'def bs(nums, target, left, right):\n    if left > right:\n        return -1\n    mid = (left + right) // 2\n    if nums[mid] == target:\n        return mid\n    if nums[mid] < target:\n        return bs(nums, target, mid + 1, right)\n    return bs(nums, target, left, mid - 1)' }
+        ]
+      },
+      {
+        h: '5.6 main 函数与模块',
+        blocks: [
+          { t: 'p', x: '一个 `.py` 文件就是一个模块。用 `import 模块名` 可以导入整个模块，用 `from 模块名 import 函数名` 可以只导入某个函数。主程序入口通常写成 `if __name__ == "__main__":`，这样模块被别的文件导入时不会自动执行主程序。' },
+          { t: 'code', x: '# greet.py\ndef hello():\n    print("Hello")\n\nif __name__ == "__main__":\n    hello()\n\n# test.py\n# from greet import hello\n# hello()' }
+        ]
+      }
+    ],
+    examples: [
+      { src: '例5.23', title: '递归阶乘', bigId: 'tb7' },
+      { src: '例5.24', title: '递归二分查找', bigId: 'tb8' },
+      { src: '例5.29', title: '输出 2～20 的素数', bigId: 'tb9' },
+      { src: '例5.30', title: '水仙花数', bigId: 'tb10' },
+      { src: '训练5.9', title: '1000 以内的完数', bigId: 'tb11' },
+      { src: '训练5.5', title: '平均值与低于平均值个数', bigId: 'tb12' }
+    ]
+  }
+];
+var TEXTBOOK_CH = {};
+TEXTBOOK.forEach(function (t) { TEXTBOOK_CH[t.ch] = t; });
 
 'use strict';
 
@@ -1254,6 +1849,9 @@ var timerId = null;
 var toastTid = null;
 var notesQuery = '';
 var notesCh = 0;
+var notesView = 'notes';
+var textbookCh = 0;
+var bigBackCh = 0;
 var openKnow = {};
 var _bigCache = null;
 var bigCur = null;
@@ -1326,6 +1924,17 @@ function quickBtn(set, icon, tone, title, sub) {
     '</button>';
 }
 
+function toolBtn(kind, target, icon, tone, title, sub) {
+  var attrs = kind === 'tab'
+    ? ' data-act="tab" data-tab="' + target + '"'
+    : ' data-act="' + kind + '"';
+  return '<button type="button" class="tool"' + attrs + '>' +
+    '<span class="tool-top"><span class="tile ' + tone + '">' + ic(icon, 20) + '</span>' + ic('chev', 16) + '</span>' +
+    '<b>' + title + '</b>' +
+    '<small>' + sub + '</small>' +
+    '</button>';
+}
+
 function renderHome() {
   var ws = wrongList().filter(function (x) { return BY_ID[x.id]; }).length;
   var rs = reportList().length;
@@ -1360,7 +1969,7 @@ function renderHome() {
       '</div>' +
     '</div>' +
     '<div class="hero-metrics">' +
-      '<div class="metric"><b>' + BANK.length + '</b><span>题总量</span></div>' +
+      '<div class="metric"><b>' + (BANK.length + BIG.length) + '</b><span>题总量</span></div>' +
       '<div class="metric"><b>5</b><span>覆盖章节</span></div>' +
       '<div class="metric"><b>' + ws + '</b><span>错题本</span></div>' +
     '</div>' +
@@ -1368,38 +1977,40 @@ function renderHome() {
 
   return '<header class="page-head">' +
       '<div class="head-topline"><span class="eyebrow">PYTHON · 期末复习</span><span class="pill">第 1–5 章</span></div>' +
-      '<h1 class="large-title">今天也来<br>过几道题</h1>' +
-      '<p class="page-desc">选择、读代码、写结果，还有在线编程大题和自由练习 Python 环境。答错自动收进错题本，重做答对自动移出。</p>' +
+      '<h1 class="large-title">今天练几道题</h1>' +
+      '<p class="page-desc">选择题、读代码、课本例题和自由练习都在。答错的题自动收进错题本，重做答对就移出。</p>' +
     '</header>' +
-    hero +
-    '<section class="section">' +
-      '<div class="section-head"><h2 class="section-title">今天练什么</h2><span class="section-note">点开就能做</span></div>' +
-      '<div class="quick-grid">' +
-        quickBtn('daily', 'spark', 'tone-orange', '每日一练', '随机 10 题 · 热身') +
-        quickBtn('random', 'shuffle', 'tone-purple', '随机 30 题', '打乱题库 · 查漏补缺') +
-        quickBtn('exam', 'clock', 'tone-blue', '综合小测', '10 题 · 限时 10 分钟') +
-        quickBtn('all', 'layers', 'tone-teal', '全部 77 题', '完整过一遍题库') +
+    '<div class="home-grid">' +
+      '<div class="home-cell home-hero">' + hero + '</div>' +
+      '<div class="home-cell home-quick">' +
+        '<section class="section">' +
+          '<div class="section-head"><h2 class="section-title">今天练什么</h2><span class="section-note">点开就能做</span></div>' +
+          '<div class="quick-grid">' +
+            quickBtn('daily', 'spark', 'tone-orange', '每日一练', '随机 10 题 · 热身') +
+            quickBtn('random', 'shuffle', 'tone-purple', '随机 30 题', '打乱题库 · 查漏补缺') +
+            quickBtn('exam', 'clock', 'tone-blue', '综合小测', '10 题 · 限时 10 分钟') +
+            quickBtn('all', 'layers', 'tone-teal', '全部 ' + BANK.length + ' 题', '完整过一遍题库') +
+          '</div>' +
+        '</section>' +
       '</div>' +
-      '<button type="button" class="card know-banner big-banner" data-act="tab" data-tab="big">' +
-        '<span class="tile tone-blue">' + ic('code', 22) + '</span>' +
-        '<span class="kb-main"><b>编程大题</b><span>' + BIG.length + ' 道基础题 · 在线运行 · 得分点判分</span></span>' +
-        '<span class="kb-chev">' + ic('chev', 20) + '</span>' +
-      '</button>' +
-      '<button type="button" class="card know-banner big-banner" data-act="tab" data-tab="free">' +
-        '<span class="tile tone-teal">' + ic('terminal', 22) + '</span>' +
-        '<span class="kb-main"><b>自由练习</b><span>独立 Python 环境 · 新建项目 · 保存到本地</span></span>' +
-        '<span class="kb-chev">' + ic('chev', 20) + '</span>' +
-      '</button>' +
-    '</section>' +
-    '<section class="section">' +
-      '<div class="section-head"><h2 class="section-title">按章节练习</h2><span class="section-note">选项随机打乱</span></div>' +
-      '<div class="card list-card">' + chapterRows + '</div>' +
-    '</section>' +
-    '<button type="button" class="card know-banner" data-act="tab" data-tab="notes">' +
-      '<span class="tile tone-3">' + ic('book', 22) + '</span>' +
-      '<span class="kb-main"><b>知识点速记</b><span>5 章 · ' + KNOW_COUNT + ' 个考点，考前过一遍</span></span>' +
-      '<span class="kb-chev">' + ic('chev', 20) + '</span>' +
-    '</button>' +
+      '<div class="home-cell home-tools">' +
+        '<section class="section">' +
+          '<div class="section-head"><h2 class="section-title">学习工具</h2><span class="section-note">按需取用</span></div>' +
+          '<div class="tool-grid">' +
+            toolBtn('tab', 'big', 'code', 'tone-blue', '编程大题', BIG.length + ' 道 · 在线判分') +
+            toolBtn('open-textbook', '', 'book', 'tone-orange', '课本精读', '5 章 · 课文与例题') +
+            toolBtn('tab', 'free', 'terminal', 'tone-teal', '自由练习', '项目 · 本地保存') +
+            toolBtn('tab', 'notes', 'layers', 'tone-purple', '考点速记', KNOW_COUNT + ' 个考点') +
+          '</div>' +
+        '</section>' +
+      '</div>' +
+      '<div class="home-cell home-chapters">' +
+        '<section class="section">' +
+          '<div class="section-head"><h2 class="section-title">按章节练习</h2><span class="section-note">选项随机打乱</span></div>' +
+          '<div class="card list-card">' + chapterRows + '</div>' +
+        '</section>' +
+      '</div>' +
+    '</div>' +
     FOOT;
 }
 
@@ -1460,9 +2071,85 @@ function refreshNotes() {
   var countEl = document.getElementById('notes-count');
   if (listEl) listEl.innerHTML = renderKnowList();
   if (countEl) countEl.innerHTML = '共匹配 <b>' + res.count + '</b> 个知识点';
-  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-ch]'), function (b) {
     b.classList.toggle('active', Number(b.dataset.ch) === notesCh);
   });
+}
+
+function notesModeSwitch() {
+  return '<div class="seg-scroll notes-switch"><div class="seg" role="tablist" aria-label="切换知识点与课本">' +
+    '<button type="button" class="' + (notesView === 'notes' ? 'active' : '') + '" data-act="notes-mode" data-mode="notes">考点速记</button>' +
+    '<button type="button" class="' + (notesView === 'textbook' ? 'active' : '') + '" data-act="notes-mode" data-mode="textbook">课本精读</button>' +
+  '</div></div>';
+}
+
+function tbBlocks(blocks) {
+  return blocks.map(function (b) {
+    if (b.t === 'p') return '<p class="tb-p">' + fmt(b.x) + '</p>';
+    if (b.t === 'ul') return '<ul class="tb-list">' + b.x.map(function (li) { return '<li>' + fmt(li) + '</li>'; }).join('') + '</ul>';
+    if (b.t === 'code') return '<pre class="code tb-code">' + esc(b.x) + '</pre>';
+    if (b.t === 'note') return '<div class="tb-note"><span>划重点</span><p>' + fmt(b.x) + '</p></div>';
+    return '';
+  }).join('');
+}
+
+function renderTextbookList() {
+  var rows = TEXTBOOK.map(function (t) {
+    var nEx = t.examples ? t.examples.length : 0;
+    return '<button type="button" class="list-row" data-act="textbook-open" data-ch="' + t.ch + '">' +
+      '<span class="ch-icon tone-' + t.ch + '">' + t.ch + '</span>' +
+      '<span class="row-main">' +
+        '<span class="row-title">' + esc(t.title) + '</span>' +
+        '<span class="row-sub">' + esc(t.sub) + '</span>' +
+        '<span class="row-sub">' + t.sections.length + ' 节 · 约 ' + t.minutes + ' 分钟' + (nEx ? ' · ' + nEx + ' 道配套例题' : '') + '</span>' +
+      '</span>' +
+      '<span class="row-right">' + ic('chev', 20) + '</span>' +
+    '</button>';
+  }).join('');
+  return '<header class="page-head">' +
+      '<div class="head-topline"><span class="eyebrow">课本精读</span><span class="pill">5 章 · 课文</span></div>' +
+      '<h1 class="large-title">把课文读薄</h1>' +
+      '<p class="page-desc">按小节重新排版：先读概念，再看代码；每章末尾有配套例题，读完可以直接去做题。</p>' +
+    '</header>' +
+    notesModeSwitch() +
+    '<div class="card list-card tb-list-card">' + rows + '</div>' +
+    FOOT;
+}
+
+function renderTextbookReader() {
+  var t = TEXTBOOK_CH[textbookCh];
+  if (!t) { textbookCh = 0; return renderTextbookList(); }
+  var sections = t.sections.map(function (sec, i) {
+    return '<section class="tb-sec"><h3 class="tb-h"><span>' + (i + 1) + '</span>' + esc(sec.h) + '</h3>' + tbBlocks(sec.blocks) + '</section>';
+  }).join('');
+  var ex = t.examples && t.examples.length
+    ? '<section class="tb-examples"><h3 class="tb-h"><span>' + ic('code', 16) + '</span>配套例题</h3>' +
+        t.examples.map(function (e) {
+          return '<button type="button" class="tb-example" data-act="go-big" data-id="' + e.bigId + '">' +
+            '<span class="tb-ex-src">' + esc(e.src) + '</span>' +
+            '<span class="tb-ex-title">' + esc(e.title) + '</span>' +
+            ic('chev', 18) +
+          '</button>';
+        }).join('') +
+      '</section>'
+    : '';
+  return '<div class="big-top tb-top">' +
+      '<button type="button" class="icon-btn" data-act="textbook-list" aria-label="返回课本目录">' + ic('back', 20) + '</button>' +
+      '<div class="big-top-main"><span class="big-top-sub">课本精读 · 第 ' + t.ch + ' 章</span><b>' + esc(t.sub) + '</b></div>' +
+    '</div>' +
+    '<article class="card tb-reader">' +
+      '<header class="tb-head"><span class="pill">第 ' + t.ch + ' 章</span><h1 class="tb-title">' + esc(t.title.split('· ')[1] || t.title) + '</h1>' +
+      '<p class="tb-intro">' + fmt(t.intro) + '</p></header>' +
+      sections +
+      ex +
+      '<div class="tb-foot"><button type="button" class="btn primary block" data-act="start" data-set="chapter" data-ch="' + t.ch + '">读完了，去做第 ' + t.ch + ' 章选择题</button>' +
+      '<p class="tb-foot-note">课文根据课堂课件与教材样章整理，供复习使用。</p></div>' +
+    '</article>' +
+    FOOT;
+}
+
+function renderTextbook() {
+  return textbookCh ? renderTextbookReader() : renderTextbookList();
 }
 
 function renderNotes() {
@@ -1475,8 +2162,9 @@ function renderNotes() {
   return '<header class="page-head">' +
       '<div class="head-topline"><span class="eyebrow">知识点速记</span><span class="pill">' + KNOW_TOPIC_COUNT + ' 个主题</span></div>' +
       '<h1 class="large-title">把知识点过一遍</h1>' +
-      '<p class="page-desc">按章节整理的高频结论。搜索关键词，或按章节筛选，展开后考前快速回忆。</p>' +
+      '<p class="page-desc">先看高频结论，想读课文就切到“课本精读”。搜索关键词或按章节筛选，展开后考前快速回忆。</p>' +
     '</header>' +
+    notesModeSwitch() +
     '<label class="search-box">' + ic('search', 18) +
       '<input id="notes-search" type="search" placeholder="搜索知识点，如：切片、字典、global" value="' + esc(notesQuery) + '" autocomplete="off" enterkeyhint="search" aria-label="搜索知识点">' +
     '</label>' +
@@ -1531,7 +2219,7 @@ function renderWrong() {
       '<button type="button" class="btn primary" data-act="start" data-set="wrong">重做全部错题</button>' +
       '<button type="button" class="btn danger-ghost" data-act="clear-wrong">清空</button>' +
     '</div>' +
-    cards + FOOT;
+    '<div class="wrong-grid">' + cards + '</div>' + FOOT;
 }
 
 /* ---------- report ---------- */
@@ -1612,7 +2300,7 @@ function renderReport() {
       '<h1 class="large-title">数据不会骗人</h1>' +
       '<p class="page-desc">练习次数、平均正确率和章节掌握情况都来自本机的做题记录。</p>' +
     '</header>' +
-    stats + chapterCard + recentCard + bigCard + danger + FOOT;
+    stats + '<div class="report-cols">' + chapterCard + recentCard + bigCard + '</div>' + danger + FOOT;
 }
 
 /* ---------- big questions: store ---------- */
@@ -2048,34 +2736,47 @@ function handleBigResults(results) {
 }
 
 /* ---------- big questions: render ---------- */
+function bigRow(q, i) {
+  var b = getBigBest(q.id);
+  var badge = b === null
+    ? '<span class="big-badge todo">未做</span>'
+    : '<span class="big-badge' + (b >= q.pts ? '' : ' todo') + '">' + b + '/' + q.pts + '</span>';
+  var sub = q.group === 'textbook'
+    ? esc(q.src) + ' · 第 ' + q.ch + ' 章 · ' + q.pts + ' 分'
+    : '第 ' + q.ch + ' 章 · ' + q.pts + ' 分 · ' + esc(q.tags.slice(0, 2).join(' · '));
+  return '<button type="button" class="list-row" data-act="big-open" data-id="' + q.id + '">' +
+    '<span class="ch-icon tone-' + q.ch + '">' + (i + 1) + '</span>' +
+    '<span class="row-main"><span class="row-title">' + esc(q.title) + '</span>' +
+    '<span class="row-sub">' + sub + '</span></span>' +
+    '<span class="row-right">' + badge + ic('chev', 20) + '</span>' +
+  '</button>';
+}
+
 function renderBigList() {
   var sm = bigSummary();
-  var rows = BIG.map(function (q, i) {
-    var b = getBigBest(q.id);
-    var badge = b === null
-      ? '<span class="big-badge todo">未做</span>'
-      : '<span class="big-badge' + (b >= q.pts ? '' : ' todo') + '">' + b + '/' + q.pts + '</span>';
-    return '<button type="button" class="list-row" data-act="big-open" data-id="' + q.id + '">' +
-      '<span class="ch-icon tone-' + q.ch + '">' + (i + 1) + '</span>' +
-      '<span class="row-main"><span class="row-title">' + esc(q.title) + '</span>' +
-      '<span class="row-sub">第 ' + q.ch + ' 章 · ' + q.pts + ' 分 · ' + esc(q.tags.join(' · ')) + '</span></span>' +
-      '<span class="row-right">' + badge + ic('chev', 20) + '</span>' +
-    '</button>';
-  }).join('');
+  var base = BIG.filter(function (q) { return q.group !== 'textbook'; });
+  var tb = BIG.filter(function (q) { return q.group === 'textbook'; });
+  var rows = base.map(bigRow).join('');
+  var tbRows = tb.map(bigRow).join('');
+  var tbNote = tb.length ? '<span class="section-note">来自教材实例与训练</span>' : '';
   return '<header class="page-head">' +
       '<div class="head-topline"><span class="eyebrow">编程大题</span><span class="pill">' + sm.count + ' 道 · ' + sm.total + ' 分</span></div>' +
       '<h1 class="large-title">把思路<br>写成代码</h1>' +
-      '<p class="page-desc">基础编程题，支持在线运行。按得分点判分：代码结构和运行结果都能拿分，写错也能看到卡在哪。</p>' +
+      '<p class="page-desc">基础题加课本例题，全部支持在线运行。按得分点判分：代码结构和运行结果都能拿分，写错也能看到卡在哪。</p>' +
     '</header>' +
     '<section class="card big-hero">' +
       '<div class="big-hero-top"><span>当前最佳总分</span><b>' + sm.bestSum + '<small> / ' + sm.total + '</small></b></div>' +
       '<div class="bar"><i style="width:' + (sm.total ? Math.round(sm.bestSum * 100 / sm.total) : 0) + '%"></i></div>' +
-      '<p class="big-hero-note">已完成 ' + sm.done + ' / ' + sm.count + ' 道。首次运行会加载 Python 运行环境（约 12 MB），需要联网，之后会走缓存。</p>' +
+      '<p class="big-hero-note">已完成 ' + sm.done + ' / ' + sm.count + ' 道 · ' + base.length + ' 道基础 + ' + tb.length + ' 道课本例题。首次运行会加载 Python 运行环境（约 12 MB），需要联网，之后会走缓存。</p>' +
     '</section>' +
     '<section class="section">' +
       '<div class="section-head"><h2 class="section-title">基础大题</h2><span class="section-note">点开写代码</span></div>' +
       '<div class="card list-card">' + rows + '</div>' +
-    '</section>' + FOOT;
+    '</section>' +
+    (tb.length ? '<section class="section">' +
+      '<div class="section-head"><h2 class="section-title">课本例题</h2>' + tbNote + '</div>' +
+      '<div class="card list-card">' + tbRows + '</div>' +
+    '</section>' : '') + FOOT;
 }
 
 function renderBigDetail() {
@@ -2115,16 +2816,20 @@ function renderBigDetail() {
   });
   return '<div class="big-top">' +
       '<button type="button" class="icon-btn" data-act="big-back" aria-label="返回编程大题列表"' + disabled + '>' + ic('back', 20) + '</button>' +
-      '<div class="big-top-main"><span class="big-top-sub">第 ' + q.ch + ' 章 · ' + esc(CH_META[q.ch].name) + '</span><b>' + esc(q.title) + '</b></div>' +
+      '<div class="big-top-main"><span class="big-top-sub">' + (q.group === 'textbook' ? esc(q.src) + ' · ' : '') + '第 ' + q.ch + ' 章 · ' + esc(CH_META[q.ch].name) + '</span><b>' + esc(q.title) + '</b></div>' +
       '<span class="big-pts">' + q.pts + ' 分</span>' +
     '</div>' +
-    '<section class="card big-desc">' +
+    '<div class="big-work">' +
+      '<div class="big-work-left">' +
+      '<section class="card big-desc">' +
       '<p class="big-text">' + fmt(q.desc) + '</p>' +
       '<pre class="big-io">' + esc(q.io) + '</pre>' +
       (q.tip ? '<p class="big-tip">' + fmt(q.tip) + '</p>' : '') +
       '<div class="big-rubric"><span class="fb-label">得分点</span><div class="big-rubric-list">' + rubric + '</div></div>' +
       hintBlock +
     '</section>' +
+      '</div>' +
+      '<div class="big-work-right">' +
     '<section class="big-editor" aria-label="代码编辑器">' +
       '<div class="editor-bar">' +
         '<span class="editor-file"><i class="editor-dot"></i>main.py</span>' +
@@ -2147,6 +2852,8 @@ function renderBigDetail() {
       '<div class="stdin-suggest"><span class="stdin-suggest-label">快捷填入</span><div class="stdin-chips">' + stdinChips + '<button type="button" class="mini-chip ghost" data-act="big-fill-clear">清空</button></div></div>' +
     '</details>' +
     renderBigOut() +
+      '</div>' +
+    '</div>' +
     FOOT;
 }
 
@@ -2239,7 +2946,8 @@ function renderFreeList() {
       '<p class="page-desc">相当于一个随身的 Python 环境：新建项目、跑代码、存到本机。代码自动保存在浏览器里，也能导出成 .py 文件。</p>' +
     '</header>' +
     '<input id="free-import-file" type="file" accept=".py,text/x-python" hidden style="display:none">' +
-    '<section class="card pad section">' +
+    '<div class="free-cols">' +
+    '<section class="card pad section free-new">' +
       '<div class="card-head"><h3>新建项目</h3><span class="section-note">名字可以之后再改</span></div>' +
       '<div class="new-proj">' +
         '<input id="free-new-name" class="new-proj-input" type="text" maxlength="24" placeholder="项目名称，例如：九九乘法表" autocomplete="off" value="' + esc(newFreeName) + '">' +
@@ -2251,10 +2959,11 @@ function renderFreeList() {
         '<span class="import-note">从设备导入已有代码，生成新项目</span>' +
       '</div>' +
     '</section>' +
-    '<section class="section">' +
+    '<section class="section free-projects">' +
       '<div class="section-head"><h2 class="section-title">我的项目</h2><span class="section-note">共 ' + store.projects.length + ' 个</span></div>' +
       listCard +
     '</section>' +
+    '</div>' +
     FREE_FOOT;
 }
 function renderFreeDetail() {
@@ -2305,11 +3014,12 @@ function renderShell() {
   var body;
   if (tab === 'wrong') body = renderWrong();
   else if (tab === 'report') body = renderReport();
-  else if (tab === 'notes') body = renderNotes();
+  else if (tab === 'notes') body = notesView === 'textbook' ? renderTextbook() : renderNotes();
   else if (tab === 'big') body = renderBig();
   else if (tab === 'free') body = renderFree();
   else body = renderHome();
-  return '<main class="page">' + body + tabbar() + '</main>';
+  var pageCls = 'page page-' + tab + (tab === 'notes' && notesView === 'textbook' ? ' page-tb' : '');
+  return '<main class="' + pageCls + '">' + body + tabbar() + '</main>';
 }
 
 /* ---------- quiz ---------- */
@@ -2733,7 +3443,8 @@ function onClick(e) {
     if (bigBusy) { showToast('代码运行中，请稍候'); return; }
     clearTimer(); session = null; sheetOpen = false; dialog = null;
     view = 'home'; tab = host.dataset.tab;
-    bigOut = null;
+    bigOut = null; bigBackCh = 0;
+    if (tab === 'notes') { notesView = 'notes'; textbookCh = 0; }
     if (tab === 'big') { bigCur = null; bigStdin = ''; }
     if (tab === 'free') { freeCur = null; }
     render(); window.scrollTo(0, 0); return;
@@ -2842,11 +3553,15 @@ function onClick(e) {
     if (bigBusy) { showToast('代码运行中，请稍候'); return; }
     if (!BIG_BY_ID[host.dataset.id]) return;
     bigCur = host.dataset.id; bigOut = null; bigStdin = '';
+    bigBackCh = 0;
     render(); window.scrollTo(0, 0); return;
   }
   if (act === 'big-back') {
     if (bigBusy) { showToast('代码运行中，请稍候'); return; }
     bigCur = null; bigOut = null; bigStdin = '';
+    if (bigBackCh && TEXTBOOK_CH[bigBackCh]) {
+      tab = 'notes'; notesView = 'textbook'; textbookCh = bigBackCh; bigBackCh = 0;
+    }
     render(); window.scrollTo(0, 0); return;
   }
   if (act === 'big-reset') {
@@ -2885,6 +3600,36 @@ function onClick(e) {
     if (stdinEl2) stdinEl2.value = '';
     showToast('测试输入已清空');
     return;
+  }
+  if (act === 'open-textbook') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+    clearTimer(); session = null; sheetOpen = false; dialog = null;
+    view = 'home'; tab = 'notes'; notesView = 'textbook'; textbookCh = 0; bigOut = null; bigBackCh = 0;
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'notes-mode') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+    notesView = host.dataset.mode === 'textbook' ? 'textbook' : 'notes';
+    textbookCh = 0;
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'textbook-open') {
+    var tch = Number(host.dataset.ch) || 0;
+    if (!TEXTBOOK_CH[tch]) return;
+    textbookCh = tch;
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'textbook-list') {
+    textbookCh = 0;
+    render(); window.scrollTo(0, 0); return;
+  }
+  if (act === 'go-big') {
+    if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+    if (!BIG_BY_ID[host.dataset.id]) return;
+    clearTimer(); session = null; sheetOpen = false; dialog = null;
+    view = 'home'; tab = 'big'; bigCur = host.dataset.id; bigOut = null; bigStdin = '';
+    bigBackCh = textbookCh || 0;
+    render(); window.scrollTo(0, 0); return;
   }
   if (act === 'notes-filter') {
     notesCh = Number(host.dataset.ch) || 0;
