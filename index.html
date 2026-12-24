@@ -1018,6 +1018,52 @@ pre.code{font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;backgro
   .oral-actions{gap:16px}
   .oral-drawbtn{flex:0 0 auto;min-width:300px}
 }
+
+/* python textbook examples & symbols */
+.notes-switch .seg{flex-wrap:nowrap}
+.pyex-list{margin-top:12px}
+.pyex-card{padding:0;overflow:hidden;margin-top:12px}
+.pyex-card>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:14px 16px;cursor:pointer}
+.pyex-card>summary::-webkit-details-marker{display:none}
+.pyex-id{flex-shrink:0;min-width:50px;padding:4px 8px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-size:var(--fs-12);font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.pyex-main{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.pyex-title{font-size:var(--fs-15);font-weight:600;color:var(--label);line-height:1.35}
+.pyex-src{font-size:var(--fs-12);color:var(--muted);line-height:1.4}
+.pyex-card>summary .chev{flex-shrink:0;color:#98989E;transition:transform .2s var(--ease)}
+.pyex-card[open]>summary .chev{transform:rotate(180deg)}
+.pyex-body{padding:0 16px 16px;border-top:1px solid var(--sep)}
+.pyex-prompt{margin:12px 0;font-size:var(--fs-15);line-height:1.7;color:var(--label)}
+.pyex-label{font-size:var(--fs-12);font-weight:600;color:var(--muted);letter-spacing:.04em;margin:12px 0 6px}
+.pyex-code{margin-bottom:0}
+.pyex-out{margin:0;padding:12px 14px;border-radius:12px;background:#F7F7FA;font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;white-space:pre-wrap;overflow-x:auto;color:var(--label)}
+.pyex-points{margin:0;padding-left:20px;font-size:var(--fs-15);line-height:1.75}
+.pyex-points li{margin:6px 0}
+.pyex-points code,.pyex-prompt code,.pysym-desc code,.pysym-tip code{font-family:var(--mono);font-size:.92em;padding:1px 5px;border-radius:5px;background:var(--fill)}
+.pyex-foot{margin-top:14px;display:flex;justify-content:flex-start}
+.pysym-list{margin-top:4px}
+.pysym-group{margin-top:20px}
+.pysym-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 8px;font-size:var(--fs-17);font-weight:700;color:var(--label)}
+.pysym-h em{font-style:normal;font-size:var(--fs-12);font-weight:500;color:var(--muted)}
+.pysym-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;background:var(--surface);box-shadow:var(--shadow-card);border:.5px solid rgba(60,60,67,.05)}
+.pysym-table{width:100%;min-width:820px;border-collapse:collapse;font-size:var(--fs-13);line-height:1.65}
+.pysym-table th{padding:11px 12px;background:var(--fill);color:var(--muted);font-size:var(--fs-12);font-weight:600;text-align:left;white-space:nowrap}
+.pysym-table td{padding:12px;border-top:.5px solid var(--sep);vertical-align:top;color:var(--label)}
+.pysym-sym{width:150px}
+.pysym-sym code{display:inline-block;font-family:var(--mono);font-size:var(--fs-13);font-weight:600;padding:2px 6px;border-radius:6px;background:var(--blue-soft);color:var(--blue);white-space:pre-wrap;word-break:break-word}
+.pysym-name{width:160px;font-weight:600}
+.pysym-desc{min-width:260px}
+.pysym-tip{margin-top:6px;font-size:var(--fs-12);color:#9A5B00}
+.pysym-ex{min-width:240px}
+.pysym-excode,.pysym-out{margin:0;font-family:var(--mono);font-size:var(--fs-12);line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--label)}
+.pysym-out{margin-top:4px;color:var(--muted)}
+.pysym-arrow{font-size:var(--fs-12);color:var(--muted);line-height:1.4}
+.pysym-dash{color:var(--muted)}
+@media (min-width:980px){
+  .pyex-card>summary{padding:16px 20px}
+  .pyex-body{padding:0 20px 20px}
+  .pysym-scroll{border-radius:18px}
+}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -2783,6 +2829,2402 @@ var EN_SPEAK_BY_ID = {};
 EN_SPEAK.forEach(function (u) { EN_SPEAK_BY_ID[u.id] = u; });
 
 var EN_ORAL = {"titles":{"1":"College Life","2":"Love","3":"Human and Artificial Intelligence","4":"Education"},"prompts":{"1":{"en":"Talk about your first year of college life and how you adapt to the new environment.","zh":"谈谈你的大学第一年生活，以及你如何适应新环境。","outline":["开场点题：I'd like to talk about my first year of college life.","展开 2 个变化：learning style / making friends / living independently","结尾感受：It was a fresh start, and I learned to adapt to... (可结合具体经历)"],"exprs":["a fresh start","adapt to the new environment","step out of my comfort zone","become more independent"]},"2":{"en":"Talk about what love or friendship means to you in college life.","zh":"谈谈爱情或友谊在你大学生活中的意义。","outline":["开场点题：Friendship is one of the most important parts of college life.","举例说明：a friend who helped me... / what we did together","结尾升华：Love and friendship teach us to care about others."],"exprs":["care about each other","give me support","share happiness and sadness","a lifelong friendship"]},"3":{"en":"Talk about how artificial intelligence changes the way we study and live.","zh":"谈谈人工智能如何改变我们的学习和生活方式。","outline":["开场点题：AI is changing our study and daily life in many ways.","分两方面：study (searching, practicing) / life (communication, convenience)","结尾观点：We should use AI wisely instead of depending on it."],"exprs":["with the help of AI","improve learning efficiency","think critically","use it wisely"]},"4":{"en":"Talk about the meaning of education and a teacher who influenced you.","zh":"谈谈教育的意义，以及一位影响过你的老师。","outline":["开场点题：Education is not only about knowledge, but also about growth.","讲一位老师：He/She encouraged me when...","结尾总结：A good teacher can change a student's life."],"exprs":["broaden our horizons","shape our character","encourage sb. to do sth.","leave a deep impression on me"]}},"speaking":{"func":[{"func":"点题（4 句）","sents":["The unit I'd like to talk about is Unit ___.","This unit is mainly about ___.","Speaking of this unit, what comes to my mind first is ___.","What impressed me most in this unit is ___."]},{"func":"描述（4 句）","sents":["In this unit, the text tells us a story about ___.","It talks about how ___ .","The writer shows us that ___ .","The main idea of the text is that ___ ."]},{"func":"举例（4 句）","sents":["For example, ___ .","A case in point is ___ .","Take ___ as an example.","In my own life, I once ___ ."]},{"func":"讲原因（5 句）","sents":["The reason why ___ is that ___ .","This is mainly because ___ .","That is why ___ .","It happens because ___ .","There are two reasons: first, ___ ; second, ___ ."]},{"func":"作对比（4 句）","sents":["Compared with ___ , ___ .","While ___ , ___ .","On one hand, ___ ; on the other hand, ___ .","Unlike ___ , ___ ."]},{"func":"表观点（4 句）","sents":["In my opinion, ___ .","As far as I'm concerned, ___ .","Personally, I believe that ___ .","I have to say that ___ ."]},{"func":"收尾与救场（5 句）","sents":["To sum up, ___ .","All in all, this unit reminds me that ___ .","That's why I think ___ .","Well, let me think for a second.","That's not the unit I prepared best, but let me try to talk about it in this way."]}],"mat":[{"type":"A 校园与成长","views":["① 大学第一年是重新认识自己的开始","② 适应新环境需要主动，而不是等待","③ 失败和调整本身就是学习的一部分。"],"words":"fresh start, adapt to, challenge, independent, confidence"},{"type":"B 家庭与亲情","views":["① 父母的爱常藏在细节里","② 代沟来自表达方式不同，而不是缺少关心","③ 长大后要学会反过来照顾家人。"],"words":"support, sacrifice, generation gap, communicate, appreciate"},{"type":"C 科技与网络","views":["① 技术让学习更方便，但也分散注意力","② 关键不是用不用，而是怎么用","③ 线上交流代替不了面对面。"],"words":"convenient, distract, efficient, screen time, face to face"},{"type":"D 人物与责任","views":["① 真正的英雄是把普通事做到极致的人","② 责任不是口号，而是在没人看见时仍然做好","③ 榜样的力量在于让人想变好。"],"words":"hero, responsibility, courage, role model, influence"}],"samples":{"short":"The unit I'd like to talk about is mainly about starting college. It tells us that the first year is a fresh start, and we have to adapt to a new environment by ourselves. In my opinion, this is the most important lesson of this unit.","mid":"The unit I'd like to talk about is Unit ___, and it is mainly about starting college. The text shows us that the first year at university is a fresh start for everyone. We have to learn to be independent, because nobody will arrange everything for us any more. For example, when I first came here, I had to plan my own study time, and it took me weeks to get used to it. In my opinion, this kind of challenge is a good thing. To sum up, the unit reminds me that growing up means learning to manage myself.","long":"The unit I'd like to talk about is Unit ___, and it is mainly about starting college and growing up. The text shows us that the first year at university is a fresh start for everyone. Compared with high school, we have much more freedom, but also much more responsibility. We have to learn to be independent, because nobody will arrange everything for us any more. For example, when I first came here, I had to plan my own study time and deal with problems by myself, and it took me weeks to get used to it. Admittedly, I made mistakes at the beginning, but those mistakes taught me more than any lecture. Another thing I learned from this unit is that asking for help is not a weakness. My classmates and teachers helped me a lot when I was confused. In my opinion, this is what a fresh start really means: not being perfect, but being willing to try. To sum up, the unit reminds me that growing up is a process of learning to manage myself and to work with others."}}};
+
+// 自动生成：Python 教材实例（第 2–4 章，课堂课件整理）
+var PY_EXAMPLES_A = [
+ {
+  "id": "2.1",
+  "ch": 2,
+  "src": "课堂课件 · 实例2.1",
+  "title": "输出学生信息",
+  "prompt": "用 print 输出一张学生信息表，字段包括学号、姓名、性别、年龄、专业、籍贯。",
+  "code": "print(\"学号\\t姓名\\t性别\\t年龄\\t专业\\t籍贯\")\nprint(\"2023001\\t张华\\t女\\t18\\t计算机\\t江苏省徐州市\")\nprint(\"2023008\\t李晓明\\t男\\t19\\t电气工程\\t江苏省南京市\")\nprint(\"2023010\\t王冰冰\\t女\\t18\\t汉语言文学\\t北京市\")",
+  "out": "学号\t姓名\t性别\t年龄\t专业\t籍贯\n2023001\t张华\t女\t18\t计算机\t江苏省徐州市\n2023008\t李晓明\t男\t19\t电气工程\t江苏省南京市\n2023010\t王冰冰\t女\t18\t汉语言文学\t北京市",
+  "points": [
+   "print 可以一次输出多个用逗号分隔的值，默认用空格隔开；这里每行只传一个字符串。",
+   "字符串里的 \\t 是制表符，用来把各列纵向对齐；字段长短不同时对齐可能略有偏差，属于正常现象。",
+   "也可以先定义变量，再写 print(学号, 姓名, ...)；变量方式更利于后续修改数据。"
+  ]
+ },
+ {
+  "id": "2.2",
+  "ch": 2,
+  "src": "课堂课件 · 实例2.2",
+  "title": "复数的四则运算",
+  "prompt": "定义两个复数 a=3+4j、b=1-2j，输出它们的和、差、积、商。",
+  "code": "a = 3 + 4j\nb = 1 - 2j\nprint(\"和:\", a + b)\nprint(\"差:\", a - b)\nprint(\"积:\", a * b)\nprint(\"商:\", a / b)",
+  "out": "和: (4+2j)\n差: (2+6j)\n积: (11-2j)\n商: (-1+2j)",
+  "points": [
+   "Python 用 j 或 J 表示虚数单位；复数字面量写作 实部+虚部j，例如 3+4j。",
+   "复数的 +、-、*、/ 都按复数运算法则计算：如 (3+4j)(1-2j)=11-2j。",
+   "a.real、a.imag 可分别取实部和虚部，abs(a) 取模；整数加 j 就得到复数。"
+  ]
+ },
+ {
+  "id": "2.4",
+  "ch": 2,
+  "src": "课堂课件 · 实例2.4",
+  "title": "转义字符的使用",
+  "prompt": "演示换行、制表、反斜杠、引号以及八进制/十六进制字符的转义写法。",
+  "code": "print(\"a\\tb\\tc\")            # 制表符\nprint(\"Hello\\nPython\")        # 换行\nprint(\"路径: C:\\\\python\")      # 输出一个反斜杠\nprint(\"他说：\\\"你好\\\"\")         # 双引号\nprint(\"\\101\\x42\")              # 八进制 101=A，十六进制 42=B",
+  "out": "a\tb\tc\nHello\nPython\n路径: C:\\python\n他说：\"你好\"\nAB",
+  "points": [
+   "反斜杠 \\ 是转义符：\\n 换行、\\t 制表、\\\\ 表示一个反斜杠、\\\" 表示双引号。",
+   "\\ooo 是八进制转义，\\xhh 是十六进制转义；\\101 对应字母 A，\\x42 对应字母 B。",
+   "不想让反斜杠被转义时，可在字符串前加 r，例如 r\"C:\\\\python\" 原样输出反斜杠。"
+  ]
+ },
+ {
+  "id": "2.11",
+  "ch": 2,
+  "src": "课堂课件 · 实例2.11",
+  "title": "比较运算：按成绩打印等级",
+  "prompt": "输入百分制成绩，按 90 分及以上 A、80 分及以上 B、70 分及以上 C、60 分及以上 D、其余 E 打印等级。",
+  "code": "score = int(input(\"请输入百分制成绩：\"))\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelif score >= 60:\n    print(\"D\")\nelse:\n    print(\"E\")",
+  "out": "输入 85 → 输出 B；输入 59 → 输出 E（其余分数依此类推）",
+  "points": [
+   "比较运算符包括 ==、!=、>、<、>=、<=，结果是布尔值 True 或 False。",
+   "if/elif/else 从上到下依次判断，只执行第一个成立的分支。",
+   "input() 得到字符串，必须用 int() 转成整数再比较；也可以写 60 <= score < 80 这样的链式比较。"
+  ]
+ },
+ {
+  "id": "2.12",
+  "ch": 2,
+  "src": "课堂课件 · 实例2.12",
+  "title": "逻辑运算与短路求值",
+  "prompt": "通过几个例子理解 and、or、not 的结果，以及逻辑表达式的短路现象。",
+  "code": "a = 5\nb = 0\nprint(a > 0 and b != 0)      # False\nprint(a > 0 or 1 / 0 > 0)    # True，右侧不计算\nprint(b != 0 and 1 / 0 > 0)  # False，右侧不计算\nprint(3 and 5)               # 5\nprint(0 or \"默认值\")           # 默认值",
+  "out": "False\nTrue\nFalse\n5\n默认值",
+  "points": [
+   "and：都为真才真；or：只要有一个真就真；not：把真假取反。",
+   "短路：and 左边为 False 时右边不求值；or 左边为 True 时右边不求值，因此 1/0 不会报错。",
+   "Python 的 and/or 返回的是操作数本身而非固定布尔值：3 and 5 得 5，0 or '默认值' 得 '默认值'。"
+  ]
+ },
+ {
+  "id": "2.18",
+  "ch": 2,
+  "src": "课堂课件 · 实例2.18",
+  "title": "输出《静夜思》（方法2）",
+  "prompt": "用 sep 参数把四句诗分四行输出。",
+  "code": "print(\"床前明月光，\", \"疑是地上霜。\", \"举头望明月，\", \"低头思故乡。\", sep=\"\\n\")",
+  "out": "床前明月光，\n疑是地上霜。\n举头望明月，\n低头思故乡。",
+  "points": [
+   "print 的 sep 参数指定多个值之间的分隔符，默认是空格；这里设成换行符 \\n 就实现一句一行。",
+   "print 的 end 参数指定结尾字符，默认是 \\n（输出后换行）；可改为空格或其他字符控制不换行。",
+   "与多行 print 或三引号字符串是同一效果的不同写法。"
+  ]
+ },
+ {
+  "id": "2.19",
+  "ch": 2,
+  "src": "课堂课件 · 实例2.19",
+  "title": "用 % 运算符格式化输出",
+  "prompt": "演示 %d、%o、%x、%s、%f、%e、%g 及宽度、对齐、精度等格式控制。",
+  "code": "n = 100\nx = 123.456789\nprint(\"十进制数为%d\" % n)\nprint(\"八进制数为%o\" % n)\nprint(\"十六进制数为%x\" % n)\nprint(\"右对齐：%8d\" % n)\nprint(\"左对齐：%-8d,%d\" % (n, 200))\nprint(\"小数形式%f\" % x)\nprint(\"指数形式%e\" % x)\nprint(\"保证六位有效数字%g\" % x)\nprint(\"保留两位小数%.2f\" % x)\nprint(\"设定宽度%15.2f\" % x)\nprint(\"左对齐%-15.2f end\" % x)",
+  "out": "十进制数为100\n八进制数为144\n十六进制数为64\n右对齐：     100\n左对齐：100     ,200\n小数形式123.456789\n指数形式1.234568e+02\n保证六位有效数字123.457\n保留两位小数123.46\n设定宽度         123.46\n左对齐123.46           end",
+  "points": [
+   "% 后面跟格式字符：%d 整数、%f 小数、%e 指数、%g 自动选实数格式、%s 字符串。",
+   "%o、%x 分别按八进制、十六进制输出整数；b 是二进制（Python 3 的 format/f-string 中更常用）。",
+   "宽度写在格式字符前，如 %8d；负号表示左对齐；.2f 表示保留两位小数；右侧有多个值时用元组对应。"
+  ]
+ },
+ {
+  "id": "2.20",
+  "ch": 2,
+  "src": "课堂课件 · 实例2.20",
+  "title": "用 format() 格式化输出",
+  "prompt": "用 str.format() 输出进制转换、千位分隔符以及字符串宽度和对齐。",
+  "code": "print(\"十进制整数形式：{:,}\".format(123456789))\nprint(\"二进制整数形式：{:b}\".format(123))\nprint(\"八进制整数形式：{:o}\".format(123))\nprint(\"十六进制整数形式：{:x} / {:X}\".format(123, 123))\ns = \"abcdefg\"\nprint(\"正常输出字符串：{}\".format(s))\nprint(\"宽度 10 默认左对齐：{:10}\".format(s))\nprint(\"宽度 10 右对齐：{:>10}\".format(s))\nprint(\"居中：{:^10}\".format(s))",
+  "out": "十进制整数形式：123,456,789\n二进制整数形式：1111011\n八进制整数形式：173\n十六进制整数形式：7b / 7B\n正常输出字符串：abcdefg\n宽度 10 默认左对齐：abcdefg   \n宽度 10 右对齐：   abcdefg\n居中：  abcdefg   ",
+  "points": [
+   "{} 是占位符，按顺序被 format() 中的值替换；也可写 {0}、{name} 指定位置或关键字。",
+   "冒号后是格式说明：:, 千位分隔、b 二进制、o 八进制、x/X 十六进制。",
+   "宽度和填充对齐：10 是宽度，> 右对齐、< 左对齐、^ 居中；字符串默认左对齐，数字默认右对齐。"
+  ]
+ },
+ {
+  "id": "2.21",
+  "ch": 2,
+  "src": "课堂课件 · 实例2.21",
+  "title": "用 f-string 格式化输出",
+  "prompt": "演示 f-string 的进制、宽度、对齐、精度、千位分隔与补零格式。",
+  "code": "n = 123\nprint(f\"十进制整数:{n:d}\")\nprint(f\"二进制整数:{n:b}\")\nprint(f\"带前缀的二进制:{n:#b}\")\nprint(f\"八进制整数:{n:o}\")\nprint(f\"带前缀的八进制:{n:#o}\")\nprint(f\"十六进制整数:{n:x}\")\nprint(f\"带前缀的十六进制:{n:#x}\")\nprint(f\"最小宽度8，右对齐:{n:8d}\")\nprint(f\"最小宽度8，补0:{n:08d}\")\nprint(f\"最小宽度8，左对齐:{n:<8d}\")\nprint(f\"最小宽度8，居中:{n:^8d}\")\nx = 12345.456789\nprint(f\"默认小数形式:{x}\")\nprint(f\"指数形式:{x:e}\")\nprint(f\"g形式:{x:g}\")\nprint(f\"宽度15，保留4位:{x:15.4f}\")\nprint(f\"宽度15，补0，保留4位:{x:015.4f}\")\nprint(f\"宽度15，左对齐，保留4位:{x:<15.4f}\")\nprint(f\"千位分隔符:{x:,}\")\nprint(f\"千位分隔符_:{x:_}\")",
+  "out": "十进制整数:123\n二进制整数:1111011\n带前缀的二进制:0b1111011\n八进制整数:173\n带前缀的八进制:0o173\n十六进制整数:7b\n带前缀的十六进制:0x7b\n最小宽度8，右对齐:     123\n最小宽度8，补0:00000123\n最小宽度8，左对齐:123     \n最小宽度8，居中:  123   \n默认小数形式:12345.456789\n指数形式:1.234546e+04\ng形式:12345.5\n宽度15，保留4位:     12345.4568\n宽度15，补0，保留4位:000000012345.4568\n宽度15，左对齐，保留4位:12345.4568     \n千位分隔符:12,345.456789\n千位分隔符_:12_345.456789",
+  "points": [
+   "f-string 在字符串前加 f，在 {} 中直接写变量或表达式，是最直观的格式化写法（Python 3.6+）。",
+   "格式说明写在冒号后：:d/:b/:o/:x 为进制，:#b 等带 0b/0o/0x 前缀。",
+   "宽度和对齐：8d、08d 补零，< 左、> 右、^ 居中；.4f 保留 4 位小数；, 和 _ 为千位分隔符。"
+  ]
+ },
+ {
+  "id": "3.2",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.2",
+  "title": "根据出生年份判断是否成年",
+  "prompt": "输入出生年份，用当前年份减出生年份，判断是否满 18 岁。",
+  "code": "import datetime\nyear = int(input(\"请输入出生年份：\"))\nage = datetime.date.today().year - year\nif age >= 18:\n    print(\"已成年\")\nelse:\n    print(\"未成年\")",
+  "out": "输入 2007 → 已成年（示例；实际结果取决于当前年份）",
+  "points": [
+   "datetime.date.today() 获取今天日期，.year 取年份；不需要用户输入当前年份。",
+   "input() 返回字符串，用 int() 转为整数后才能和年份相减。",
+   "简单的二选一用 if/else；注意年份差只按年计算，未考虑生日是否已过。"
+  ]
+ },
+ {
+  "id": "3.3",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.3",
+  "title": "两个整数升序排列",
+  "prompt": "输入两个整数，把较小的数先输出、较大的数后输出。",
+  "code": "a, b = map(int, input(\"请输入两个整数：\").split())\nif a > b:\n    a, b = b, a\nprint(a, b)",
+  "out": "输入 8 3 → 输出 3 8",
+  "points": [
+   "split() 把一行输入按空格切成列表，map(int, ...) 把每个元素转成整数，a, b 同时接收两个值。",
+   "if 条件成立时执行 a, b = b, a，Python 的元组解包可直接交换两个变量。",
+   "也可以写 a, b = sorted([a, b])；这里演示的是条件与交换，不是排序算法。"
+  ]
+ },
+ {
+  "id": "3.5",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.5",
+  "title": "计算阶梯电价",
+  "prompt": "月用电量 0~260 度部分 0.68 元/度；261~600 度部分 0.73 元/度；超过 600 度部分 0.98 元/度，计算应缴电费。",
+  "code": "x = float(input(\"请输入用电量（度）：\"))\nif x < 0:\n    print(\"用电量不能为负数\")\nelif x <= 260:\n    fee = x * 0.68\n    print(f\"应缴电费：{fee:.2f} 元\")\nelif x <= 600:\n    fee = 260 * 0.68 + (x - 260) * 0.73\n    print(f\"应缴电费：{fee:.2f} 元\")\nelse:\n    fee = 260 * 0.68 + (600 - 260) * 0.73 + (x - 600) * 0.98\n    print(f\"应缴电费：{fee:.2f} 元\")",
+  "out": "输入 300 → 应缴电费：206.00 元（176.8 + 40×0.73）",
+  "points": [
+   "阶梯电价是分段累进：跨档后不仅要算本档，还要把前几档的固定部分加上。",
+   "elif 条件按区间由小到大写：x<=260、x<=600，最后一个 else 处理超过 600 度。",
+   "先判断合法性（x<0）；金额用 f-string 的 {fee:.2f} 保留两位小数。"
+  ],
+  "bigId": "tb5"
+ },
+ {
+  "id": "3.8",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.8",
+  "title": "分段函数求值",
+  "prompt": "按课件例题的分段函数计算 f(x)：x<1 时 x²+1；1≤x<10 时 2x；x≥10 时 3x-11。",
+  "code": "x = float(input(\"请输入 x：\"))\nif x < 1:\n    y = x ** 2 + 1\nelif x < 10:\n    y = 2 * x\nelse:\n    y = 3 * x - 11\nprint(\"f(x) =\", y)",
+  "out": "输入 5 → f(x) = 10.0；输入 12 → f(x) = 25.0",
+  "points": [
+   "分段函数用多分支 if/elif/else 一一对应；每个区间只让一个分支执行。",
+   "写成 elif x < 10 而不是 elif 1 <= x < 10 也可以，因为前面的 x < 1 不成立时已经保证 x >= 1。",
+   "输入用 float() 更通用；若只取整数可改用 int()。"
+  ]
+ },
+ {
+  "id": "3.9",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.9",
+  "title": "用循环求 1+2+…+100",
+  "prompt": "分别用 while 和 for 循环计算 1 到 100 的和。",
+  "code": "s = 0\ni = 1\nwhile i <= 100:\n    s = s + i\n    i = i + 1\nprint(\"while 结果:\", s)\n\ns = 0\nfor i in range(1, 101):\n    s = s + i\nprint(\"for 结果:\", s)",
+  "out": "while 结果: 5050\nfor 结果: 5050",
+  "points": [
+   "循环三要素：初始化（i=1、s=0）、条件（i<=100）、更新（i=i+1）；缺少更新会死循环。",
+   "range(1, 101) 生成 1~100，不包含右端点 101；需要包含 100 时写 101。",
+   "for 适合次数明确的情况，while 适合条件控制；求和问题也可直接用 sum(range(1, 101))。"
+  ]
+ },
+ {
+  "id": "3.12",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.12",
+  "title": "统计字符串中各类字符的个数（for 遍历）",
+  "prompt": "输入一个字符串，统计其中字母、数字、空格和其他字符各有多少个。",
+  "code": "s = input(\"请输入一个字符串：\")\nletters = digits = spaces = others = 0\nfor ch in s:\n    if ch.isalpha():\n        letters += 1\n    elif ch.isdigit():\n        digits += 1\n    elif ch == \" \":\n        spaces += 1\n    else:\n        others += 1\nprint(\"字母:\", letters, \"数字:\", digits, \"空格:\", spaces, \"其他:\", others)",
+  "out": "输入 Hello 123! → 字母: 5 数字: 3 空格: 1 其他: 1",
+  "points": [
+   "for ch in s 逐个取出字符串中的字符，不需要下标。",
+   "isalpha() 判断字母、isdigit() 判断十进制数字；中文也会被 isalpha() 视为字母。",
+   "多分支互斥：进入某个分支后其余分支不再判断；计数器初始值要先设为 0。"
+  ],
+  "bigId": "tb1"
+ },
+ {
+  "id": "3.13",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.13",
+  "title": "统计字符串中各类字符的个数（range 下标版）",
+  "prompt": "用 for i in range(len(s)) 通过下标访问每个字符，完成同样的分类统计。",
+  "code": "s = input(\"请输入一个字符串：\")\nletters = digits = spaces = others = 0\nfor i in range(len(s)):\n    ch = s[i]\n    if ch.isalpha():\n        letters += 1\n    elif ch.isdigit():\n        digits += 1\n    elif ch == \" \":\n        spaces += 1\n    else:\n        others += 1\nprint(\"字母:\", letters, \"数字:\", digits, \"空格:\", spaces, \"其他:\", others)",
+  "out": "输入 Hello 123! → 字母: 5 数字: 3 空格: 1 其他: 1",
+  "points": [
+   "range(len(s)) 生成 0 到 len(s)-1 的下标序列；len(s) 是字符串长度。",
+   "s[i] 按位置取字符，与直接 for ch in s 的结果相同；下标版便于同时处理相邻字符。",
+   "下标从 0 开始，最后一个字符的下标是 len(s)-1。"
+  ]
+ },
+ {
+  "id": "3.17",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.17",
+  "title": "求 1!+2!+…+20!",
+  "prompt": "用循环嵌套计算 1! 到 20! 的和：外层遍历 n，内层求 n 的阶乘。",
+  "code": "total = 0\nfor n in range(1, 21):\n    fact = 1\n    for i in range(1, n + 1):\n        fact = fact * i\n    total = total + fact\nprint(\"1!+2!+…+20! =\", total)",
+  "out": "1!+2!+…+20! = 2561327494111820313",
+  "points": [
+   "外层 n 从 1 到 20，内层 i 从 1 到 n 累乘得到 n!；fact 必须在每轮外层开始时重置为 1。",
+   "更高效的写法是利用上一轮的阶乘：fact *= n，再累加到 total，只需一层循环。",
+   "20! 很大，但 Python 整数没有固定位数上限，可以直接精确计算。"
+  ],
+  "bigId": "tb2"
+ },
+ {
+  "id": "3.22",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.22",
+  "title": "break 与 continue 的区别",
+  "prompt": "用随机整数演示：遇到 8 时 continue 跳过本轮；遇到大于 6 的数时 break 结束循环。",
+  "code": "import random\nfor i in range(1, 11):\n    n = random.randint(1, 10)\n    print(\"第\", i, \"次抽到：\", n)\n    if n == 8:\n        continue\n    if n > 6:\n        break\n    print(\"  本轮继续处理:\", n)\nprint(\"循环结束\")",
+  "out": "运行结果随机：抽到 8 时仅跳过本轮；抽到 7/9/10 时立即结束循环。",
+  "points": [
+   "continue 只结束本次循环，直接进入下一次迭代；break 立即结束整个循环（不只当前一次）。",
+   "random.randint(1,10) 返回 1~10 的随机整数，两端都包含。",
+   "循环结果依赖随机数，所以每次运行可能不同；调试时可把随机数固定以便复现。"
+  ]
+ },
+ {
+  "id": "3.23",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.23",
+  "title": "百钱买百鸡（穷举法）",
+  "prompt": "公鸡 5 元一只、母鸡 3 元一只、小鸡 3 只 1 元；用 100 元买 100 只鸡，求公鸡、母鸡、小鸡各多少只。",
+  "code": "for cock in range(0, 21):\n    for hen in range(0, 34):\n        chick = 100 - cock - hen\n        if chick % 3 == 0 and 5 * cock + 3 * hen + chick // 3 == 100:\n            print(\"鸡翁:\", cock, \"鸡母:\", hen, \"鸡雏:\", chick)",
+  "out": "鸡翁: 0 鸡母: 25 鸡雏: 75\n鸡翁: 4 鸡母: 18 鸡雏: 78\n鸡翁: 8 鸡母: 11 鸡雏: 81\n鸡翁: 12 鸡母: 4 鸡雏: 84",
+  "points": [
+   "穷举法：外层枚举公鸡最多 20 只，内层枚举母鸡最多 33 只，小鸡数量由总数直接算出。",
+   "小鸡 3 只 1 元，必须满足 chick % 3 == 0，价钱用 chick // 3 整除计算。",
+   "条件同时检查数量为 100、总价为 100；只枚举可能范围，比三重循环更高效。"
+  ],
+  "bigId": "tb3"
+ },
+ {
+  "id": "3.24",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.24",
+  "title": "斐波那契数列（打印前 20 项）",
+  "prompt": "按兔子繁殖问题，输出斐波那契数列的前 20 项：1, 1, 2, 3, 5, ...。",
+  "code": "a, b = 1, 1\nfor i in range(20):\n    print(a, end=\" \")\n    a, b = b, a + b",
+  "out": "1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765",
+  "points": [
+   "迭代关系：后一项等于前两项之和；a、b 分别保存当前项与下一项。",
+   "a, b = b, a + b 先计算右边再同时赋值，因此不会丢失旧的 a；也可称迭代/滚动更新。",
+   "循环 20 次恰好打印 20 项；print 的 end=' ' 让结果保持在同一行。"
+  ],
+  "bigId": "tb4"
+ },
+ {
+  "id": "3.25",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.25",
+  "title": "小型加减乘除测试程序",
+  "prompt": "系统随机出 10 道加减乘除题，运算数为随机整数；用户作答后自动判分并统计总用时。",
+  "code": "import random\nimport time\n\ncount = 0\nnum = 0\nbegin_time = time.time()\nwhile count < 10:\n    op1 = random.randint(1, 20)\n    op2 = random.randint(1, 20)\n    op = random.randint(1, 4)\n    if op == 1:\n        print(str(op1) + \"+\" + str(op2) + \"=\", end=\"\")\n        result = int(input())\n        if result == op1 + op2:\n            print(\"正确！\")\n            num += 1\n        else:\n            print(\"错误!\")\n    elif op == 2:\n        if op1 < op2:\n            op1, op2 = op2, op1\n        print(str(op1) + \"-\" + str(op2) + \"=\", end=\"\")\n        result = int(input())\n        if result == op1 - op2:\n            print(\"正确！\")\n            num += 1\n        else:\n            print(\"错误!\")\n    elif op == 3:\n        print(str(op1) + \"*\" + str(op2) + \"=\", end=\"\")\n        result = int(input())\n        if result == op1 * op2:\n            print(\"正确！\")\n            num += 1\n        else:\n            print(\"错误!\")\n    else:\n        while op2 == 0:\n            op2 = random.randint(1, 100)\n        if op1 < op2:\n            op1, op2 = op2, op1\n        print(str(op1) + \"/\" + str(op2) + \"=\", end=\"\")\n        result = int(input())\n        if result == op1 // op2:\n            print(\"正确！\")\n            num += 1\n        else:\n            print(\"错误!\")\n    count += 1\n\nend_time = time.time()\nprint(\"答对\" + str(num) + \"道题目, 得分\" + str(10 * num))\nprint(\"用时为\" + str(end_time - begin_time))",
+  "out": "交互程序：10 道题逐题作答；最后输出答对题数、得分（每题 10 分）和用时（秒）。",
+  "points": [
+   "random.randint(1,20) 生成两个 1~20 的随机数，randint(1,4) 决定运算符：1 加、2 减、3 乘、4 除。",
+   "减法和除法先保证大数在前、除数不为 0；除法用 // 整除判分，避免小数输入。",
+   "time.time() 记开始和结束时刻，相减得到运行时间；count 控制 10 道题，num 记录答对题数。"
+  ]
+ },
+ {
+  "id": "3.27",
+  "ch": 3,
+  "src": "课堂课件 · 实例3.27",
+  "title": "用 1、3、5、8 组成无重复三位数",
+  "prompt": "用 1、3、5、8 四个数字组成互不相同且无重复数字的三位数，每行输出 10 个，并统计总个数。",
+  "code": "digits = [1, 3, 5, 8]\ncount = 0\nfor a in digits:\n    for b in digits:\n        for c in digits:\n            if a != b and b != c and a != c:\n                print(a * 100 + b * 10 + c, end=\"\\t\")\n                count += 1\n                if count % 10 == 0:\n                    print()\nprint(\"总共有\", count, \"个\")",
+  "out": "按枚举顺序输出 24 个三位数，每行 10 个；最后输出 总共有 24 个。",
+  "points": [
+   "三重循环分别枚举百位、十位、个位；if 条件保证三位数字互不相同。",
+   "a*100+b*10+c 把三个数字拼成整数（也可用字符串拼接）。",
+   "count 每达到 10 的倍数就换行；最后输出总数。无重复排列数为 4×3×2=24。"
+  ]
+ },
+ {
+  "id": "4.5",
+  "ch": 4,
+  "src": "课堂课件 · 实例4.5",
+  "title": "城市 GDP 数据按降序排序",
+  "prompt": "用列表嵌套元组存储城市、GDP（亿元）、常住人口（万人），按 GDP 从高到低排序后逐行输出。",
+  "code": "data = [\n    (\"苏州\", 23958, 1291),\n    (\"南京\", 16907, 949),\n    (\"无锡\", 14850, 749),\n    (\"常州\", 9550, 536),\n    (\"徐州\", 8458, 901)\n]\ndata.sort(key=lambda x: x[1], reverse=True)\nfor name, gdp, pop in data:\n    print(name, \"GDP:\", gdp, \"亿元  人口:\", pop, \"万人\")",
+  "out": "苏州 GDP: 23958 亿元  人口: 1291 万人\n南京 GDP: 16907 亿元  人口: 949 万人\n无锡 GDP: 14850 亿元  人口: 749 万人\n常州 GDP: 9550 亿元  人口: 536 万人\n徐州 GDP: 8458 亿元  人口: 901 万人",
+  "points": [
+   "列表可以放元组，每个元组是一条记录；data.sort 直接对原列表排序（原地修改）。",
+   "key=lambda x: x[1] 表示按每条的第二个元素（GDP）作为排序依据；reverse=True 降序。",
+   "for name, gdp, pop in data 把每个元组解包成三个变量；若要保留原顺序用 sorted(data, ...)。"
+  ],
+  "bigId": "tb6"
+ },
+ {
+  "id": "4.6",
+  "ch": 4,
+  "src": "课堂课件 · 实例4.6",
+  "title": "输出系统中所有用户名（keys）",
+  "prompt": "用字典保存用户名和密码，遍历字典的 keys() 输出所有用户名。",
+  "code": "user_password = {\n    \"zhangsan\": \"123456\",\n    \"lisi\": \"abc123\",\n    \"wangwu\": \"qwerty\"\n}\nfor name in user_password.keys():\n    print(name)",
+  "out": "zhangsan\nlisi\nwangwu",
+  "points": [
+   "字典的 keys() 返回所有键组成的视图，可用于遍历用户名。",
+   "直接 for name in user_password 遍历的也是键，keys() 写法更明确。",
+   "字典无序（Python 3.7+ 保留插入顺序），不要依赖用户名显示顺序；密码只应在本地模拟数据中出现。"
+  ]
+ },
+ {
+  "id": "4.7",
+  "ch": 4,
+  "src": "课堂课件 · 实例4.7",
+  "title": "输出电影的导演（values）",
+  "prompt": "用字典保存电影名和导演，遍历 values() 输出导演名单。",
+  "code": "movies = {\n    \"肖申克的救赎\": \"弗兰克·德拉邦特\",\n    \"霸王别姬\": \"陈凯歌\",\n    \"阿甘正传\": \"罗伯特·泽米吉斯\",\n    \"泰坦尼克号\": \"詹姆斯·卡梅隆\",\n    \"千与千寻\": \"宫崎骏\"\n}\nfor director in movies.values():\n    print(director)",
+  "out": "弗兰克·德拉邦特\n陈凯歌\n罗伯特·泽米吉斯\n詹姆斯·卡梅隆\n宫崎骏",
+  "points": [
+   "values() 返回所有值（这里为导演名）的视图，适合只关心值的场景。",
+   "遍历顺序与字典的插入顺序一致（Python 3.7+）。",
+   "若需要同时拿到电影名和导演，改用 items() 并解包 for movie, director in movies.items()。"
+  ]
+ },
+ {
+  "id": "4.8",
+  "ch": 4,
+  "src": "课堂课件 · 实例4.8",
+  "title": "输出用户名和密码（items）",
+  "prompt": "遍历字典的 items()，把系统里每个用户名及其密码逐行输出。",
+  "code": "user_password = {\n    \"zhangsan\": \"123456\",\n    \"lisi\": \"abc123\",\n    \"wangwu\": \"qwerty\"\n}\nfor name, pwd in user_password.items():\n    print(\"用户名:\", name, \"密码:\", pwd)",
+  "out": "用户名: zhangsan 密码: 123456\n用户名: lisi 密码: abc123\n用户名: wangwu 密码: qwerty",
+  "points": [
+   "items() 返回 (键, 值) 对，循环时用两个变量同时接收。",
+   "等价于 for name in dic: pwd = dic[name]，items() 更直接。",
+   "样例密码只用于教学；实际系统不要保存明文密码。"
+  ]
+ },
+ {
+  "id": "4.8b",
+  "ch": 4,
+  "src": "课堂课件 · 实例4.8（第二例）",
+  "title": "根据诗名猜作者",
+  "prompt": "字典存“诗名: 诗人”，随机选一首诗，用户输入作者名判断是否正确。",
+  "code": "import random\npoems = {\n    \"静夜思\": \"李白\",\n    \"春晓\": \"孟浩然\",\n    \"登鹳雀楼\": \"王之涣\",\n    \"望庐山瀑布\": \"李白\",\n    \"江雪\": \"柳宗元\"\n}\ntitle = random.choice(list(poems.keys()))\nanswer = input(f\"《{title}》的作者是谁？\")\nif answer == poems[title]:\n    print(\"回答正确！\")\nelse:\n    print(\"答错了，正确答案是：\", poems[title])",
+  "out": "运行示例：题目《春晓》→ 输入 孟浩然 → 回答正确！",
+  "points": [
+   "random.choice(seq) 从序列中随机取一个元素；list(poems.keys()) 把字典键转成列表以支持下标/选择。",
+   "通过 poems[title] 按键取值；不能用 poems[answer]，因为 answer 是作者名不是诗名。",
+   "实际运行输入可能不同；若要忽略大小写，可扩展为 answer.strip().lower() 比较。"
+  ]
+ }
+];
+
+// 自动生成：Python 教材实例（第 5 章官方样章）
+var PY_EXAMPLES_B = [
+ {
+  "id": "5.1",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.1",
+  "title": "函数的定义：greet 与 c_f",
+  "prompt": "定义两个函数：greet() 输出欢迎语；c_f(c) 把摄氏温度转换为华氏温度并返回结果。",
+  "code": "def greet():\n    print(\"欢迎学习 Python！\")\n\ndef c_f(c):\n    return c * 9 / 5 + 32\n\ngreet()\nprint(\"100 摄氏度 =\", c_f(100), \"华氏度\")",
+  "out": "欢迎学习 Python！\n100 摄氏度 = 212.0 华氏度",
+  "points": [
+   "def 函数名(形参): 用来定义函数，函数体必须缩进。",
+   "greet 只输出不返回，结果默认是 None；c_f 用 return 把计算结果交回调用处。",
+   "函数要先定义再调用；c_f(100) 中的 100 是实参，c 是形参。"
+  ]
+ },
+ {
+  "id": "5.2",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.2",
+  "title": "函数的调用",
+  "prompt": "定义带参数的问候函数，并通过调用函数把不同实参传进去。",
+  "code": "def greet(name):\n    print(\"你好，\" + name + \"！\")\n\ngreet(\"小明\")\ngreet(\"李华\")",
+  "out": "你好，小明！\n你好，李华！",
+  "points": [
+   "调用函数时写 函数名(实参)，实参按位置依次传给形参。",
+   "每次调用都从函数体第一行重新执行；函数执行完回到调用处继续往下。",
+   "函数名本身不加括号表示函数对象，加括号才会执行。"
+  ]
+ },
+ {
+  "id": "5.3",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.3",
+  "title": "返回多个值：平均分与低于平均分名单",
+  "prompt": "函数 ave_names 接收姓名列表和成绩列表，返回平均分以及低于平均分的姓名列表。",
+  "code": "def ave_names(names, scores):\n    avg = sum(scores) / len(scores)\n    below = []\n    for i in range(len(names)):\n        if scores[i] < avg:\n            below.append(names[i])\n    return avg, below\n\navg, names = ave_names([\"张三\", \"李四\", \"王五\"], [78, 92, 85])\nprint(f\"平均分：{avg:.1f}\")\nprint(\"低于平均分：\", names)",
+  "out": "平均分：85.0\n低于平均分： ['张三']",
+  "points": [
+   "sum(scores) / len(scores) 求平均分；len(scores) 获取人数。",
+   "用同一下标 i 同时访问 names[i] 和 scores[i]，把低于平均分的姓名追加到 below。",
+   "return avg, below 实际返回一个元组，接收时可用 avg, names 分别解包。"
+  ]
+ },
+ {
+  "id": "5.4",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.4",
+  "title": "形参与实参：add 求和",
+  "prompt": "定义 add(a, b) 返回两数之和，并对比变量传参与字面量传参。",
+  "code": "def add(a, b):\n    return a + b\n\nx = 3\ny = 5\nprint(add(x, y))\nprint(add(10, 20))",
+  "out": "8\n30",
+  "points": [
+   "形参 a、b 是函数定义里的占位变量；实参 x、y 是调用时真正传入的值。",
+   "实参按位置对应：add(x, y) 中 x 给 a、y 给 b。",
+   "return 后面的表达式求值后返回，函数立即结束。"
+  ]
+ },
+ {
+  "id": "5.5",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.5",
+  "title": "数字传递与列表传递的区别",
+  "prompt": "观察把数字和列表分别传进函数后修改，原变量是否跟着变化。",
+  "code": "def change_num(n):\n    n = n + 1\n\ndef change_list(lst):\n    lst.append(100)\n\na = 10\nnums = [1, 2, 3]\nchange_num(a)\nchange_list(nums)\nprint(a)\nprint(nums)",
+  "out": "10\n[1, 2, 3, 100]",
+  "points": [
+   "数字、字符串、元组是不可变对象：函数里重新赋值只是让形参指向新值，原变量不变。",
+   "列表是可变对象：通过 lst.append 等操作修改的是同一个列表，所以函数外也能看到变化。",
+   "这不等于“列表按引用传递、数字按值传递”那么简单；更准确地说，Python 传递的是对象引用。"
+  ]
+ },
+ {
+  "id": "5.6",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.6",
+  "title": "默认参数：power(x, n=2)",
+  "prompt": "定义 power(x, n=2)，不传 n 时计算平方，传 n 时计算指定次方。",
+  "code": "def power(x, n=2):\n    return x ** n\n\nprint(power(5))\nprint(power(5, 3))",
+  "out": "25\n125",
+  "points": [
+   "默认参数在函数定义时用 = 指定；调用时省略该参数就使用默认值。",
+   "默认参数必须写在无默认参数之后；否则定义时会报语法错误（见实例5.7）。",
+   "默认值只在函数定义时求值一次；如果默认值是列表等可变对象，通常不建议直接使用。"
+  ]
+ },
+ {
+  "id": "5.7",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.7",
+  "title": "默认参数错误示例",
+  "prompt": "演示默认参数顺序错误：默认参数之后不能再出现没有默认值的参数。",
+  "code": "# 错误写法：默认参数 a=1 后面出现无默认值的参数 b\n# def f(a=1, b):\n#     return a + b\n#\n# 运行时定义阶段就会报错：\n# SyntaxError: non-default argument follows default argument",
+  "out": "定义函数时直接报 SyntaxError，而不是调用时才报错。",
+  "points": [
+   "有多个参数时，带默认值的参数必须放在所有无默认值参数的后面。",
+   "正确写法：def f(b, a=1): 或 def f(a=1, b=2):。",
+   "这是语法错误，代码编辑器通常会在定义这一行提示。"
+  ]
+ },
+ {
+  "id": "5.8",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.8",
+  "title": "关键字参数：student_information",
+  "prompt": "调用函数时用参数名指定实参，关键字参数的顺序可以和定义顺序不同。",
+  "code": "def student_information(name, age, major=\"计算机\"):\n    print(\"姓名:\", name, \"年龄:\", age, \"专业:\", major)\n\nstudent_information(\"张三\", 18, major=\"人工智能\")\nstudent_information(age=19, major=\"软件工程\", name=\"李四\")",
+  "out": "姓名: 张三 年龄: 18 专业: 人工智能\n姓名: 李四 年龄: 19 专业: 软件工程",
+  "points": [
+   "关键字参数写作 参数名=值，调用时按名字匹配，不必按定义顺序。",
+   "位置参数必须出现在关键字参数之前；同一个参数不能重复传值。",
+   "major 有默认值，不传时使用“计算机”；关键字参数让调用代码更易读。"
+  ]
+ },
+ {
+  "id": "5.9",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.9",
+  "title": "*c：可变长位置参数",
+  "prompt": "定义 total(*c)，接收任意多个位置参数并求和。",
+  "code": "def total(*c):\n    return sum(c)\n\nprint(total(1, 2, 3))\nprint(total(1, 2, 3, 4, 5))",
+  "out": "6\n15",
+  "points": [
+   "形参前加 * 后，函数会把所有多余的位置实参打包成一个元组 c。",
+   "c 在函数内是元组，可直接传给 sum()；也可以 for 遍历。",
+   "带 * 的参数一般放在最后；它之后仍可用关键字参数传其他值。"
+  ]
+ },
+ {
+  "id": "5.10",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.10",
+  "title": "lessThan(cutoff, *vals)：筛选小于阈值",
+  "prompt": "第一个参数是阈值 cutoff，后面接收任意多个数值，返回其中小于阈值的数。",
+  "code": "def lessThan(cutoff, *vals):\n    result = []\n    for v in vals:\n        if v < cutoff:\n            result.append(v)\n    return result\n\nprint(lessThan(10, 3, 15, 8, 20, 5))",
+  "out": "[3, 8, 5]",
+  "points": [
+   "*vals 收集除 cutoff 之外的所有位置参数；cutoff 仍然按第一个参数传。",
+   "vals 是元组，可以遍历；筛选出的值放进新列表 result。",
+   "调用时若没有更多实参，vals 是空元组 ()，循环不执行，返回空列表。"
+  ]
+ },
+ {
+  "id": "5.11",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.11",
+  "title": "**others：可变长关键字参数",
+  "prompt": "接收姓名和任意多个关键字参数，逐项输出注册信息。",
+  "code": "def register(name, **others):\n    print(\"姓名:\", name)\n    for k, v in others.items():\n        print(k + \":\", v)\n\nregister(\"张三\", age=18, major=\"计算机\", city=\"南京\")",
+  "out": "姓名: 张三\nage: 18\nmajor: 计算机\ncity: 南京",
+  "points": [
+   "**others 把所有关键字实参收集到一个字典中，键是参数名，值是实参。",
+   "在函数内用 others.items() 遍历键值对即可。",
+   "name 是普通参数，先接收位置实参；字典内顺序按关键字传入顺序（Python 3.7+）。"
+  ]
+ },
+ {
+  "id": "5.12",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.12",
+  "title": "*args 与 **kwargs 同时使用",
+  "prompt": "综合演示：位置参数收集成 args 元组，关键字参数收集成 kwargs 字典。",
+  "code": "def show(*args, **kwargs):\n    print(\"位置参数:\", args)\n    print(\"关键字参数:\", kwargs)\n\nshow(1, 2, 3, name=\"张三\", age=18)",
+  "out": "位置参数: (1, 2, 3)\n关键字参数: {'name': '张三', 'age': 18}",
+  "points": [
+   "*args 接收任意多个位置参数，得到元组；**kwargs 接收任意多个关键字参数，得到字典。",
+   "两者一起用时通常写成 def f(*args, **kwargs)。",
+   "实参也可用 *列表 或 **字典 解包后传入，例如 f(*[1,2], **{'a':3})。"
+  ]
+ },
+ {
+  "id": "5.13",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.13",
+  "title": "lambda 表达式",
+  "prompt": "用 lambda 定义求两数之和的匿名函数，并直接调用。",
+  "code": "add = lambda x, y: x + y\nprint(add(3, 4))\nprint((lambda a: a * 2)(10))",
+  "out": "7\n20",
+  "points": [
+   "lambda 参数: 表达式 创建一个匿名函数，冒号后只能写一个表达式，结果自动返回。",
+   "lambda 适合写很短的函数；复杂逻辑应使用 def 定义有名字的函数。",
+   "lambda 本身也是函数对象，可以赋给变量；常作为 key、map、filter 的参数。"
+  ]
+ },
+ {
+  "id": "5.14",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.14",
+  "title": "map + lambda：列表元素平方",
+  "prompt": "对列表中的每个元素求平方，演示 map 与 lambda 的组合。",
+  "code": "nums = [1, 2, 3, 4]\nsquares = list(map(lambda x: x * x, nums))\nprint(squares)",
+  "out": "[1, 4, 9, 16]",
+  "points": [
+   "map(f, 序列) 把函数 f 依次作用到序列的每个元素上，返回迭代器。",
+   "list(...) 把 map 结果转成列表；Python 3 中不转换直接打印会是 map 对象。",
+   "更简洁的等价写法是列表推导：[x*x for x in nums]。"
+  ]
+ },
+ {
+  "id": "5.15",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.15",
+  "title": "作用域：函数内的名字外面看不到",
+  "prompt": "演示函数中定义的局部变量在外层访问会触发 NameError。",
+  "code": "def f():\n    a = 1\n    print(\"函数内 a =\", a)\n\nb = 2\nf()\nprint(\"函数外 b =\", b)\n# print(a)   # NameError: name 'a' is not defined",
+  "out": "函数内 a = 1\n函数外 b = 2；取消最后一行注释会报 NameError。",
+  "points": [
+   "函数体内赋值的名字默认是局部变量，只在函数内有效。",
+   "b 在函数外定义，全局作用域可见；函数内也可以读取全局变量，但直接修改变量名会把它当局部变量（要用 global）。",
+   "NameError 表示使用了当前作用域中不存在的名字，常见于变量名拼错或局部变量外泄。"
+  ]
+ },
+ {
+  "id": "5.16",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.16",
+  "title": "局部变量：不同函数的同名变量互不影响",
+  "prompt": "两个函数各自定义变量 x，互不干扰；函数外还有同名变量 x。",
+  "code": "def f1():\n    x = 1\n    print(\"f1:\", x)\n\ndef f2():\n    x = 2\n    print(\"f2:\", x)\n\nx = 10\nf1()\nf2()\nprint(\"外部:\", x)",
+  "out": "f1: 1\nf2: 2\n外部: 10",
+  "points": [
+   "每个函数调用都有自己的局部命名空间，不同函数里的同名变量是独立对象。",
+   "函数内的 x 是局部变量，函数外的 x 是全局变量；函数内赋值不会改变全局的 x。",
+   "若函数内没有给 x 赋值，只是读取，则会查找外层的全局 x。"
+  ]
+ },
+ {
+  "id": "5.17",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.17",
+  "title": "函数每次调用都会重新创建局部变量",
+  "prompt": "每次调用函数时，局部变量都从初始值重新开始，不会保留上次调用的结果。",
+  "code": "def count():\n    n = 0\n    n += 1\n    print(\"本次调用 n =\", n)\n\ncount()\ncount()\ncount()",
+  "out": "本次调用 n = 1\n本次调用 n = 1\n本次调用 n = 1",
+  "points": [
+   "局部变量 n 的生命周期止于函数返回；下一次调用重新执行 n=0。",
+   "如果要跨调用累计，需要把值放在函数外（全局/对象属性），或用默认值/闭包等机制。",
+   "不要把函数内的临时变量误当成会“记住”上一次结果的状态。"
+  ]
+ },
+ {
+  "id": "5.18",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.18",
+  "title": "读取全局变量",
+  "prompt": "函数内直接读取函数外定义的变量 g。",
+  "code": "g = 100\n\ndef show():\n    print(\"全局变量 g =\", g)\n\nshow()",
+  "out": "全局变量 g = 100",
+  "points": [
+   "函数内没有给 g 赋值时，读取会向全局作用域查找。",
+   "全局变量应尽量少用；大量依赖全局变量会让函数的行为难以追踪。",
+   "函数参数是更清晰的依赖传入方式：需要什么就通过参数传进去。"
+  ]
+ },
+ {
+  "id": "5.19",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.19",
+  "title": "局部变量与全局变量同名",
+  "prompt": "函数内定义了与全局同名的变量，观察函数内外输出是否不同。",
+  "code": "x = 10\n\ndef f():\n    x = 20\n    print(\"函数内:\", x)\n\nf()\nprint(\"函数外:\", x)",
+  "out": "函数内: 20\n函数外: 10",
+  "points": [
+   "函数内的 x=20 创建了一个新的局部变量，遮蔽了同名的全局 x。",
+   "此时函数内读到的 x 是局部变量；函数外的 x 仍是 10。",
+   "如果想在函数内修改全局同名的 x，必须加 global x 声明。"
+  ]
+ },
+ {
+  "id": "5.20",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.20",
+  "title": "在函数内给全局同名变量赋值",
+  "prompt": "没有使用 global 时，函数内的赋值只影响局部变量。",
+  "code": "gcount = 0\n\ndef change():\n    gcount = 1\n    print(\"函数内:\", gcount)\n\nchange()\nprint(\"函数外:\", gcount)",
+  "out": "函数内: 1\n函数外: 0",
+  "points": [
+   "函数内 gcount = 1 让 gcount 成为局部变量，全局的 gcount 仍为 0。",
+   "这说明仅靠赋值不能修改全局变量；要修改需先声明 global gcount。",
+   "读取全局变量本身不需要 global，只有重新绑定/修改它时才需要。"
+  ]
+ },
+ {
+  "id": "5.21",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.21",
+  "title": "global 声明修改全局变量",
+  "prompt": "使用 global 关键字在函数内修改全局变量 gcount。",
+  "code": "gcount = 0\n\ndef change():\n    global gcount\n    gcount += 1\n\nchange()\nchange()\nprint(gcount)",
+  "out": "2",
+  "points": [
+   "global gcount 告诉 Python：这个函数里的 gcount 指向全局变量，而不是新建局部变量。",
+   "每次调用 change 都把全局 gcount 加 1，两次后变成 2。",
+   "global 应尽量少用；更推荐通过参数传入、return 返回新值。"
+  ]
+ },
+ {
+  "id": "5.22",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.22",
+  "title": "未声明 global 就修改全局变量会报错",
+  "prompt": "对全局变量使用 *= 时如果没有 global，会因先读取局部变量而触发 UnboundLocalError。",
+  "code": "gcount = 0\n\ndef change():\n    gcount *= 2\n\n# change()  # UnboundLocalError: local variable 'gcount' referenced before assignment\n# 若确实要修改全局变量，应在函数内写：global gcount",
+  "out": "执行 change() 会报 UnboundLocalError；注释掉调用可避免报错。",
+  "points": [
+   "只要函数内对变量名赋值，Python 就把该名字视为局部变量（即使写在 +=、*= 中）。",
+   "右侧读取 gcount 时局部变量尚未赋值，因此报 UnboundLocalError。",
+   "解决办法：加 global 声明，或把全局变量作为参数传入并返回结果。"
+  ]
+ },
+ {
+  "id": "5.23",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.23",
+  "title": "递归求阶乘",
+  "prompt": "用递归函数 fact(n) 计算 n 的阶乘：n! = n × (n-1)!。",
+  "code": "def fact(n):\n    if n == 0 or n == 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(5))\nprint(fact(10))",
+  "out": "120\n3628800",
+  "points": [
+   "递归必须包含递归终止条件（n==0 或 n==1 时返回 1），否则无限递归。",
+   "每次递归调用 fact(n-1)，规模递减；返回时逐层相乘。",
+   "递归适合天然分治的问题，但深度太大会触发 RecursionError；也可用循环迭代实现。"
+  ],
+  "bigId": "tb7"
+ },
+ {
+  "id": "5.24",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.24",
+  "title": "递归实现二分查找",
+  "prompt": "在有序列表中用二分查找寻找目标值，返回其下标，找不到返回 -1。",
+  "code": "def binary_search(arr, target, low, high):\n    if low > high:\n        return -1\n    mid = (low + high) // 2\n    if arr[mid] == target:\n        return mid\n    elif arr[mid] < target:\n        return binary_search(arr, target, mid + 1, high)\n    else:\n        return binary_search(arr, target, low, mid - 1)\n\narr = [1, 3, 5, 7, 9, 11]\nprint(binary_search(arr, 7, 0, len(arr) - 1))\nprint(binary_search(arr, 4, 0, len(arr) - 1))",
+  "out": "3\n-1",
+  "points": [
+   "二分查找要求列表有序；每次比较中间元素，排除一半区间。",
+   "递归参数 low/high 是当前搜索的左右下标，区间为空（low > high）时返回 -1。",
+   "时间复杂度 O(log n)，比逐个遍历快；也可改写成 while 循环版本。"
+  ],
+  "bigId": "tb8"
+ },
+ {
+  "id": "5.25",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.25",
+  "title": "main 函数与程序入口",
+  "prompt": "把主逻辑放进 main()，用 if __name__ == '__main__': 调用，便于模块导入时不自动执行。",
+  "code": "def add(a, b):\n    return a + b\n\ndef main():\n    print(add(2, 3))\n\nif __name__ == \"__main__\":\n    main()",
+  "out": "5",
+  "points": [
+   "main 函数是程序的入口习惯写法；它本身不会自动运行，需要显式调用。",
+   "__name__ 在直接运行脚本时是 '__main__'；被其他模块 import 时是模块名。",
+   "把执行逻辑放这里，被导入时只提供函数而不产生副作用。"
+  ]
+ },
+ {
+  "id": "5.26",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.26",
+  "title": "模块：greet.py 与 test_module.py",
+  "prompt": "把函数放进 greet.py，另一个文件通过 import greet 导入并调用。",
+  "code": "# 文件 greet.py\ndef greet(name):\n    return \"Hello, \" + name + \"!\"\n\n# 文件 test_module.py（与 greet.py 同目录）\nimport greet\n\nprint(greet.greet(\"Python\"))",
+  "out": "Hello, Python!",
+  "points": [
+   "模块就是一个 .py 文件；import 模块名 后可用 模块名.函数名 调用。",
+   "两个文件应放在同一目录（或把 greet.py 所在目录加入 sys.path）。",
+   "也可用 from greet import greet，之后直接写 greet('Python')。"
+  ]
+ },
+ {
+  "id": "5.27",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.27",
+  "title": "蒙特卡洛方法计算圆周率",
+  "prompt": "随机生成大量单位正方形内的点，用落在四分之一圆内的比例估算 π。",
+  "code": "import random\n\nn = 100000\ninside = 0\nfor i in range(n):\n    x = random.random()\n    y = random.random()\n    if x * x + y * y <= 1:\n        inside += 1\n\npi = 4 * inside / n\nprint(\"π 的估计值约为:\", pi)",
+  "out": "π 的估计值约为 3.14xxx（每次运行略有不同）",
+  "points": [
+   "在 [0,1]×[0,1] 正方形内随机取点，x²+y²≤1 表示落在半径 1 的四分之一圆内。",
+   "圆内点比例约等于四分之一圆面积 π/4，因此用 4×比例估计 π。",
+   "n 越大估计越稳定；随机性导致每次结果不同，不是程序错误。"
+  ]
+ },
+ {
+  "id": "5.28",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.28",
+  "title": "用函数实现小型计算器",
+  "prompt": "系统随机出 10 道加减乘除题，用户逐题作答，程序判分并统计答对题数。",
+  "code": "import random\nimport time\n\ndef ask(op1, op2, op):\n    if op == \"+\":\n        right = op1 + op2\n    elif op == \"-\":\n        right = op1 - op2\n    elif op == \"*\":\n        right = op1 * op2\n    else:\n        right = op1 // op2\n    print(f\"{op1} {op} {op2} = \", end=\"\")\n    ans = int(input())\n    return ans == right\n\ndef main():\n    count = 0\n    start = time.time()\n    while count < 10:\n        op1 = random.randint(1, 20)\n        op2 = random.randint(1, 20)\n        op = random.choice([\"+\", \"-\", \"*\", \"/\"])\n        if op == \"-\" and op1 < op2:\n            op1, op2 = op2, op1\n        if op == \"/\" and op2 == 0:\n            op2 = random.randint(1, 20)\n        if ask(op1, op2, op):\n            print(\"正确！\")\n        else:\n            print(\"错误!\")\n        count += 1\n    print(\"共用时：\", round(time.time() - start, 2), \"秒\")\n\nmain()",
+  "out": "交互程序：随机 10 题，逐题输入答案；最后输出总用时。",
+  "points": [
+   "把一道题的判断封装成 ask 函数，主循环只负责出题和计数，结构更清晰。",
+   "减法保证大数在前，除法避免除数为 0；除法用 // 整除判分。",
+   "time.time() 获取时间戳，round(..., 2) 把用时保留两位小数。"
+  ]
+ },
+ {
+  "id": "5.29",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.29",
+  "title": "求 2~20 之间的素数",
+  "prompt": "用函数 is_prime 判断素数，输出 2 到 20 间的所有素数。",
+  "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nfor n in range(2, 21):\n    if is_prime(n):\n        print(n, end=\" \")",
+  "out": "2 3 5 7 11 13 17 19",
+  "points": [
+   "素数是大于 1 且只能被 1 和自身整除的整数。",
+   "判断 n 时只需试除到 sqrt(n)：若存在因子，必有一个不大于平方根。",
+   "range(2, 21) 包含 2 到 20；函数返回 True/False 供条件判断使用。"
+  ],
+  "bigId": "tb9"
+ },
+ {
+  "id": "5.30",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.30",
+  "title": "求 100~999 之间的水仙花数",
+  "prompt": "水仙花数是各位数字的立方和等于自身的三位数，找出并输出所有水仙花数。",
+  "code": "def is_narcissistic(n):\n    s = str(n)\n    return sum(int(d) ** 3 for d in s) == n\n\nfor n in range(100, 1000):\n    if is_narcissistic(n):\n        print(n)",
+  "out": "153\n370\n371\n407",
+  "points": [
+   "把数字转成字符串，逐位取字符再转回整数，是求各位数字的常用方法。",
+   "sum(int(d) ** 3 for d in s) 是生成器表达式，计算各位立方和。",
+   "三位数范围是 100~999，range(100, 1000) 右端点不包含。"
+  ],
+  "bigId": "tb10"
+ },
+ {
+  "id": "5.31",
+  "ch": 5,
+  "src": "第5章官方样章 · 实例5.31",
+  "title": "猜数字游戏",
+  "prompt": "系统随机生成 1~100 的整数，最多猜 10 次；每次提示太大或太小，猜对提前结束。",
+  "code": "import random\n\nanswer = random.randint(1, 100)\nfor i in range(1, 11):\n    guess = int(input(f\"第{i}次，猜一个 1~100 的整数：\"))\n    if guess == answer:\n        print(\"猜对了！\")\n        break\n    elif guess < answer:\n        print(\"太小了\")\n    else:\n        print(\"太大了\")\nelse:\n    print(\"10 次机会用完，答案是\", answer)",
+  "out": "交互程序：每次根据“太小了/太大了”缩小范围；猜中后 break 退出。",
+  "points": [
+   "random.randint(1,100) 产生包含两端的随机整数。",
+   "for...else 的 else 只会在循环没有被 break 打断时执行，恰好处理“次数用完”。",
+   "每次猜测后更新 low/high 范围可更系统；这里只给出提示。"
+  ]
+ }
+];
+var PY_EXAMPLES = (typeof PY_EXAMPLES_A !== 'undefined' ? PY_EXAMPLES_A : []).concat(PY_EXAMPLES_B);
+
+// 自动生成：Python 符号与函数速查表
+var PY_SYMBOLS = [
+ {
+  "id": "sym-001",
+  "cat": "算术与赋值运算符",
+  "sym": "+",
+  "name": "加法 / 序列拼接",
+  "desc": "两个数字相加；字符串、列表、元组等同类型序列可用 + 连接，生成新对象。",
+  "ex": "3 + 5\n\"Py\" + \"thon\"\n[1, 2] + [3]",
+  "out": "8\n'Python'\n[1, 2, 3]",
+  "tip": "字符串与数字相加前要先用 str()/int() 转换。"
+ },
+ {
+  "id": "sym-002",
+  "cat": "算术与赋值运算符",
+  "sym": "-",
+  "name": "减法 / 取负",
+  "desc": "两个数字相减；放在一个数前面表示取相反数（一元负号）。",
+  "ex": "10 - 3\n-x（x=5）",
+  "out": "7\n-5",
+  "tip": "列表等序列不支持 - 运算。"
+ },
+ {
+  "id": "sym-003",
+  "cat": "算术与赋值运算符",
+  "sym": "*",
+  "name": "乘法 / 序列重复",
+  "desc": "两个数字相乘；序列 * 整数表示把序列重复若干次。",
+  "ex": "4 * 3\n\"ab\" * 3\n[0] * 4",
+  "out": "12\n'ababab'\n[0, 0, 0, 0]",
+  "tip": "列表重复时元素是同一对象的引用，嵌套列表要特别小心。"
+ },
+ {
+  "id": "sym-004",
+  "cat": "算术与赋值运算符",
+  "sym": "/",
+  "name": "真除法",
+  "desc": "返回两个数相除的浮点数结果，即使能整除结果也是 float。",
+  "ex": "7 / 2\n6 / 3",
+  "out": "3.5\n2.0",
+  "tip": "除以 0 会触发 ZeroDivisionError。"
+ },
+ {
+  "id": "sym-005",
+  "cat": "算术与赋值运算符",
+  "sym": "//",
+  "name": "整除（向下取整）",
+  "desc": "返回商的整数部分（向下取整），相当于对结果使用 floor。",
+  "ex": "7 // 2\n-7 // 2\n7.5 // 2",
+  "out": "3\n-4\n3.0",
+  "tip": "负数时 7//-2 不是简单截断，结果向负无穷方向取整。"
+ },
+ {
+  "id": "sym-006",
+  "cat": "算术与赋值运算符",
+  "sym": "%",
+  "name": "取余",
+  "desc": "返回除法余数，满足 a == (a // b) * b + (a % b)（b 非零）。",
+  "ex": "7 % 3\n10 % 5\n-7 % 3",
+  "out": "1\n0\n2",
+  "tip": "常用于判断奇偶（n % 2 == 0）和循环周期。"
+ },
+ {
+  "id": "sym-007",
+  "cat": "算术与赋值运算符",
+  "sym": "**",
+  "name": "幂运算",
+  "desc": "a ** b 计算 a 的 b 次方；b 可为负数或小数。",
+  "ex": "2 ** 10\n9 ** 0.5",
+  "out": "1024\n3.0",
+  "tip": "优先级比乘除高，且右结合：2 ** 3 ** 2 是 2 ** 9。"
+ },
+ {
+  "id": "sym-008",
+  "cat": "算术与赋值运算符",
+  "sym": "=",
+  "name": "赋值",
+  "desc": "把右侧的值绑定到左侧变量；不是“相等”的比较。",
+  "ex": "a = 10\nb = a\na = 20",
+  "out": "执行后 a 为 20，b 仍为 10",
+  "tip": "变量名是对象引用；列表赋值 b = a 时两个名字指向同一个列表。"
+ },
+ {
+  "id": "sym-009",
+  "cat": "算术与赋值运算符",
+  "sym": "==",
+  "name": "等于比较",
+  "desc": "比较两个值是否相等，结果是 True 或 False；与赋值 = 不同。",
+  "ex": "3 == 3\n\"a\" == \"A\"",
+  "out": "True\nFalse",
+  "tip": "比较浮点数时注意精度，可用 math.isclose。"
+ },
+ {
+  "id": "sym-010",
+  "cat": "算术与赋值运算符",
+  "sym": "!=",
+  "name": "不等于比较",
+  "desc": "两个值不相等时结果为 True。",
+  "ex": "3 != 5",
+  "out": "True",
+  "tip": "与 not (a == b) 等价，可读性更好。"
+ },
+ {
+  "id": "sym-011",
+  "cat": "算术与赋值运算符",
+  "sym": ">",
+  "name": "大于比较",
+  "desc": "左边大于右边时为 True；可用于数值和字符串（按字典序）。",
+  "ex": "5 > 3\n\"b\" > \"a\"",
+  "out": "True\nTrue",
+  "tip": "不同类型一般不能比较，会报 TypeError。"
+ },
+ {
+  "id": "sym-012",
+  "cat": "算术与赋值运算符",
+  "sym": "<",
+  "name": "小于比较",
+  "desc": "左边小于右边时为 True。",
+  "ex": "2 < 5",
+  "out": "True",
+  "tip": "可以连写：0 <= x < 10。"
+ },
+ {
+  "id": "sym-013",
+  "cat": "算术与赋值运算符",
+  "sym": ">=",
+  "name": "大于等于比较",
+  "desc": "左边大于或等于右边时为 True。",
+  "ex": "5 >= 5",
+  "out": "True",
+  "tip": "边界值包含等于。"
+ },
+ {
+  "id": "sym-014",
+  "cat": "算术与赋值运算符",
+  "sym": "<=",
+  "name": "小于等于比较",
+  "desc": "左边小于或等于右边时为 True。",
+  "ex": "4 <= 3",
+  "out": "False",
+  "tip": "if 判断里常用于区间。"
+ },
+ {
+  "id": "sym-015",
+  "cat": "算术与赋值运算符",
+  "sym": "and",
+  "name": "逻辑与",
+  "desc": "两个条件都为真时结果为真；左边为假时短路，不再计算右边。",
+  "ex": "a > 0 and a < 10\n0 and 5",
+  "out": "a=5 时为 True\n0",
+  "tip": "and 返回操作数本身，不一定返回布尔值。"
+ },
+ {
+  "id": "sym-016",
+  "cat": "算术与赋值运算符",
+  "sym": "or",
+  "name": "逻辑或",
+  "desc": "至少一个条件为真时结果为真；左边为真时短路，不再计算右边。",
+  "ex": "a < 0 or a > 5\n0 or \"默认值\"",
+  "out": "a=10 时为 True\n'默认值'",
+  "tip": "常用作默认值：name = name or '匿名'。"
+ },
+ {
+  "id": "sym-017",
+  "cat": "算术与赋值运算符",
+  "sym": "not",
+  "name": "逻辑非",
+  "desc": "把布尔结果取反；优先级高于 and/or。",
+  "ex": "not True\nnot (3 > 5)",
+  "out": "False\nTrue",
+  "tip": "not 与 in 组合写作 not in，用于成员测试。"
+ },
+ {
+  "id": "sym-018",
+  "cat": "算术与赋值运算符",
+  "sym": "in",
+  "name": "成员测试",
+  "desc": "判断元素是否在字符串、列表、元组、字典（按键）或集合中。",
+  "ex": "'a' in 'cat'\n3 in [1, 2, 3]\n'x' in {'x': 1}",
+  "out": "True\nTrue\nTrue",
+  "tip": "对字典判断的是键，不是值。"
+ },
+ {
+  "id": "sym-019",
+  "cat": "算术与赋值运算符",
+  "sym": "not in",
+  "name": "不属于成员测试",
+  "desc": "判断元素不在容器中，等价于 not (x in 容器)。",
+  "ex": "5 not in [1, 2, 3]",
+  "out": "True",
+  "tip": "比写 not (x in y) 更易读。"
+ },
+ {
+  "id": "sym-020",
+  "cat": "算术与赋值运算符",
+  "sym": "is",
+  "name": "身份相同",
+  "desc": "判断两个名字是否指向同一个对象（同一内存对象），不是判断值相等。",
+  "ex": "a = [1, 2]\nb = a\nb is a",
+  "out": "True",
+  "tip": "小整数/短字符串可能被缓存，不能用 is 判断值相等；用 ==。"
+ },
+ {
+  "id": "sym-021",
+  "cat": "算术与赋值运算符",
+  "sym": "is not",
+  "name": "身份不同",
+  "desc": "判断两个名字不是指向同一个对象。",
+  "ex": "a = [1, 2]\nb = [1, 2]\na is not b",
+  "out": "True",
+  "tip": "a == b 为 True，但 a is b 为 False。"
+ },
+ {
+  "id": "sym-022",
+  "cat": "算术与赋值运算符",
+  "sym": "+=",
+  "name": "加法赋值",
+  "desc": "等价于 x = x + y；对列表原地追加元素，对数字重新绑定新值。",
+  "ex": "x = 3\nx += 2\nlst += [4]",
+  "out": "x 变为 5\nlst 原列表被追加 4",
+  "tip": "数值 += 是重新绑定；列表 += 通常原地扩展，行为随类型不同。"
+ },
+ {
+  "id": "sym-023",
+  "cat": "算术与赋值运算符",
+  "sym": "-=",
+  "name": "减法赋值",
+  "desc": "等价于 x = x - y。",
+  "ex": "x = 10\nx -= 3",
+  "out": "x 为 7",
+  "tip": "只能用于支持 -= 的对象。"
+ },
+ {
+  "id": "sym-024",
+  "cat": "算术与赋值运算符",
+  "sym": "*=",
+  "name": "乘法赋值",
+  "desc": "等价于 x = x * y；列表 *= n 会把列表重复 n 次。",
+  "ex": "x = 4\nx *= 3\nlst = [1]\nlst *= 3",
+  "out": "x = 12\nlst = [1, 1, 1]",
+  "tip": "列表 *= 会原地修改（元素引用重复）。"
+ },
+ {
+  "id": "sym-025",
+  "cat": "算术与赋值运算符",
+  "sym": "/=",
+  "name": "除法赋值",
+  "desc": "等价于 x = x / y，结果是浮点数。",
+  "ex": "x = 7\nx /= 2",
+  "out": "x = 3.5",
+  "tip": "不要与 //= 混淆。"
+ },
+ {
+  "id": "sym-026",
+  "cat": "算术与赋值运算符",
+  "sym": "//=",
+  "name": "整除赋值",
+  "desc": "等价于 x = x // y。",
+  "ex": "x = 7\nx //= 2",
+  "out": "x = 3",
+  "tip": "负数时结果向下取整。"
+ },
+ {
+  "id": "sym-027",
+  "cat": "算术与赋值运算符",
+  "sym": "%=",
+  "name": "取余赋值",
+  "desc": "等价于 x = x % y。",
+  "ex": "x = 10\nx %= 3",
+  "out": "x = 1",
+  "tip": "常用于循环计数。"
+ },
+ {
+  "id": "sym-028",
+  "cat": "算术与赋值运算符",
+  "sym": "**=",
+  "name": "幂赋值",
+  "desc": "等价于 x = x ** y。",
+  "ex": "x = 2\nx **= 5",
+  "out": "x = 32",
+  "tip": "指数增长快，注意数值规模。"
+ },
+ {
+  "id": "sym-029",
+  "cat": "格式化符号（字符串）",
+  "sym": "{}",
+  "name": "format/f-string 占位符",
+  "desc": "在 format() 或 f-string 的字符串中占位；f-string 里还可以直接写表达式。",
+  "ex": "\"{} + {} = {}\".format(2, 3, 5)\nname = \"小明\"\nf\"你好，{name}\"",
+  "out": "'2 + 3 = 5'\n'你好，小明'",
+  "tip": "占位符可带索引 {0}、名字 {name}，以及格式说明 {:.2f}。"
+ },
+ {
+  "id": "sym-030",
+  "cat": "格式化符号（字符串）",
+  "sym": "{:.2f}",
+  "name": "保留小数位",
+  "desc": "格式化浮点数时保留 2 位小数，四舍五入到最近值（受二进制精度影响）。",
+  "ex": "f\"{3.14159:.2f}\"",
+  "out": "'3.14'",
+  "tip": "也可写 format(3.14159, '.2f')。"
+ },
+ {
+  "id": "sym-031",
+  "cat": "格式化符号（字符串）",
+  "sym": "{:,}",
+  "name": "千位分隔符",
+  "desc": "对整数或浮点数添加千位分隔逗号。",
+  "ex": "f\"{1234567:,}\"",
+  "out": "'1,234,567'",
+  "tip": "还可与精度组合：f\"{1234.5:,.2f}\"。"
+ },
+ {
+  "id": "sym-032",
+  "cat": "格式化符号（字符串）",
+  "sym": "{:>10}",
+  "name": "宽度与右对齐",
+  "desc": "最少占 10 个字符宽度并右对齐；< 左对齐、^ 居中、> 右对齐。",
+  "ex": "f\"{'abc':>10}\"",
+  "out": "'       abc'",
+  "tip": "宽度不足时自动扩展；字符串默认左对齐，数字默认右对齐。"
+ },
+ {
+  "id": "sym-033",
+  "cat": "格式化符号（字符串）",
+  "sym": "{:04d}",
+  "name": "补零宽度",
+  "desc": "用 0 填充到 4 位宽度；d 表示十进制整数。",
+  "ex": "f\"{7:04d}\"",
+  "out": "'0007'",
+  "tip": "负数会保留负号再补零。"
+ },
+ {
+  "id": "sym-034",
+  "cat": "格式化符号（字符串）",
+  "sym": "{:b} / {:o} / {:x}",
+  "name": "进制转换",
+  "desc": "把整数格式化为二进制、八进制、十六进制字符串（不带前缀）；X 为大写十六进制。",
+  "ex": "f\"{10:b}\"\nf\"{10:o}\"\nf\"{10:x}\"",
+  "out": "'1010'\n'12'\n'a'",
+  "tip": "加 # 会带 0b/0o/0x 前缀。"
+ },
+ {
+  "id": "sym-035",
+  "cat": "格式化符号（字符串）",
+  "sym": "%d %f %s %o %x",
+  "name": "旧式 % 格式化",
+  "desc": "使用百分号把右侧的值格式化进字符串：%d 整数、%f 浮点、%s 字符串、%o/%x 八进制/十六进制。",
+  "ex": "\"%d 个，共 %.2f 元\" % (3, 12.5)",
+  "out": "'3 个，共 12.50 元'",
+  "tip": "多个值要用元组；现在更推荐 f-string。"
+ },
+ {
+  "id": "sym-036",
+  "cat": "格式化符号（字符串）",
+  "sym": "\\n \\t \\\\",
+  "name": "转义字符",
+  "desc": "字符串中的反斜杠转义：\\n 换行、\\t 制表、\\\\ 表示反斜杠、\\\" 表示双引号。",
+  "ex": "\"a\\tb\"\n\"C:\\\\Python\"",
+  "out": "a\\tb（制表分隔）\nC:\\Python（一个反斜杠）",
+  "tip": "字符串前加 r 可使反斜杠不转义。"
+ },
+ {
+  "id": "sym-037",
+  "cat": "位运算符",
+  "sym": "&",
+  "name": "按位与",
+  "desc": "两个整数的二进制位都为 1 时该位为 1；布尔值上也可作逻辑与。",
+  "ex": "5 & 3\n0b101 & 0b011",
+  "out": "1",
+  "tip": "常用于掩码取某些位：x & 1 判断奇偶。"
+ },
+ {
+  "id": "sym-038",
+  "cat": "位运算符",
+  "sym": "|",
+  "name": "按位或",
+  "desc": "两个整数的二进制位只要有一个为 1 就为 1；布尔值上可作逻辑或。",
+  "ex": "5 | 3",
+  "out": "7",
+  "tip": "可用于合并标志位。"
+ },
+ {
+  "id": "sym-039",
+  "cat": "位运算符",
+  "sym": "^",
+  "name": "按位异或",
+  "desc": "两个对应位不同时为 1，相同时为 0。",
+  "ex": "5 ^ 3",
+  "out": "6",
+  "tip": "相等两个数异或为 0；可在不使用临时变量时交换整数。"
+ },
+ {
+  "id": "sym-040",
+  "cat": "位运算符",
+  "sym": "~",
+  "name": "按位取反",
+  "desc": "对整数的二进制位取反，等价于 -(x + 1)。",
+  "ex": "~5\n~0",
+  "out": "-6\n-1",
+  "tip": "与逻辑 not 不同，~ 只针对整数位模式。"
+ },
+ {
+  "id": "sym-041",
+  "cat": "位运算符",
+  "sym": "<<",
+  "name": "左移",
+  "desc": "把整数的二进制位左移 n 位，高位丢弃，低位补 0，相当于乘 2^n。",
+  "ex": "3 << 2",
+  "out": "12",
+  "tip": "左移可能超出原来的位数。"
+ },
+ {
+  "id": "sym-042",
+  "cat": "位运算符",
+  "sym": ">>",
+  "name": "右移",
+  "desc": "把整数的二进制位右移 n 位，相当于对正数整除 2^n（负数向下取整）。",
+  "ex": "12 >> 2",
+  "out": "3",
+  "tip": "右移负数时注意符号位与向下取整的规则。"
+ },
+ {
+  "id": "sym-043",
+  "cat": "容器与字符串符号",
+  "sym": "[]",
+  "name": "列表 / 下标 / 切片",
+  "desc": "方括号用于创建列表；用于序列时表示按下标取值；[a:b] 表示切片。",
+  "ex": "[1, 2, 3]\nlst = [10, 20, 30]\nlst[1]\nlst[0:2]",
+  "out": "[1, 2, 3]\n20\n[10, 20]",
+  "tip": "下标从 0 开始；负下标从末尾数。"
+ },
+ {
+  "id": "sym-044",
+  "cat": "容器与字符串符号",
+  "sym": "[:]",
+  "name": "切片",
+  "desc": "切片的完整形式 seq[start:stop:step]，包含 start 不包含 stop；省略时取默认。",
+  "ex": "s = \"abcdef\"\ns[1:4]\ns[::-1]",
+  "out": "'bcd'\n'fedcba'",
+  "tip": "切片会创建新序列，原序列不变。"
+ },
+ {
+  "id": "sym-045",
+  "cat": "容器与字符串符号",
+  "sym": "()",
+  "name": "元组 / 函数调用",
+  "desc": "圆括号用于创建元组、函数调用、改变表达式优先级；空元组写 ()。",
+  "ex": "t = (1, 2, 3)\nt[0]\nprint('hi')",
+  "out": "1\nhi",
+  "tip": "只有一个元素的元组必须写 (x,)，否则是普通括号表达式。"
+ },
+ {
+  "id": "sym-046",
+  "cat": "容器与字符串符号",
+  "sym": "{}",
+  "name": "字典 / 集合",
+  "desc": "空花括号是空字典；{key: value} 创建字典，{a, b} 创建集合。",
+  "ex": "d = {\"a\": 1, \"b\": 2}\ns = {1, 2, 3}",
+  "out": "d 是字典\ns 是集合",
+  "tip": "空集合要写 set()，不是 {}。"
+ },
+ {
+  "id": "sym-047",
+  "cat": "容器与字符串符号",
+  "sym": ":",
+  "name": "定义分句 / 切片 / 字典键值",
+  "desc": "在 if、for、def、class 等语句末尾表示语句块开始；切片中分隔起止；字典中分隔键和值。",
+  "ex": "if x > 0:\n    print(x)\nd = {\"a\": 1}\nseq[1:3]",
+  "out": "满足条件会输出 x\n创建字典\n切片",
+  "tip": "冒号后下一行的代码要统一缩进。"
+ },
+ {
+  "id": "sym-048",
+  "cat": "容器与字符串符号",
+  "sym": "#",
+  "name": "注释",
+  "desc": "从 # 到行末的内容是注释，Python 解释器不执行。",
+  "ex": "# 计算圆的面积\nr = 2\narea = 3.14 * r * r",
+  "out": "area = 12.56",
+  "tip": "字符串里的 # 不是注释；不要用注释代替清晰的变量名。"
+ },
+ {
+  "id": "sym-049",
+  "cat": "容器与字符串符号",
+  "sym": ".",
+  "name": "属性 / 方法访问",
+  "desc": "对象.属性 或 对象.方法() 访问对象成员，例如 s.upper()、lst.append(1)。",
+  "ex": "\"abc\".upper()\n[1].append(2)",
+  "out": "'ABC'\n列表变为 [1, 2]",
+  "tip": "属性不带括号返回属性值，方法通常需要括号调用。"
+ },
+ {
+  "id": "sym-050",
+  "cat": "容器与字符串符号",
+  "sym": "*",
+  "name": "解包 / 任意多个参数",
+  "desc": "函数定义中 *args 收集位置参数；调用时 *可迭代对象 解包传入；序列重复也使用 *。",
+  "ex": "def f(*args):\n    return args\nf(*[1, 2, 3])",
+  "out": "(1, 2, 3)",
+  "tip": "与乘法符号同形但出现在不同语法位置，含义不同。"
+ },
+ {
+  "id": "sym-051",
+  "cat": "容器与字符串符号",
+  "sym": "**",
+  "name": "关键字参数解包",
+  "desc": "函数定义中 **kwargs 收集关键字参数；调用时 **dict 把字典解包为关键字参数。",
+  "ex": "def f(**kw):\n    return kw\nf(**{\"a\": 1})",
+  "out": "{'a': 1}",
+  "tip": "字典的键必须是字符串，且不能与已传入的参数重复。"
+ },
+ {
+  "id": "sym-052",
+  "cat": "容器与字符串符号",
+  "sym": "f\"...\"",
+  "name": "f-string",
+  "desc": "字符串前缀 f，在花括号中直接计算变量或表达式并插入结果。",
+  "ex": "name = \"小明\"\nage = 18\nf\"{name} 今年 {age} 岁\"",
+  "out": "'小明 今年 18 岁'",
+  "tip": "花括号里的表达式在运行时求值；需要输出花括号可用 {{ }}。"
+ },
+ {
+  "id": "sym-053",
+  "cat": "常用内置函数",
+  "sym": "print()",
+  "name": "输出函数",
+  "desc": "把值打印到屏幕（标准输出）；可一次输出多个值，用 sep 设置分隔符，end 设置结尾字符。",
+  "ex": "print('a', 'b', sep='-')\nprint('x', end='')\nprint('y')",
+  "out": "a-b\nxy",
+  "tip": "sep 默认空格，end 默认换行；调试时常用 print 查看中间值。"
+ },
+ {
+  "id": "sym-054",
+  "cat": "常用内置函数",
+  "sym": "input()",
+  "name": "输入函数",
+  "desc": "暂停程序等待用户输入一行文本，返回去掉末尾换行符的字符串。",
+  "ex": "name = input(\"请输入姓名：\")\nage = int(input(\"请输入年龄：\"))",
+  "out": "用户输入什么就得到什么字符串",
+  "tip": "需要数字时必须用 int()/float() 转换；input 的参数是提示文字，不是输入内容。"
+ },
+ {
+  "id": "sym-055",
+  "cat": "常用内置函数",
+  "sym": "len()",
+  "name": "求长度",
+  "desc": "返回字符串、列表、元组、字典、集合等对象的元素个数。",
+  "ex": "len(\"hello\")\nlen([1, 2, 3])\nlen({\"a\": 1})",
+  "out": "5\n3\n1",
+  "tip": "字典长度是键值对数量；len() 不能用于整数。"
+ },
+ {
+  "id": "sym-056",
+  "cat": "常用内置函数",
+  "sym": "range()",
+  "name": "整数序列",
+  "desc": "生成等差整数序列：range(stop)、range(start, stop)、range(start, stop, step)；不包含 stop。",
+  "ex": "list(range(5))\nlist(range(1, 10, 2))",
+  "out": "[0, 1, 2, 3, 4]\n[1, 3, 5, 7, 9]",
+  "tip": "range 返回惰性对象，可迭代；步长可为负数。"
+ },
+ {
+  "id": "sym-057",
+  "cat": "常用内置函数",
+  "sym": "int()",
+  "name": "转整数",
+  "desc": "把数字、数字字符串转换为整数；小数传给 int 会截掉小数部分。",
+  "ex": "int(\"123\")\nint(3.9)\nint(\"101\", 2)",
+  "out": "123\n3\n5",
+  "tip": "字符串不是合法数字会 ValueError；int('3.5') 也不行。"
+ },
+ {
+  "id": "sym-058",
+  "cat": "常用内置函数",
+  "sym": "float()",
+  "name": "转浮点数",
+  "desc": "把数字或字符串转换成浮点数。",
+  "ex": "float(\"3.14\")\nfloat(5)\nfloat(\"1e3\")",
+  "out": "3.14\n5.0\n1000.0",
+  "tip": "浮点数有二进制精度误差，金额等场景可用 decimal。"
+ },
+ {
+  "id": "sym-059",
+  "cat": "常用内置函数",
+  "sym": "str()",
+  "name": "转字符串",
+  "desc": "把任意对象转换成字符串表示；拼接字符串与数字前常用。",
+  "ex": "str(123)\nstr(3.5) + \"kg\"",
+  "out": "'123'\n'3.5kg'",
+  "tip": "repr 与 str 不同：repr 更偏向调试/精确表示。"
+ },
+ {
+  "id": "sym-060",
+  "cat": "常用内置函数",
+  "sym": "bool()",
+  "name": "转布尔值",
+  "desc": "根据真值规则转成 True 或 False：0、空序列、None 为假。",
+  "ex": "bool(0)\nbool([])\nbool(\"0\")",
+  "out": "False\nFalse\nTrue",
+  "tip": "字符串 '0' 长度为 1，因此为 True。"
+ },
+ {
+  "id": "sym-061",
+  "cat": "常用内置函数",
+  "sym": "abs()",
+  "name": "绝对值",
+  "desc": "返回数字的绝对值；复数返回模长。",
+  "ex": "abs(-5)\nabs(3 + 4j)",
+  "out": "5\n5.0",
+  "tip": "只能用于数值类型。"
+ },
+ {
+  "id": "sym-062",
+  "cat": "常用内置函数",
+  "sym": "round()",
+  "name": "四舍五入/取整",
+  "desc": "round(x) 取整数，round(x, n) 保留 n 位小数；采用银行家舍入，.5 时可能向偶数舍入。",
+  "ex": "round(3.14159, 2)\nround(2.5)\nround(3.5)",
+  "out": "3.14\n2\n4",
+  "tip": "金融计算不要依赖 round 做精确四舍五入。"
+ },
+ {
+  "id": "sym-063",
+  "cat": "常用内置函数",
+  "sym": "divmod()",
+  "name": "商和余数",
+  "desc": "同时返回 a//b 和 a%b 组成的二元组。",
+  "ex": "divmod(17, 5)",
+  "out": "(3, 2)",
+  "tip": "等价于 (17 // 5, 17 % 5)，少做一次除法。"
+ },
+ {
+  "id": "sym-064",
+  "cat": "常用内置函数",
+  "sym": "pow()",
+  "name": "幂函数",
+  "desc": "pow(a, b) 等价于 a**b；pow(a, b, m) 计算带模的幂。",
+  "ex": "pow(2, 5)\npow(2, 5, 7)",
+  "out": "32\n4",
+  "tip": "带三参数时用于大数取模，效率更高。"
+ },
+ {
+  "id": "sym-065",
+  "cat": "常用内置函数",
+  "sym": "sum()",
+  "name": "求和",
+  "desc": "对可迭代对象中的数值求和，可指定起始值 start。",
+  "ex": "sum([1, 2, 3])\nsum((1, 2, 3), 10)",
+  "out": "6\n16",
+  "tip": "元素不是数字会 TypeError；先转换再求和。"
+ },
+ {
+  "id": "sym-066",
+  "cat": "常用内置函数",
+  "sym": "min()",
+  "name": "最小值",
+  "desc": "返回多个参数或可迭代对象中的最小值，可指定 key。",
+  "ex": "min(3, 1, 2)\nmin([\"abc\", \"a\"], key=len)",
+  "out": "1\n'a'",
+  "tip": "空序列调用会 ValueError；可结合 key 按指定规则比较。"
+ },
+ {
+  "id": "sym-067",
+  "cat": "常用内置函数",
+  "sym": "max()",
+  "name": "最大值",
+  "desc": "返回多个参数或可迭代对象中的最大值，可指定 key。",
+  "ex": "max([2, 9, 4])\nmax(\"apple\", \"pear\", key=len)",
+  "out": "9\n'apple'",
+  "tip": "与 min 类似，常用于字典、列表比较。"
+ },
+ {
+  "id": "sym-068",
+  "cat": "常用内置函数",
+  "sym": "sorted()",
+  "name": "排序（返回新列表）",
+  "desc": "对可迭代对象排序并返回新列表，可指定 key 和 reverse。",
+  "ex": "sorted([3, 1, 2])\nsorted([\"bb\", \"a\"], key=len)\nsorted([1, 2], reverse=True)",
+  "out": "[1, 2, 3]\n['a', 'bb']\n[2, 1]",
+  "tip": "sorted 不改原对象；list.sort() 原地排序并返回 None。"
+ },
+ {
+  "id": "sym-069",
+  "cat": "常用内置函数",
+  "sym": "reversed()",
+  "name": "反向迭代",
+  "desc": "返回序列的逆序迭代器，不修改原对象。",
+  "ex": "list(reversed([1, 2, 3]))",
+  "out": "[3, 2, 1]",
+  "tip": "需要列表时用 list() 包起来；也可用 seq[::-1]。"
+ },
+ {
+  "id": "sym-070",
+  "cat": "常用内置函数",
+  "sym": "list()",
+  "name": "创建/转换列表",
+  "desc": "把可迭代对象转换成列表，或创建空列表。",
+  "ex": "list(\"abc\")\nlist(range(3))\nlist()",
+  "out": "['a', 'b', 'c']\n[0, 1, 2]\n[]",
+  "tip": "字符串转列表会逐字符拆分；转换是浅拷贝。"
+ },
+ {
+  "id": "sym-071",
+  "cat": "常用内置函数",
+  "sym": "tuple()",
+  "name": "创建/转换元组",
+  "desc": "把可迭代对象转换成元组；元组不可变。",
+  "ex": "tuple([1, 2])\ntuple(\"ab\")",
+  "out": "(1, 2)\n('a', 'b')",
+  "tip": "单元素元组写成 (x,)。"
+ },
+ {
+  "id": "sym-072",
+  "cat": "常用内置函数",
+  "sym": "dict()",
+  "name": "创建字典",
+  "desc": "创建空字典，或从键值对序列/关键字参数创建字典。",
+  "ex": "dict()\ndict([(\"a\", 1), (\"b\", 2)])\ndict(a=1, b=2)",
+  "out": "{}\n{'a': 1, 'b': 2}",
+  "tip": "键必须可哈希（数字、字符串、元组等）。"
+ },
+ {
+  "id": "sym-073",
+  "cat": "常用内置函数",
+  "sym": "set()",
+  "name": "创建集合",
+  "desc": "创建空集合，或把可迭代对象转成集合（自动去重）。",
+  "ex": "set()\nset([1, 2, 2, 3])",
+  "out": "set()\n{1, 2, 3}",
+  "tip": "空集合只能写 set()；{} 是空字典。"
+ },
+ {
+  "id": "sym-074",
+  "cat": "常用内置函数",
+  "sym": "enumerate()",
+  "name": "带下标的遍历",
+  "desc": "遍历时可同时取得下标和元素，start 可指定起始下标。",
+  "ex": "for i, ch in enumerate(\"abc\"):\n    print(i, ch)",
+  "out": "0 a\n1 b\n2 c",
+  "tip": "比 for i in range(len(lst)) 更简洁易读。"
+ },
+ {
+  "id": "sym-075",
+  "cat": "常用内置函数",
+  "sym": "zip()",
+  "name": "并行压缩",
+  "desc": "把多个可迭代对象的对应元素打包成元组，长度为最短序列长度。",
+  "ex": "list(zip([1, 2], [\"a\", \"b\"]))",
+  "out": "[(1, 'a'), (2, 'b')]",
+  "tip": "zip 返回迭代器；可用 dict(zip(keys, values)) 构造字典。"
+ },
+ {
+  "id": "sym-076",
+  "cat": "常用内置函数",
+  "sym": "map()",
+  "name": "映射函数",
+  "desc": "将函数依次作用到可迭代对象每个元素上，返回迭代器（可用 list 转换）。",
+  "ex": "list(map(lambda x: x * 2, [1, 2, 3]))",
+  "out": "[2, 4, 6]",
+  "tip": "多个可迭代对象可并行传入函数；列表推导通常更直观。"
+ },
+ {
+  "id": "sym-077",
+  "cat": "常用内置函数",
+  "sym": "filter()",
+  "name": "过滤元素",
+  "desc": "只保留使函数返回为真的元素，返回迭代器。",
+  "ex": "list(filter(lambda x: x % 2 == 0, range(6)))",
+  "out": "[0, 2, 4]",
+  "tip": "函数为 None 时按真值过滤，等价于筛掉假值。"
+ },
+ {
+  "id": "sym-078",
+  "cat": "常用内置函数",
+  "sym": "any()",
+  "name": "任一为真",
+  "desc": "可迭代对象中只要有任意一个元素为真就返回 True；空序列返回 False。",
+  "ex": "any([False, True, False])\nany([])",
+  "out": "True\nFalse",
+  "tip": "常用于“是否存在满足条件的元素”。"
+ },
+ {
+  "id": "sym-079",
+  "cat": "常用内置函数",
+  "sym": "all()",
+  "name": "全部为真",
+  "desc": "可迭代对象中所有元素都为真才返回 True；空序列返回 True。",
+  "ex": "all([True, 1, \"x\"])\nall([True, 0])",
+  "out": "True\nFalse",
+  "tip": "注意空序列的 all 是 True。"
+ },
+ {
+  "id": "sym-080",
+  "cat": "常用内置函数",
+  "sym": "type()",
+  "name": "查看类型",
+  "desc": "返回对象的类型对象；常用于调试。",
+  "ex": "type(3)\ntype(\"a\")\ntype(3.0)",
+  "out": "<class 'int'>\n<class 'str'>\n<class 'float'>",
+  "tip": "类型判断更推荐 isinstance；不要用 type(x) == int 处理继承关系。"
+ },
+ {
+  "id": "sym-081",
+  "cat": "常用内置函数",
+  "sym": "isinstance()",
+  "name": "判断实例类型",
+  "desc": "判断对象是否属于指定类型（或其子类），可传入类型元组。",
+  "ex": "isinstance(3, int)\nisinstance(\"a\", (int, str))",
+  "out": "True\nTrue",
+  "tip": "比 type 比较更适合含继承的类型判断。"
+ },
+ {
+  "id": "sym-082",
+  "cat": "常用内置函数",
+  "sym": "ord()",
+  "name": "字符转编码",
+  "desc": "返回单个字符的 Unicode 码点整数。",
+  "ex": "ord('A')\nord('中')",
+  "out": "65\n20013",
+  "tip": "参数必须是长度为 1 的字符串。"
+ },
+ {
+  "id": "sym-083",
+  "cat": "常用内置函数",
+  "sym": "chr()",
+  "name": "编码转字符",
+  "desc": "把 Unicode 码点整数转成对应字符。",
+  "ex": "chr(65)\nchr(20013)",
+  "out": "'A'\n'中'",
+  "tip": "与 ord 互为逆操作；码点范围要合法。"
+ },
+ {
+  "id": "sym-084",
+  "cat": "常用内置函数",
+  "sym": "bin()",
+  "name": "转二进制字符串",
+  "desc": "返回整数的二进制表示，带 0b 前缀。",
+  "ex": "bin(10)",
+  "out": "'0b1010'",
+  "tip": "去掉前缀可用 format(10, 'b') 或 bin(10)[2:]。"
+ },
+ {
+  "id": "sym-085",
+  "cat": "常用内置函数",
+  "sym": "oct()",
+  "name": "转八进制字符串",
+  "desc": "返回整数的八进制表示，带 0o 前缀。",
+  "ex": "oct(10)",
+  "out": "'0o12'",
+  "tip": "format(10, 'o') 不带前缀。"
+ },
+ {
+  "id": "sym-086",
+  "cat": "常用内置函数",
+  "sym": "hex()",
+  "name": "转十六进制字符串",
+  "desc": "返回整数的十六进制表示，带 0x 前缀；字母为小写。",
+  "ex": "hex(255)",
+  "out": "'0xff'",
+  "tip": "format(255, 'x') 不带前缀。"
+ },
+ {
+  "id": "sym-087",
+  "cat": "常用内置函数",
+  "sym": "format()",
+  "name": "格式化值",
+  "desc": "按格式说明把值转成字符串；等价于 f-string 中的格式控制部分。",
+  "ex": "format(3.14159, '.2f')\nformat(10, 'b')\nformat(1234, ',')",
+  "out": "'3.14'\n'1010'\n'1,234'",
+  "tip": "第二个参数可省略使用默认格式。"
+ },
+ {
+  "id": "sym-088",
+  "cat": "常用内置函数",
+  "sym": "open()",
+  "name": "打开文件",
+  "desc": "按指定模式打开文件并返回文件对象；通常配合 with 自动关闭。",
+  "ex": "with open(\"a.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()",
+  "out": "text 得到文件内容（文件不存在会报错）",
+  "tip": "常用模式：r 读、w 覆盖写、a 追加、b 二进制；用完要关闭，with 会自动关闭。"
+ },
+ {
+  "id": "sym-089",
+  "cat": "字符串常用方法",
+  "sym": "s.upper() / s.lower()",
+  "name": "转大写/小写",
+  "desc": "返回字符串的全大写/全小写副本，原字符串不变。",
+  "ex": "\"Hello\".upper()\n\"Hello\".lower()",
+  "out": "'HELLO'\n'hello'",
+  "tip": "只转换字母；常用于忽略大小写比较。"
+ },
+ {
+  "id": "sym-090",
+  "cat": "字符串常用方法",
+  "sym": "s.title()",
+  "name": "每个单词首字母大写",
+  "desc": "返回标题格式字符串，单词首字母大写、其余小写。",
+  "ex": "\"hello world\".title()",
+  "out": "'Hello World'",
+  "tip": "按单词边界判断，中文不受影响。"
+ },
+ {
+  "id": "sym-091",
+  "cat": "字符串常用方法",
+  "sym": "s.strip([chars])",
+  "name": "去除两端字符",
+  "desc": "默认删除两端空白（空格、换行、制表符）；给 chars 则删除两端列出的字符。",
+  "ex": "\"  hi  \".strip()\n\"xxabcxx\".strip('x')",
+  "out": "'hi'\n'abc'",
+  "tip": "不会删除中间的空白；lstrip/rstrip 只处理左侧/右侧。"
+ },
+ {
+  "id": "sym-092",
+  "cat": "字符串常用方法",
+  "sym": "s.split(sep=None, maxsplit=-1)",
+  "name": "拆分字符串",
+  "desc": "默认按任意空白拆分并去掉空串；指定 sep 时按该分隔符拆分，结果总是列表。",
+  "ex": "\"a,b,c\".split(',')\n\"  a  b \".split()",
+  "out": "['a', 'b', 'c']\n['a', 'b']",
+  "tip": "maxsplit 限制拆分次数；分隔符不在字符串中会得到只含原串的列表。"
+ },
+ {
+  "id": "sym-093",
+  "cat": "字符串常用方法",
+  "sym": "sep.join(iterable)",
+  "name": "连接字符串",
+  "desc": "用 sep 作为分隔符，把可迭代对象中的字符串元素连接成一个新字符串。",
+  "ex": "\",\".join([\"a\", \"b\", \"c\"])\n\"\".join([\"P\", \"y\"])",
+  "out": "'a,b,c'\n'Py'",
+  "tip": "所有元素必须是字符串；数字要先转换：','.join(map(str, nums))。"
+ },
+ {
+  "id": "sym-094",
+  "cat": "字符串常用方法",
+  "sym": "s.replace(old, new, count=-1)",
+  "name": "替换子串",
+  "desc": "把字符串中所有 old 替换成 new（可用 count 限制次数），返回新字符串。",
+  "ex": "\"a-b-c\".replace(\"-\", \"+\")\n\"abab\".replace(\"a\", \"x\", 1)",
+  "out": "'a+b+c'\n'xbab'",
+  "tip": "不修改原字符串；若 old 不存在则原样返回。"
+ },
+ {
+  "id": "sym-095",
+  "cat": "字符串常用方法",
+  "sym": "s.find(sub, start, end)",
+  "name": "查找子串位置",
+  "desc": "返回子串第一次出现的下标，找不到返回 -1；可限定查找范围。",
+  "ex": "\"hello\".find(\"l\")\n\"hello\".find(\"z\")",
+  "out": "2\n-1",
+  "tip": "s.index 找不到会报错；find 更安全地用于判断存在性（>=0）。"
+ },
+ {
+  "id": "sym-096",
+  "cat": "字符串常用方法",
+  "sym": "s.count(sub)",
+  "name": "统计子串次数",
+  "desc": "返回 sub 在原字符串中不重叠出现的次数。",
+  "ex": "\"banana\".count(\"na\")",
+  "out": "2",
+  "tip": "统计的是子串，不是字符种类；不重叠计数。"
+ },
+ {
+  "id": "sym-097",
+  "cat": "字符串常用方法",
+  "sym": "s.startswith(prefix) / endswith(suffix)",
+  "name": "判断前缀/后缀",
+  "desc": "判断字符串是否以指定前缀开头/后缀结尾，返回 bool；可传多个前缀元组。",
+  "ex": "\"hello.txt\".endswith(\".txt\")\n\"hello\".startswith(\"he\")",
+  "out": "True\nTrue",
+  "tip": "比切片比较更清晰，也可用元组同时匹配多个后缀。"
+ },
+ {
+  "id": "sym-098",
+  "cat": "字符串常用方法",
+  "sym": "s.isdigit() / s.isalpha()",
+  "name": "判断数字/字母",
+  "desc": "isdigit 判断所有字符是否都是数字字符；isalpha 判断是否都是字母。",
+  "ex": "\"123\".isdigit()\n\"abc\".isalpha()\n\"a1\".isdigit()",
+  "out": "True\nTrue\nFalse",
+  "tip": "空字符串返回 False；中文会被 isalpha 视为字母。"
+ },
+ {
+  "id": "sym-099",
+  "cat": "字符串常用方法",
+  "sym": "s.index(sub)",
+  "name": "查找子串（报错版）",
+  "desc": "与 find 类似返回下标，但找不到时抛出 ValueError。",
+  "ex": "\"hello\".index(\"e\")",
+  "out": "1",
+  "tip": "不确定是否存在时用 find 或 in。"
+ },
+ {
+  "id": "sym-100",
+  "cat": "列表与元组方法",
+  "sym": "lst.append(x)",
+  "name": "在末尾添加一个元素",
+  "desc": "把一个对象追加到列表末尾，原地修改，返回 None。",
+  "ex": "lst = [1, 2]\nlst.append(3)",
+  "out": "lst 变为 [1, 2, 3]",
+  "tip": "append 整体添加一个元素；要逐个添加多个元素用 extend。"
+ },
+ {
+  "id": "sym-101",
+  "cat": "列表与元组方法",
+  "sym": "lst.extend(iterable)",
+  "name": "扩展列表",
+  "desc": "把可迭代对象的每个元素依次追加到列表末尾，原地修改。",
+  "ex": "lst = [1, 2]\nlst.extend([3, 4])",
+  "out": "lst 变为 [1, 2, 3, 4]",
+  "tip": "extend(\"abc\") 会追加三个字符；+ 会生成新列表。"
+ },
+ {
+  "id": "sym-102",
+  "cat": "列表与元组方法",
+  "sym": "lst.insert(i, x)",
+  "name": "在指定位置插入",
+  "desc": "在下标 i 前插入元素 x，原元素后移；i 超出范围时插到末尾或开头。",
+  "ex": "lst = [1, 3]\nlst.insert(1, 2)",
+  "out": "lst 变为 [1, 2, 3]",
+  "tip": "插入有移动元素的开销；频繁中间插入可考虑其他结构。"
+ },
+ {
+  "id": "sym-103",
+  "cat": "列表与元组方法",
+  "sym": "lst.pop([i])",
+  "name": "删除并返回元素",
+  "desc": "删除并返回指定下标元素；不传参数时删除最后一个元素。",
+  "ex": "lst = [1, 2, 3]\nx = lst.pop()\ny = lst.pop(0)",
+  "out": "x=3，y=1，lst 变为 [2]",
+  "tip": "空列表 pop 会 IndexError；pop(i) 与 del lst[i] 效果类似但有返回值。"
+ },
+ {
+  "id": "sym-104",
+  "cat": "列表与元组方法",
+  "sym": "lst.remove(x)",
+  "name": "按值删除",
+  "desc": "删除列表中第一个等于 x 的元素，原地修改；找不到则 ValueError。",
+  "ex": "lst = [1, 2, 1]\nlst.remove(1)",
+  "out": "lst 变为 [2, 1]",
+  "tip": "只会删掉第一个；要删除所有匹配项可用循环或列表推导。"
+ },
+ {
+  "id": "sym-105",
+  "cat": "列表与元组方法",
+  "sym": "lst.clear()",
+  "name": "清空列表",
+  "desc": "删除列表中的所有元素，原地变为空列表。",
+  "ex": "lst = [1, 2]\nlst.clear()",
+  "out": "lst 变为 []",
+  "tip": "clear 原地清空；lst = [] 是让变量指向新列表。"
+ },
+ {
+  "id": "sym-106",
+  "cat": "列表与元组方法",
+  "sym": "lst.index(x)",
+  "name": "查找元素下标",
+  "desc": "返回第一个等于 x 的元素下标，找不到报 ValueError。",
+  "ex": "[10, 20, 30].index(20)",
+  "out": "1",
+  "tip": "可传 start、end 限定搜索范围。"
+ },
+ {
+  "id": "sym-107",
+  "cat": "列表与元组方法",
+  "sym": "lst.count(x)",
+  "name": "统计出现次数",
+  "desc": "返回列表中等于 x 的元素个数。",
+  "ex": "[1, 2, 1, 3].count(1)",
+  "out": "2",
+  "tip": "对复杂对象比较使用 ==。"
+ },
+ {
+  "id": "sym-108",
+  "cat": "列表与元组方法",
+  "sym": "lst.sort(key=None, reverse=False)",
+  "name": "原地排序",
+  "desc": "直接对列表排序，返回 None；可指定 key 函数和 reverse 逆序。",
+  "ex": "lst = [3, 1, 2]\nlst.sort()\nlst.sort(reverse=True)",
+  "out": "lst 先变 [1, 2, 3]，再变 [3, 2, 1]",
+  "tip": "sort 修改原列表；sorted(lst) 返回新列表。"
+ },
+ {
+  "id": "sym-109",
+  "cat": "列表与元组方法",
+  "sym": "lst.reverse()",
+  "name": "原地反转",
+  "desc": "把列表中的元素顺序反转，原地修改，返回 None。",
+  "ex": "lst = [1, 2, 3]\nlst.reverse()",
+  "out": "lst 变为 [3, 2, 1]",
+  "tip": "reversed(lst) 返回迭代器且不改原列表。"
+ },
+ {
+  "id": "sym-110",
+  "cat": "列表与元组方法",
+  "sym": "lst.copy()",
+  "name": "拷贝列表",
+  "desc": "返回列表的浅拷贝，修改新列表的顶层元素不会影响原列表。",
+  "ex": "a = [1, 2]\nb = a.copy()\nb.append(3)",
+  "out": "a 仍为 [1, 2]，b 为 [1, 2, 3]",
+  "tip": "浅拷贝不会复制嵌套的可变对象；深拷贝需 copy.deepcopy。"
+ },
+ {
+  "id": "sym-111",
+  "cat": "字典与集合方法",
+  "sym": "d.get(key, default=None)",
+  "name": "安全取值",
+  "desc": "返回键对应的值；键不存在时返回 default，不抛异常。",
+  "ex": "d = {\"a\": 1}\nd.get(\"a\")\nd.get(\"b\", 0)",
+  "out": "1\n0",
+  "tip": "与 d[key] 相比更适合处理可能缺失的键。"
+ },
+ {
+  "id": "sym-112",
+  "cat": "字典与集合方法",
+  "sym": "d.keys()",
+  "name": "所有键",
+  "desc": "返回字典键的动态视图，可遍历、转列表。",
+  "ex": "d = {\"a\": 1, \"b\": 2}\nlist(d.keys())",
+  "out": "['a', 'b']",
+  "tip": "视图会随字典更新；不能直接按下标访问。"
+ },
+ {
+  "id": "sym-113",
+  "cat": "字典与集合方法",
+  "sym": "d.values()",
+  "name": "所有值",
+  "desc": "返回字典值的动态视图，可遍历。",
+  "ex": "list({\"a\": 1, \"b\": 2}.values())",
+  "out": "[1, 2]",
+  "tip": "值可能重复；需要去重可转成 set。"
+ },
+ {
+  "id": "sym-114",
+  "cat": "字典与集合方法",
+  "sym": "d.items()",
+  "name": "所有键值对",
+  "desc": "返回 (键, 值) 对视图，便于 for k, v 遍历。",
+  "ex": "for k, v in {\"a\": 1}.items():\n    print(k, v)",
+  "out": "a 1",
+  "tip": "遍历中不要修改字典大小，否则可能 RuntimeError。"
+ },
+ {
+  "id": "sym-115",
+  "cat": "字典与集合方法",
+  "sym": "d.update(other)",
+  "name": "更新字典",
+  "desc": "用另一个字典或键值对更新当前字典：已存在则覆盖，不存在则新增。",
+  "ex": "d = {\"a\": 1}\nd.update({\"b\": 2})",
+  "out": "d 变为 {'a': 1, 'b': 2}",
+  "tip": "update 原地修改并返回 None；也可传关键字参数 d.update(b=2)。"
+ },
+ {
+  "id": "sym-116",
+  "cat": "字典与集合方法",
+  "sym": "d.pop(key, default)",
+  "name": "删除并返回值",
+  "desc": "删除指定键并返回其值；键不存在时返回 default，否则抛 KeyError。",
+  "ex": "d = {\"a\": 1}\nd.pop(\"a\")\nd.pop(\"b\", None)",
+  "out": "1\nNone（此时 d 为空）",
+  "tip": "与 del d[key] 相比可提供默认值避免异常。"
+ },
+ {
+  "id": "sym-117",
+  "cat": "字典与集合方法",
+  "sym": "d.setdefault(key, default=None)",
+  "name": "取键，不存在则写入",
+  "desc": "键存在返回原值；不存在则把 key: default 写入字典并返回 default。",
+  "ex": "d = {}\nd.setdefault(\"count\", 0)\nd.setdefault(\"count\", 10)",
+  "out": "第一次返回 0，第二次返回 0",
+  "tip": "常用于分组计数：d.setdefault(k, []).append(x)。"
+ },
+ {
+  "id": "sym-118",
+  "cat": "字典与集合方法",
+  "sym": "d.clear()",
+  "name": "清空字典",
+  "desc": "删除字典中所有键值对，原地变为空字典。",
+  "ex": "d = {\"a\": 1}\nd.clear()",
+  "out": "d 变为 {}",
+  "tip": "clear 原地清空，d = {} 重新指向新字典。"
+ },
+ {
+  "id": "sym-119",
+  "cat": "字典与集合方法",
+  "sym": "s.add(x)",
+  "name": "向集合添加元素",
+  "desc": "把 x 加入集合；若已存在则不变化。",
+  "ex": "s = {1, 2}\ns.add(3)\ns.add(1)",
+  "out": "s 变为 {1, 2, 3}",
+  "tip": "集合元素必须可哈希；列表不能放进集合。"
+ },
+ {
+  "id": "sym-120",
+  "cat": "字典与集合方法",
+  "sym": "s.remove(x) / s.discard(x)",
+  "name": "删除集合元素",
+  "desc": "remove 删除 x，不存在会 KeyError；discard 删除 x，不存在也不报错。",
+  "ex": "s = {1, 2}\ns.remove(2)\ns.discard(5)",
+  "out": "s 变为 {1}",
+  "tip": "不确定元素是否存在时用 discard。"
+ },
+ {
+  "id": "sym-121",
+  "cat": "字典与集合方法",
+  "sym": "s.union(other) / |",
+  "name": "并集",
+  "desc": "返回包含两个集合所有元素的新集合，重复只保留一次。",
+  "ex": "{1, 2}.union({2, 3})",
+  "out": "{1, 2, 3}",
+  "tip": "可用 | 运算符简写；不修改原集合。"
+ },
+ {
+  "id": "sym-122",
+  "cat": "字典与集合方法",
+  "sym": "s.intersection(other) / &",
+  "name": "交集",
+  "desc": "返回两个集合共同拥有的元素。",
+  "ex": "{1, 2, 3} & {2, 3, 4}",
+  "out": "{2, 3}",
+  "tip": "可用 & 简写；用于查找共同元素。"
+ },
+ {
+  "id": "sym-123",
+  "cat": "字典与集合方法",
+  "sym": "s.difference(other) / -",
+  "name": "差集",
+  "desc": "返回在 s 中但不在 other 中的元素。",
+  "ex": "{1, 2, 3} - {2}",
+  "out": "{1, 3}",
+  "tip": "从左集减去右集；方向不同结果不同。"
+ },
+ {
+  "id": "sym-124",
+  "cat": "字典与集合方法",
+  "sym": "s.symmetric_difference(other) / ^",
+  "name": "对称差集",
+  "desc": "返回只属于其中一个集合的元素（去掉两边共有部分）。",
+  "ex": "{1, 2} ^ {2, 3}",
+  "out": "{1, 3}",
+  "tip": "等价于并集减交集。"
+ },
+ {
+  "id": "sym-125",
+  "cat": "字典与集合方法",
+  "sym": "s.issubset(other)",
+  "name": "判断子集",
+  "desc": "s 的所有元素都在 other 中时返回 True。",
+  "ex": "{1, 2}.issubset({1, 2, 3})",
+  "out": "True",
+  "tip": "可用 <= 判断子集。"
+ },
+ {
+  "id": "sym-126",
+  "cat": "常用模块函数",
+  "sym": "random.random()",
+  "name": "随机小数",
+  "desc": "返回 [0.0, 1.0) 范围内的随机浮点数（左闭右开）。",
+  "ex": "import random\nrandom.random()",
+  "out": "例如 0.573...",
+  "tip": "random 是标准库，使用前先 import。"
+ },
+ {
+  "id": "sym-127",
+  "cat": "常用模块函数",
+  "sym": "random.randint(a, b)",
+  "name": "随机整数",
+  "desc": "返回 a 到 b 之间的随机整数，包含 a 和 b。",
+  "ex": "random.randint(1, 6)",
+  "out": "1~6 中的某个整数",
+  "tip": "不要与 randrange（不含右端点）混淆。"
+ },
+ {
+  "id": "sym-128",
+  "cat": "常用模块函数",
+  "sym": "random.choice(seq)",
+  "name": "随机选取元素",
+  "desc": "从非空序列中随机选一个元素并返回。",
+  "ex": "random.choice([\"石头\", \"剪刀\", \"布\"])",
+  "out": "例如 '剪刀'",
+  "tip": "空序列会 IndexError；对字典需先 list(d.keys())。"
+ },
+ {
+  "id": "sym-129",
+  "cat": "常用模块函数",
+  "sym": "random.shuffle(lst)",
+  "name": "打乱列表",
+  "desc": "将列表中的元素随机打乱，原地修改，返回 None。",
+  "ex": "lst = [1, 2, 3]\nrandom.shuffle(lst)",
+  "out": "lst 顺序被随机打乱",
+  "tip": "只支持可变序列；不能直接用于元组或字符串。"
+ },
+ {
+  "id": "sym-130",
+  "cat": "常用模块函数",
+  "sym": "math.sqrt(x)",
+  "name": "平方根",
+  "desc": "返回非负数 x 的平方根；x 为负数会 ValueError。",
+  "ex": "import math\nmath.sqrt(16)",
+  "out": "4.0",
+  "tip": "结果是浮点数；math 模块需要 import。"
+ },
+ {
+  "id": "sym-131",
+  "cat": "常用模块函数",
+  "sym": "math.pow(x, y)",
+  "name": "浮点幂",
+  "desc": "计算 x 的 y 次方，结果总是浮点数。",
+  "ex": "math.pow(2, 3)",
+  "out": "8.0",
+  "tip": "与内置 pow/ ** 相比参数和返回类型略不同。"
+ },
+ {
+  "id": "sym-132",
+  "cat": "常用模块函数",
+  "sym": "math.floor(x) / math.ceil(x)",
+  "name": "向下/向上取整",
+  "desc": "floor 返回不大于 x 的最大整数，ceil 返回不小于 x 的最小整数。",
+  "ex": "math.floor(2.3)\nmath.ceil(2.3)",
+  "out": "2\n3",
+  "tip": "对负数：floor(-2.3) = -3，ceil(-2.3) = -2。"
+ },
+ {
+  "id": "sym-133",
+  "cat": "常用模块函数",
+  "sym": "math.pi",
+  "name": "圆周率常量",
+  "desc": "math 模块提供的 π 近似值。",
+  "ex": "math.pi",
+  "out": "3.141592653589793",
+  "tip": "数学计算中不要自己随意用 3.14 代替。"
+ },
+ {
+  "id": "sym-134",
+  "cat": "常用模块函数",
+  "sym": "datetime.date.today()",
+  "name": "获取当前日期",
+  "desc": "返回当前本地日期对象，可访问 year、month、day。",
+  "ex": "import datetime\nd = datetime.date.today()\nprint(d.year, d.month, d.day)",
+  "out": "例如 2026 12 24",
+  "tip": "只含年月日；需要时分秒用 datetime.datetime.now()。"
+ },
+ {
+  "id": "sym-135",
+  "cat": "常用模块函数",
+  "sym": "datetime.datetime.now()",
+  "name": "获取当前日期时间",
+  "desc": "返回当前本地日期和时间对象，可格式化输出。",
+  "ex": "now = datetime.datetime.now()\nnow.strftime(\"%Y-%m-%d %H:%M:%S\")",
+  "out": "例如 '2026-12-24 22:30:00'",
+  "tip": "strftime 的格式符区分大小写：%Y 年、%m 月、%d 日、%H 时、%M 分、%S 秒。"
+ },
+ {
+  "id": "sym-136",
+  "cat": "常用模块函数",
+  "sym": "time.time()",
+  "name": "时间戳",
+  "desc": "返回当前时间戳（自 1970-01-01 UTC 起的秒数，浮点），常用来测量程序运行时间。",
+  "ex": "import time\nstart = time.time()\n# 运行代码\nelapsed = time.time() - start",
+  "out": "elapsed 为耗时秒数",
+  "tip": "用来计时时保存开始值，结束后相减。"
+ },
+ {
+  "id": "sym-137",
+  "cat": "常用模块函数",
+  "sym": "time.sleep(sec)",
+  "name": "延时等待",
+  "desc": "让程序暂停 sec 秒，sec 可为小数。",
+  "ex": "import time\ntime.sleep(1.5)",
+  "out": "程序等待 1.5 秒后继续",
+  "tip": "不要在需要高精度实时性的场景依赖 sleep。"
+ },
+ {
+  "id": "sym-138",
+  "cat": "常用模块函数",
+  "sym": "json.dumps(obj)",
+  "name": "对象转 JSON 字符串",
+  "desc": "把 Python 对象（字典、列表等）序列化为 JSON 格式字符串。",
+  "ex": "import json\njson.dumps({\"name\": \"张三\", \"age\": 18})",
+  "out": "'{\"name\": \"张三\", \"age\": 18}'",
+  "tip": "ensure_ascii=False 可保留中文；indent 可美化输出。"
+ },
+ {
+  "id": "sym-139",
+  "cat": "常用模块函数",
+  "sym": "json.loads(text)",
+  "name": "JSON 字符串转对象",
+  "desc": "把 JSON 格式字符串反序列化为 Python 对象（字典/列表等）。",
+  "ex": "json.loads('{\"a\": 1}')",
+  "out": "{'a': 1}",
+  "tip": "格式不合法会 JSONDecodeError。"
+ },
+ {
+  "id": "sym-140",
+  "cat": "常用模块函数",
+  "sym": "os.path.exists(path)",
+  "name": "判断路径存在",
+  "desc": "判断文件或目录路径是否存在，返回布尔值。",
+  "ex": "import os\nos.path.exists(\"a.txt\")",
+  "out": "True 或 False",
+  "tip": "只判断存在性，不判断是否是文件。"
+ },
+ {
+  "id": "sym-141",
+  "cat": "运算符优先级速查",
+  "sym": "() [] {}",
+  "name": "括号、列表、字典、集合",
+  "desc": "最优先：圆括号可改变表达式计算顺序；下标和调用先算。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-142",
+  "cat": "运算符优先级速查",
+  "sym": "**",
+  "name": "幂",
+  "desc": "右结合：2 ** 3 ** 2 = 2 ** (3 ** 2)。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-143",
+  "cat": "运算符优先级速查",
+  "sym": "+x -x ~x",
+  "name": "一元正/负/按位取反",
+  "desc": "位于幂之后、乘除之前；-2 ** 2 是 -(2 ** 2)。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-144",
+  "cat": "运算符优先级速查",
+  "sym": "* / // %",
+  "name": "乘、除、整除、取余",
+  "desc": "同级从左到右。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-145",
+  "cat": "运算符优先级速查",
+  "sym": "+ -",
+  "name": "加、减",
+  "desc": "同级从左到右。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-146",
+  "cat": "运算符优先级速查",
+  "sym": "<< >>",
+  "name": "左移、右移",
+  "desc": "低于加减、高于按位与。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-147",
+  "cat": "运算符优先级速查",
+  "sym": "&",
+  "name": "按位与",
+  "desc": "低于移位。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-148",
+  "cat": "运算符优先级速查",
+  "sym": "^",
+  "name": "按位异或",
+  "desc": "低于按位与。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-149",
+  "cat": "运算符优先级速查",
+  "sym": "|",
+  "name": "按位或",
+  "desc": "低于按位异或。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-150",
+  "cat": "运算符优先级速查",
+  "sym": "== != > < >= <=",
+  "name": "比较运算",
+  "desc": "含 is、in 等成员/身份判断，同级链式比较。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-151",
+  "cat": "运算符优先级速查",
+  "sym": "not",
+  "name": "逻辑非",
+  "desc": "高于 and、or，低于比较。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-152",
+  "cat": "运算符优先级速查",
+  "sym": "and",
+  "name": "逻辑与",
+  "desc": "短路求值，低于 not。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-153",
+  "cat": "运算符优先级速查",
+  "sym": "or",
+  "name": "逻辑或",
+  "desc": "短路求值，低于 and。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-154",
+  "cat": "运算符优先级速查",
+  "sym": "if else",
+  "name": "条件表达式",
+  "desc": "x if cond else y，优先级低于 or。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-155",
+  "cat": "运算符优先级速查",
+  "sym": "lambda",
+  "name": "匿名函数",
+  "desc": "优先级很低，作为参数或赋值右侧使用。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ },
+ {
+  "id": "sym-156",
+  "cat": "运算符优先级速查",
+  "sym": "= += -= ...",
+  "name": "赋值运算",
+  "desc": "最低，从右向左结合；不能出现在表达式中间（:= 除外）。",
+  "ex": "",
+  "out": "",
+  "tip": "不确定顺序时加括号，代码更清晰。"
+ }
+];
+var PY_SYMBOL_CATS = ["算术与赋值运算符", "格式化符号（字符串）", "位运算符", "容器与字符串符号", "常用内置函数", "字符串常用方法", "列表与元组方法", "字典与集合方法", "常用模块函数", "运算符优先级速查"];
 
 /* 大学英语（一）· 期末复习 */
 
@@ -4700,6 +7142,10 @@ var notesQuery = '';
 var notesCh = 0;
 var notesView = 'notes';
 var textbookCh = 0;
+var pyExCh = 0;
+var pyExQuery = '';
+var pySymCat = '';
+var pySymQuery = '';
 var bigBackCh = 0;
 var openKnow = {};
 var _bigCache = null;
@@ -4852,6 +7298,8 @@ function renderHome() {
           '<div class="tool-grid">' +
             toolBtn('tab', 'big', 'code', 'tone-blue', '编程大题', BIG.length + ' 道 · 在线判分') +
             toolBtn('open-textbook', '', 'book', 'tone-orange', '课本精读', '5 章 · 课文与例题') +
+            toolBtn('open-pyex', '', 'code', 'tone-purple', '课本实例', '58 例 · 题目 + 代码 + 解析') +
+            toolBtn('open-pysym', '', 'layers', 'tone-teal', '符号函数', '156 条 · 用法与示例') +
             toolBtn('tab', 'free', 'terminal', 'tone-teal', '自由练习', '项目 · 本地保存') +
             toolBtn('tab', 'notes', 'layers', 'tone-purple', '考点速记', KNOW_COUNT + ' 个考点') +
           '</div>' +
@@ -4930,10 +7378,180 @@ function refreshNotes() {
 }
 
 function notesModeSwitch() {
-  return '<div class="seg-scroll notes-switch"><div class="seg" role="tablist" aria-label="切换知识点与课本">' +
-    '<button type="button" class="' + (notesView === 'notes' ? 'active' : '') + '" data-act="notes-mode" data-mode="notes">考点速记</button>' +
-    '<button type="button" class="' + (notesView === 'textbook' ? 'active' : '') + '" data-act="notes-mode" data-mode="textbook">课本精读</button>' +
+  var modes = [
+    { id: 'notes', label: '考点速记' },
+    { id: 'textbook', label: '课本精读' },
+    { id: 'examples', label: '课本实例' },
+    { id: 'symbols', label: '符号函数' }
+  ];
+  return '<div class="seg-scroll notes-switch"><div class="seg" role="tablist" aria-label="切换知识点、课本、实例与符号函数">' +
+    modes.map(function (m) {
+      return '<button type="button" class="' + (notesView === m.id ? 'active' : '') + '" data-act="notes-mode" data-mode="' + m.id + '">' + m.label + '</button>';
+    }).join('') +
   '</div></div>';
+}
+
+function pyExamplesList() {
+  return (typeof PY_EXAMPLES !== 'undefined' && PY_EXAMPLES) ? PY_EXAMPLES : [];
+}
+
+function pySymbolsList() {
+  return (typeof PY_SYMBOLS !== 'undefined' && PY_SYMBOLS) ? PY_SYMBOLS : [];
+}
+
+function pySymbolCats() {
+  var out = [];
+  var names = (typeof PY_SYMBOL_CATS !== 'undefined' && PY_SYMBOL_CATS) ? PY_SYMBOL_CATS : [];
+  names.forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); });
+  pySymbolsList().forEach(function (r) { if (out.indexOf(r.cat) < 0) out.push(r.cat); });
+  return out;
+}
+
+function pyExampleMatches() {
+  var q = pyExQuery.trim().toLowerCase();
+  return pyExamplesList().filter(function (e) {
+    if (pyExCh && Number(e.ch) !== pyExCh) return false;
+    if (!q) return true;
+    var hay = [e.id, e.ch, e.src, e.title, e.prompt, e.code, e.out, (e.points || []).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+
+function renderPyExampleList() {
+  var list = pyExampleMatches();
+  if (!list.length) {
+    return '<div class="card empty"><div class="empty-ico">' + ic('search', 30) + '</div>' +
+      '<h3>没有找到实例</h3><p>换个关键词，或切到“全部”章节。</p></div>';
+  }
+  return list.map(function (e) {
+    var pts = (e.points || []).map(function (p) { return '<li>' + fmt(p) + '</li>'; }).join('');
+    return '<details class="card pyex-card">' +
+      '<summary>' +
+        '<span class="pyex-id">' + esc(e.id) + '</span>' +
+        '<span class="pyex-main"><span class="pyex-title">' + esc(e.title) + '</span><span class="pyex-src">' + esc(e.src) + '</span></span>' +
+        '<span class="chev">' + ic('down', 18) + '</span>' +
+      '</summary>' +
+      '<div class="pyex-body">' +
+        '<p class="pyex-prompt">' + fmt(e.prompt) + '</p>' +
+        '<div class="pyex-label">代码</div>' +
+        '<pre class="code pyex-code">' + esc(e.code) + '</pre>' +
+        (e.out ? '<div class="pyex-label">运行结果 / 说明</div><pre class="pyex-out">' + esc(e.out) + '</pre>' : '') +
+        (pts ? '<div class="pyex-label">考点解析</div><ul class="pyex-points">' + pts + '</ul>' : '') +
+        (e.bigId ? '<div class="pyex-foot"><button type="button" class="btn soft sm" data-act="go-big" data-id="' + esc(e.bigId) + '">去做配套大题 ' + ic('arrow', 16) + '</button></div>' : '') +
+      '</div>' +
+    '</details>';
+  }).join('');
+}
+
+function refreshPyExamples() {
+  var res = pyExampleMatches();
+  var listEl = document.getElementById('pyex-list');
+  var countEl = document.getElementById('pyex-count');
+  if (listEl) listEl.innerHTML = renderPyExampleList();
+  if (countEl) countEl.innerHTML = '共匹配 <b>' + res.length + '</b> 个实例';
+  Array.prototype.forEach.call(document.querySelectorAll('.pyex-ch'), function (b) {
+    b.classList.toggle('active', (Number(b.dataset.ch) || 0) === pyExCh);
+  });
+}
+
+function renderPyExamples() {
+  var all = pyExamplesList();
+  var res = pyExampleMatches();
+  var chapters = [{ ch: 0, label: '全部' }];
+  [2, 3, 4, 5].forEach(function (ch) {
+    var n = all.filter(function (e) { return Number(e.ch) === ch; }).length;
+    if (n) chapters.push({ ch: ch, label: '第' + ch + '章 ' + n });
+  });
+  var segs = chapters.map(function (c) {
+    return '<button type="button" class="pyex-ch' + (pyExCh === c.ch ? ' active' : '') + '" data-act="py-ex-ch" data-ch="' + c.ch + '">' + c.label + '</button>';
+  }).join('');
+  return '<header class="page-head">' +
+      '<div class="head-topline"><span class="eyebrow">课本实例</span><span class="pill">' + all.length + ' 例 · 第2–5章</span></div>' +
+      '<h1 class="large-title">把书上的例子跑一遍</h1>' +
+      '<p class="page-desc">第 5 章来自官方样章（31 例），第 2–4 章来自课堂课件（27 例），代码按 Python 3 整理。第 1 章为概述无编号实例，第 6–10 章暂无正文材料。点开看题目、代码、运行结果和考点解析。</p>' +
+    '</header>' +
+    notesModeSwitch() +
+    '<label class="search-box"><span>' + ic('search', 18) + '</span>' +
+      '<input id="py-ex-search" type="search" placeholder="搜索实例，如：循环、字典、lambda" value="' + esc(pyExQuery) + '" autocomplete="off" enterkeyhint="search" aria-label="搜索课本实例">' +
+    '</label>' +
+    '<div class="seg-scroll"><div class="seg" role="tablist" aria-label="按章节筛选实例">' + segs + '</div></div>' +
+    '<div class="note-summary" id="pyex-count" aria-live="polite">共匹配 <b>' + res.length + '</b> 个实例</div>' +
+    '<div id="pyex-list" class="pyex-list">' + renderPyExampleList() + '</div>' +
+    FOOT;
+}
+
+function pySymbolMatches() {
+  var q = pySymQuery.trim().toLowerCase();
+  return pySymbolsList().filter(function (r) {
+    if (pySymCat && r.cat !== pySymCat) return false;
+    if (!q) return true;
+    var hay = [r.sym, r.name, r.desc, r.ex, r.out, r.tip, r.cat].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+
+function renderPySymbolGroups() {
+  var rows = pySymbolMatches();
+  if (!rows.length) {
+    return '<div class="card empty"><div class="empty-ico">' + ic('search', 30) + '</div>' +
+      '<h3>没有找到符号或函数</h3><p>换个关键词，或切到“全部”。</p></div>';
+  }
+  var cats = pySymbolCats();
+  return cats.map(function (cat) {
+    var rs = rows.filter(function (r) { return r.cat === cat; });
+    if (!rs.length) return '';
+    var body = rs.map(function (r) {
+      var exHtml = r.ex ? '<pre class="pysym-excode">' + esc(r.ex) + '</pre>' : '<span class="pysym-dash">—</span>';
+      var outHtml = r.out ? '<div class="pysym-arrow">→ 结果</div><pre class="pysym-out">' + esc(r.out) + '</pre>' : '';
+      return '<tr>' +
+        '<td class="pysym-sym"><code>' + esc(r.sym) + '</code></td>' +
+        '<td class="pysym-name">' + esc(r.name) + '</td>' +
+        '<td class="pysym-desc">' + fmt(r.desc) + (r.tip ? '<div class="pysym-tip">注意：' + fmt(r.tip) + '</div>' : '') + '</td>' +
+        '<td class="pysym-ex">' + exHtml + outHtml + '</td>' +
+      '</tr>';
+    }).join('');
+    return '<section class="pysym-group">' +
+      '<h2 class="pysym-h"><span>' + esc(cat) + '</span><em>' + rs.length + ' 条</em></h2>' +
+      '<div class="pysym-scroll"><table class="pysym-table">' +
+        '<thead><tr><th>符号 / 函数</th><th>名称</th><th>用途详解</th><th>示例 → 结果</th></tr></thead>' +
+        '<tbody>' + body + '</tbody>' +
+      '</table></div>' +
+    '</section>';
+  }).join('');
+}
+
+function refreshPySymbols() {
+  var res = pySymbolMatches();
+  var listEl = document.getElementById('pysym-list');
+  var countEl = document.getElementById('pysym-count');
+  if (listEl) listEl.innerHTML = renderPySymbolGroups();
+  if (countEl) countEl.innerHTML = '共匹配 <b>' + res.length + '</b> 条符号 / 函数';
+  Array.prototype.forEach.call(document.querySelectorAll('.pysym-cat'), function (b) {
+    b.classList.toggle('active', (b.dataset.cat || '') === pySymCat);
+  });
+}
+
+function renderPySymbols() {
+  var all = pySymbolsList();
+  var res = pySymbolMatches();
+  var cats = pySymbolCats();
+  var segs = '<button type="button" class="pysym-cat' + (!pySymCat ? ' active' : '') + '" data-act="py-sym-cat" data-cat="">全部</button>' +
+    cats.map(function (c) {
+      return '<button type="button" class="pysym-cat' + (pySymCat === c ? ' active' : '') + '" data-act="py-sym-cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  return '<header class="page-head">' +
+      '<div class="head-topline"><span class="eyebrow">Python 符号与函数</span><span class="pill">' + all.length + ' 条 · ' + cats.length + ' 类</span></div>' +
+      '<h1 class="large-title">符号函数，查清楚</h1>' +
+      '<p class="page-desc">运算符、内置函数、字符串 / 列表 / 元组 / 字典 / 集合方法和常用模块一页速查：每条都有用途说明、示例结果与易错提醒。表格可左右滑动查看。</p>' +
+    '</header>' +
+    notesModeSwitch() +
+    '<label class="search-box"><span>' + ic('search', 18) + '</span>' +
+      '<input id="py-sym-search" type="search" placeholder="搜索符号或函数，如：//、len、split、字典" value="' + esc(pySymQuery) + '" autocomplete="off" enterkeyhint="search" aria-label="搜索符号与函数">' +
+    '</label>' +
+    '<div class="seg-scroll"><div class="seg" role="tablist" aria-label="按类别筛选符号与函数">' + segs + '</div></div>' +
+    '<div class="note-summary" id="pysym-count" aria-live="polite">共匹配 <b>' + res.length + '</b> 条符号 / 函数</div>' +
+    '<div id="pysym-list" class="pysym-list">' + renderPySymbolGroups() + '</div>' +
+    FOOT;
 }
 
 function tbBlocks(blocks) {
@@ -5015,7 +7633,7 @@ function renderNotes() {
   return '<header class="page-head">' +
       '<div class="head-topline"><span class="eyebrow">知识点速记</span><span class="pill">' + KNOW_TOPIC_COUNT + ' 个主题</span></div>' +
       '<h1 class="large-title">把知识点过一遍</h1>' +
-      '<p class="page-desc">先看高频结论，想读课文就切到“课本精读”。搜索关键词或按章节筛选，展开后考前快速回忆。</p>' +
+      '<p class="page-desc">先看高频结论；想读课文、看课本实例或查符号函数，切换顶部的模式。搜索关键词或按章节筛选，展开后考前快速回忆。</p>' +
     '</header>' +
     notesModeSwitch() +
     '<label class="search-box">' + ic('search', 18) +
@@ -5870,11 +8488,20 @@ function renderShell() {
   var body;
   if (tab === 'wrong') body = renderWrong();
   else if (tab === 'report') body = renderReport();
-  else if (tab === 'notes') body = notesView === 'textbook' ? renderTextbook() : renderNotes();
+  else if (tab === 'notes') {
+    if (notesView === 'textbook') body = renderTextbook();
+    else if (notesView === 'examples') body = renderPyExamples();
+    else if (notesView === 'symbols') body = renderPySymbols();
+    else body = renderNotes();
+  }
   else if (tab === 'big') body = renderBig();
   else if (tab === 'free') body = renderFree();
   else body = renderHome();
-  var pageCls = 'page page-' + tab + (tab === 'notes' && notesView === 'textbook' ? ' page-tb' : '');
+  var notesCls = '';
+  if (notesView === 'textbook') notesCls = ' page-tb';
+  else if (notesView === 'examples') notesCls = ' page-pyex';
+  else if (notesView === 'symbols') notesCls = ' page-pysym';
+  var pageCls = 'page page-' + tab + (tab === 'notes' ? notesCls : '');
   return '<main class="' + pageCls + '">' + body + tabbar() + '</main>';
 }
 
@@ -6468,15 +9095,16 @@ function onClick(e) {
     showToast('测试输入已清空');
     return;
   }
-  if (act === 'open-textbook') {
+  if (act === 'open-textbook' || act === 'open-pyex' || act === 'open-pysym') {
     if (bigBusy) { showToast('代码运行中，请稍候'); return; }
     clearTimer(); session = null; sheetOpen = false; dialog = null;
-    view = 'home'; tab = 'notes'; notesView = 'textbook'; textbookCh = 0; bigOut = null; bigBackCh = 0;
+    view = 'home'; tab = 'notes'; notesView = act === 'open-pyex' ? 'examples' : (act === 'open-pysym' ? 'symbols' : 'textbook'); textbookCh = 0; bigOut = null; bigBackCh = 0;
     render(); window.scrollTo(0, 0); return;
   }
   if (act === 'notes-mode') {
     if (bigBusy) { showToast('代码运行中，请稍候'); return; }
-    notesView = host.dataset.mode === 'textbook' ? 'textbook' : 'notes';
+    var nmode = host.dataset.mode;
+    notesView = (nmode === 'textbook' || nmode === 'examples' || nmode === 'symbols') ? nmode : 'notes';
     textbookCh = 0;
     render(); window.scrollTo(0, 0); return;
   }
@@ -6503,6 +9131,16 @@ function onClick(e) {
     refreshNotes();
     return;
   }
+  if (act === 'py-ex-ch') {
+    pyExCh = Number(host.dataset.ch) || 0;
+    refreshPyExamples();
+    return;
+  }
+  if (act === 'py-sym-cat') {
+    pySymCat = host.dataset.cat || '';
+    refreshPySymbols();
+    return;
+  }
   if (act === 'notes-clear') {
     notesQuery = '';
     var inp = document.getElementById('notes-search');
@@ -6518,6 +9156,14 @@ function onInput(e) {
   if (e.target && e.target.id === 'notes-search') {
     notesQuery = e.target.value || '';
     refreshNotes();
+  }
+  if (e.target && e.target.id === 'py-ex-search') {
+    pyExQuery = e.target.value || '';
+    refreshPyExamples();
+  }
+  if (e.target && e.target.id === 'py-sym-search') {
+    pySymQuery = e.target.value || '';
+    refreshPySymbols();
   }
   if (e.target && e.target.id === 'big-code' && bigCur) {
     saveBigCode(bigCur, e.target.value);
