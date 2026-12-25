@@ -1249,6 +1249,10 @@ pre.code{font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;backgro
 .code-notes code{font-family:var(--mono);font-size:.92em;padding:1px 5px;border-radius:5px;background:var(--fill)}
 .big-solution .fb-label{margin-top:12px}
 .big-solution .fb-exp{font-size:var(--fs-14);line-height:1.75}
+#pbig-section{scroll-margin-top:84px}
+.pbig-card{scroll-margin-top:84px}
+.pbig-card.pbig-focus{box-shadow:0 0 0 2px var(--blue),var(--shadow-card)}
+.pbig-card .exq-sum b{flex:1;min-width:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -7285,6 +7289,393 @@ var PY_EXAMQ = {
   ]
 };
 
+var PY_EXAM_BIG = [
+ {
+  "id": "ea1",
+  "type": "algo",
+  "no": 1,
+  "ch": 3,
+  "title": "百钱买百鸡",
+  "tag": "枚举 / 多重循环",
+  "prompt": "公鸡一值钱五，母鸡一值钱三，小鸡三只值钱一。百钱买百鸡，公鸡、母鸡、小鸡各多少只？用 Python 求出所有结果。",
+  "code": "# 公鸡最多20只，母鸡最多33只，小鸡数量由总数自动确定\nfor cock in range(0, 21):\n    for hen in range(0, 34):\n        chick = 100 - cock - hen\n        if chick % 3 == 0 and 5 * cock + 3 * hen + chick // 3 == 100:\n            print(f\"公鸡{cock}只，母鸡{hen}只，小鸡{chick}只\")",
+  "points": [
+   "用三重循环最直观，但第三重可以直接由 chick = 100 - cock - hen 算出，减少循环次数。",
+   "小鸡 3 只值 1 元，必须满足 chick % 3 == 0，再用 5*cock+3*hen+chick//3 == 100 验证钱数。",
+   "如果题目要求三种鸡都至少一只，再加入 cock > 0 and hen > 0 and chick > 0。"
+  ],
+  "analysis": "设公鸡、母鸡、小鸡分别为 cock、hen、chick。题目有两个约束：数量满足 `cock + hen + chick = 100`，钱数满足 `5*cock + 3*hen + chick/3 = 100`。先用两重循环枚举公鸡和母鸡：公鸡最多 20 只，母鸡最多 33 只；小鸡的数量由总数自动确定为 `chick = 100 - cock - hen`，不必再写第三重循环。最后检查小鸡数能否被 3 整除，以及总钱数是否为 100。使用 `//` 做整数除法，`%` 判断整除，避免出现半只鸡或小数。该枚举共约 21×34 次判断，很快就能求出所有解。",
+  "codeNotes": [
+   "`for cock in range(0, 21):`：枚举公鸡数量。公鸡 5 元一只，100 元最多买 20 只；`range(0,21)` 包含 0 到 20。",
+   "`for hen in range(0, 34):`：枚举母鸡数量。母鸡 3 元一只，100 元最多买 33 只；包含 0 到 33。",
+   "`chick = 100 - cock - hen`：由总数是 100 直接算出小鸡数量，减少一重循环。",
+   "`if chick % 3 == 0 and 5 * cock + 3 * hen + chick // 3 == 100:`：先检查小鸡数能被 3 整除，再检查总价是否为 100；两个条件用 `and` 同时满足才输出。",
+   "`print(f\"公鸡{cock}只，母鸡{hen}只，小鸡{chick}只\")`：用 f-string 把当前这组解格式化输出。"
+  ]
+ },
+ {
+  "id": "ea2",
+  "type": "algo",
+  "no": 2,
+  "ch": 3,
+  "title": "1、3、5、7、9 组成互不相同的三位数",
+  "tag": "排列 / 条件判断",
+  "prompt": "用 1、3、5、7、9 这五个数字，能组成多少个互不相同且无重复数字的三位数？每行输出 10 个数，并输出总数。",
+  "code": "digits = [1, 3, 5, 7, 9]\nnums = []\nfor a in digits:\n    for b in digits:\n        if b == a:\n            continue\n        for c in digits:\n            if c == a or c == b:\n                continue\n            nums.append(100 * a + 10 * b + c)\n\nfor i, n in enumerate(nums, 1):\n    print(n, end=\"\\n\" if i % 10 == 0 else \" \")\nif len(nums) % 10:\n    print()\nprint(\"总数：\", len(nums))",
+  "points": [
+   "百位、十位、个位分别从 digits 中取，遇到重复数字就 continue。",
+   "a 有 5 种取法，b 有 4 种，c 有 3 种，总共 5×4×3 = 60 个。",
+   "输出格式用 enumerate 控制每 10 个换行。"
+  ],
+  "analysis": "题目要求从 1、3、5、7、9 五个数字中选出三个不同的数字，分别作为百位、十位和个位。用三重循环依次枚举百位 a、十位 b、个位 c：如果 b 与 a 相同就跳过，如果 c 与 a 或 b 相同也跳过，这样保证三个数字互不相同。把 `100*a + 10*b + c` 加入结果列表。五个数字选三个并排列，一共有 5×4×3 = 60 个结果。输出时用 `enumerate(nums, 1)` 取得序号，每满 10 个就换行，最后再补一个换行并输出总数。",
+  "codeNotes": [
+   "`digits = [1, 3, 5, 7, 9]`：把五个可选数字放进列表，后面的循环直接遍历它。",
+   "`nums = []`：建立结果列表，用来收集所有符合要求的三位数。",
+   "`for a in digits:` / `for b in digits:` / `for c in digits:`：三层循环分别枚举百位、十位、个位。",
+   "`if b == a: continue`：如果十位和百位相同，跳过这一种情况，继续试下一个十位数字。",
+   "`if c == a or c == b: continue`：如果个位与百位或十位相同，跳过，保证三个数字互不相同。",
+   "`nums.append(100 * a + 10 * b + c)`：按十进制位权组合出三位数并加入结果列表。",
+   "`for i, n in enumerate(nums, 1):`：遍历结果；`i` 从 1 开始计数，用来控制每行输出 10 个数。",
+   "`print(n, end=\"\\n\" if i % 10 == 0 else \" \")`：每行第 10 个数后换行，其余用空格隔开；`end` 指定输出结尾。",
+   "`if len(nums) % 10: print()`：如果结果数量不是 10 的倍数，补一个换行，避免“总数”接在最后一行后面。",
+   "`print(\"总数：\", len(nums))`：输出总数 60。"
+  ]
+ },
+ {
+  "id": "ea3",
+  "type": "algo",
+  "no": 3,
+  "ch": 5,
+  "title": "输出 2~50 之间的所有素数",
+  "tag": "函数 / 循环 / 素数判定",
+  "prompt": "利用函数输出 2~50 之间所有的素数。",
+  "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef print_primes(start, end):\n    for n in range(start, end + 1):\n        if is_prime(n):\n            print(n, end=\" \")\n\nprint_primes(2, 50)",
+  "points": [
+   "素数：大于 1，且只有 1 和本身两个正因数。",
+   "试除只需到 √n：若 n 有大于 √n 的因数，必有一个小于 √n 的对应因数。",
+   "range(2, int(n ** 0.5) + 1) 一定要加 1，才能包含最接近 √n 的整数。"
+  ],
+  "analysis": "把“判断一个数是不是素数”和“输出一段范围内的素数”拆成两个函数。`is_prime(n)` 先排除小于 2 的数，再从 2 试除到 `int(n ** 0.5) + 1`；只要找到一个能整除 n 的因数，n 就不是素数，立即返回 False；循环结束没有找到因数，则返回 True。这里只试到根号 n，是因为如果 n 有大于根号的因数，必然还有一个小于根号的因数。`print_primes(start, end)` 遍历区间中的每个整数，调用 `is_prime`，是素数就输出。最后调用 `print_primes(2, 50)`，得到 2 到 50 之间的所有素数。",
+  "codeNotes": [
+   "`def is_prime(n):`：定义判断素数的函数，接收一个整数 n，返回 True 或 False。",
+   "`if n < 2: return False`：小于 2 的整数不是素数，直接返回 False。",
+   "`for i in range(2, int(n ** 0.5) + 1):`：从 2 试到根号 n；`n ** 0.5` 是 n 的平方根，`int(...) + 1` 保证能取到不超过根号 n 的最大整数。",
+   "`if n % i == 0: return False`：如果 n 能被 i 整除，说明找到了因数，n 不是素数。",
+   "`return True`：整个循环都没有找到因数，说明 n 是素数。",
+   "`def print_primes(start, end):`：定义输出区间素数的函数，start 和 end 是闭区间端点。",
+   "`for n in range(start, end + 1):`：遍历从 start 到 end 的所有整数，`end + 1` 保证 end 本身也被检查。",
+   "`if is_prime(n): print(n, end=\" \")`：调用上面的判断函数，是素数就输出，并用空格结尾让结果排成一行。",
+   "`print_primes(2, 50)`：主程序调用函数，输出 2 到 50 之间的全部素数。"
+  ]
+ },
+ {
+  "id": "ea4",
+  "type": "algo",
+  "no": 4,
+  "ch": 4,
+  "title": "斐波那契数列前 20 项",
+  "tag": "递推 / 列表",
+  "prompt": "斐波那契数列从 1、1 开始，之后每一项等于前两项之和。打印前 20 项，并输出第 20 项。",
+  "code": "fib = [1, 1]\nfor i in range(2, 20):\n    fib.append(fib[-1] + fib[-2])\nprint(fib)\nprint(\"第20项：\", fib[-1])",
+  "points": [
+   "前两项已知，从下标 2 开始循环到 19，共 18 次，得到 20 项。",
+   "fib[-1] 是最后一项，fib[-2] 是倒数第二项。",
+   "若只求第 n 项，也可以只用 a, b = b, a + b 迭代，节省列表空间。"
+  ],
+  "analysis": "斐波那契数列的前两项固定为 1、1。先建立列表 `fib = [1, 1]`，再从索引 2 循环到 19：每次用最后一项 `fib[-1]` 和前一项 `fib[-2]` 相加，追加到列表末尾。循环结束时列表里正好有 20 项，最后输出整个列表，并用 `fib[-1]` 输出第 20 项。该写法用列表保存所有项，便于一次打印整组结果；核心递推关系是 `F(n) = F(n-1) + F(n-2)`。",
+  "codeNotes": [
+   "`fib = [1, 1]`：创建列表并放入前两项，索引 0 和 1 的值都是 1。",
+   "`for i in range(2, 20):`：从第 3 项（索引 2）开始，一共补齐到第 20 项（索引 19）。",
+   "`fib.append(fib[-1] + fib[-2])`：`fib[-1]` 是当前最后一项，`fib[-2]` 是倒数第二项，两者相加后用 `append` 追加到列表末尾。",
+   "`print(fib)`：输出包含前 20 项的完整列表。",
+   "`print(\"第20项：\", fib[-1])`：列表最后一项就是第 20 项，输出结果为 6765。"
+  ]
+ },
+ {
+  "id": "ea5",
+  "type": "algo",
+  "no": 5,
+  "ch": 3,
+  "title": "水仙花数",
+  "tag": "枚举 / 数位拆分",
+  "prompt": "输出 100~999 之间所有的水仙花数（各位数字的立方和等于该数本身），每行输出 5 个，并统计总数。",
+  "code": "nums = []\nfor n in range(100, 1000):\n    a = n // 100\n    b = n // 10 % 10\n    c = n % 10\n    if a ** 3 + b ** 3 + c ** 3 == n:\n        nums.append(n)\n\nfor i, n in enumerate(nums, 1):\n    print(n, end=\"\\n\" if i % 5 == 0 else \" \")\nif len(nums) % 5:\n    print()\nprint(\"总数：\", len(nums))",
+  "points": [
+   "三位数拆分：百位 n//100，十位 n//10%10，个位 n%10。",
+   "也可以用字符串逐位转 int：sum(int(d)**3 for d in str(n))。",
+   "常见答案：153、370、371、407，共 4 个。"
+  ],
+  "analysis": "水仙花数是一个三位数，它的各位数字的立方和等于它本身。循环 `range(100, 1000)` 枚举所有三位数。对每个数 n：百位用 `n // 100`，十位用 `n // 10 % 10`，个位用 `n % 10`。分别立方后相加，如果等于 n 就加入结果列表。最后用 `enumerate(nums, 1)` 控制每行输出 5 个，并统计总数。三位水仙花数共有 4 个：153、370、371、407。",
+  "codeNotes": [
+   "`nums = []`：准备一个列表保存找到的水仙花数。",
+   "`for n in range(100, 1000):`：枚举 100 到 999 的全部三位数。",
+   "`a = n // 100`：整除 100 得到百位数字。",
+   "`b = n // 10 % 10`：先整除 10 去掉个位，再对 10 取余得到十位数字。",
+   "`c = n % 10`：对 10 取余得到个位数字。",
+   "`if a ** 3 + b ** 3 + c ** 3 == n:`：计算三个数字的立方和，与原数比较；`** 3` 表示三次方。",
+   "`nums.append(n)`：满足条件时把 n 加入结果列表。",
+   "`for i, n in enumerate(nums, 1):`：遍历结果并用从 1 开始的编号控制输出格式。",
+   "`print(n, end=\"\\n\" if i % 5 == 0 else \" \")`：每行输出 5 个，满 5 个换行，否则用空格分隔。",
+   "`if len(nums) % 5: print()`：结果个数不是 5 的倍数时补一个换行。",
+   "`print(\"总数：\", len(nums))`：输出水仙花数的总个数。"
+  ]
+ },
+ {
+  "id": "ea6",
+  "type": "algo",
+  "no": 6,
+  "ch": 4,
+  "title": "列表排序与统计",
+  "tag": "排序 / 内置函数",
+  "prompt": "给定列表 data = [23, 5, 78, 12, 9, 45, 3, 67, 31, 18]。将其按升序排列，输出排序前和排序后的列表，并输出最大值、最小值和平均值。",
+  "code": "data = [23, 5, 78, 12, 9, 45, 3, 67, 31, 18]\nprint(\"排序前：\", data)\n\nsorted_data = sorted(data)          # 返回新列表，原列表不变\nprint(\"排序后：\", sorted_data)\nprint(\"最大值：\", max(data))\nprint(\"最小值：\", min(data))\nprint(\"平均值：\", sum(data) / len(data))",
+  "points": [
+   "sorted(data) 返回排好序的新列表；data.sort() 是原地排序，会直接修改 data。",
+   "max()、min()、sum()、len() 是常用内置函数，平均值 = 总和 / 个数。",
+   "若需要降序：sorted(data, reverse=True)。"
+  ],
+  "analysis": "题目要求对给定列表做升序排序，并统计最大值、最小值和平均值。`sorted(data)` 返回一个按升序排列的新列表，原列表 `data` 不变；如果直接用 `data.sort()` 则会在原地排序。统计部分使用内置函数 `max()`、`min()`、`sum()`，平均值用总和除以元素个数 `len(data)`。这组数据的排序结果为 `[3, 5, 9, 12, 18, 23, 31, 45, 67, 78]`，最大值 78，最小值 3，平均值 29.1。",
+  "codeNotes": [
+   "`data = [23, 5, 78, 12, 9, 45, 3, 67, 31, 18]`：创建原始数据列表。",
+   "`print(\"排序前：\", data)`：输出排序前的原列表，便于比较。",
+   "`sorted_data = sorted(data)`：调用内置 `sorted()` 得到升序的新列表，原列表保持不变。",
+   "`print(\"排序后：\", sorted_data)`：输出排序后的列表。",
+   "`print(\"最大值：\", max(data))`：使用 `max()` 找出列表中的最大值。",
+   "`print(\"最小值：\", min(data))`：使用 `min()` 找出列表中的最小值。",
+   "`print(\"平均值：\", sum(data) / len(data))`：`sum()` 求总和，`len()` 取个数，两者相除得到平均值。"
+  ]
+ },
+ {
+  "id": "ea7",
+  "type": "algo",
+  "no": 7,
+  "ch": 5,
+  "title": "最大公约数与最小公倍数",
+  "tag": "函数 / 辗转相除法",
+  "prompt": "编写函数 gcd_lcm(a, b)，接收两个正整数，返回它们的最大公约数和最小公倍数。主程序输入两个正整数，调用函数并输出结果。",
+  "code": "def gcd_lcm(a, b):\n    x, y = a, b\n    while y != 0:\n        x, y = y, x % y       # 辗转相除法\n    gcd = x\n    lcm = a // gcd * b        # 先除后乘，减少溢出风险\n    return gcd, lcm\n\na, b = map(int, input(\"请输入两个正整数（用空格分隔）：\").split())\ng, l = gcd_lcm(a, b)\nprint(f\"最大公约数：{g}，最小公倍数：{l}\")",
+  "points": [
+   "辗转相除：用较大数除以较小数，不断用余数替换，直到余数为 0，最后的除数就是最大公约数。",
+   "最小公倍数：两数之积除以最大公约数；写成 a // gcd * b 可避免中间结果过大。",
+   "函数返回两个值时实际返回一个元组，可用 g, l = gcd_lcm(a, b) 解包接收。"
+  ],
+  "analysis": "用辗转相除法求最大公约数：把 a、b 分别赋给 x、y；当 y 不为 0 时反复执行 `x, y = y, x % y`，每次用较小数替换 x，用余数替换 y；循环结束时 x 就是最大公约数。最小公倍数等于两数乘积除以最大公约数，写成 `a // gcd * b`，先整除再相乘可以避免中间结果不必要的增大。函数返回一个元组 `(gcd, lcm)`，主程序用 `map(int, input().split())` 读取两个整数，再解包接收结果并输出。",
+  "codeNotes": [
+   "`def gcd_lcm(a, b):`：定义函数，接收两个正整数 a 和 b。",
+   "`x, y = a, b`：复制一份工作变量，避免直接修改传入参数（整数本身也不可变，但这样更清楚）。",
+   "`while y != 0:`：只要除数 y 不为 0，就继续做辗转相除。",
+   "`x, y = y, x % y`：把原来的 y 变成新的 x，把 `x % y` 的余数变成新的 y；右边会先整体计算再同时赋值。",
+   "`gcd = x`：循环结束时 y 为 0，此时 x 是最大公约数。",
+   "`lcm = a // gcd * b`：先做整除再乘 b，利用 `a*b = gcd*lcm` 求最小公倍数，降低中间值过大的风险。",
+   "`return gcd, lcm`：返回两个结果，调用时会得到一个元组。",
+   "`a, b = map(int, input(...).split())`：读取一行输入，按空格拆分，用 `map(int, ...)` 转成整数并同时赋给 a、b。",
+   "`g, l = gcd_lcm(a, b)`：调用函数并把返回的元组解包到 g 和 l。",
+   "`print(f\"最大公约数：{g}，最小公倍数：{l}\")`：用 f-string 输出两个结果。"
+  ]
+ },
+ {
+  "id": "ed1",
+  "type": "design",
+  "no": 1,
+  "ch": 7,
+  "title": "场景一：职工信息的存储和读写",
+  "tag": "CSV 读写",
+  "prompt": "把工号/姓名/薪水三列写入 employees.csv，包含 1001 张三 9000、1002 王五 7800、1003 李四 8700、1004 田七 6500；再逐行读取并输出。",
+  "code": "import csv\n\nrows = [\n    {\"工号\": \"1001\", \"姓名\": \"张三\", \"薪水\": \"9000\"},\n    {\"工号\": \"1002\", \"姓名\": \"王五\", \"薪水\": \"7800\"},\n    {\"工号\": \"1003\", \"姓名\": \"李四\", \"薪水\": \"8700\"},\n    {\"工号\": \"1004\", \"姓名\": \"田七\", \"薪水\": \"6500\"},\n]\n\nwith open(\"employees.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    writer = csv.DictWriter(f, fieldnames=[\"工号\", \"姓名\", \"薪水\"])\n    writer.writeheader()\n    writer.writerows(rows)\n\nwith open(\"employees.csv\", \"r\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    reader = csv.DictReader(f)\n    for row in reader:\n        print(row[\"工号\"], row[\"姓名\"], row[\"薪水\"])",
+  "points": [
+   "写 CSV 时 newline='' 很关键，否则 Windows 下可能多出空行。",
+   "encoding='utf-8-sig' 让 Excel 打开中文不乱码。",
+   "DictWriter 用字典行写入；DictReader 读出来的每行也是字典，用表头作键。"
+  ],
+  "analysis": "本题演示如何用 CSV 文件保存和读取结构化数据。写入时，用 `csv.DictWriter` 按字段名写表头和数据行，字段顺序由 `fieldnames` 指定；打开文件时使用 `newline=\"\"` 可以避免 Windows 下产生多余空行，`encoding=\"utf-8-sig\"` 会写入 BOM，方便 Excel 正确识别中文。读取时，用 `csv.DictReader` 把每一行读成字典，然后按字段名取出工号、姓名和薪水并输出。整个过程用 `with open(...)` 自动关闭文件，发生异常时也能释放资源。",
+  "codeNotes": [
+   "`import csv`：导入 Python 标准库的 CSV 模块。",
+   "`rows = [...]`：把四条职工记录放进字典列表；每个字典的键就是 CSV 的列名。",
+   "`with open(\"employees.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:`：以写模式打开文件；`with` 确保退出代码块时自动关闭；`newline=\"\"` 用于正确处理换行，`utf-8-sig` 便于 Excel 显示中文。",
+   "`writer = csv.DictWriter(f, fieldnames=[\"工号\", \"姓名\", \"薪水\"])`：创建字典写入器，并指定列名和顺序。",
+   "`writer.writeheader()`：先写入表头行。",
+   "`writer.writerows(rows)`：把每条字典记录批量写入文件。",
+   "`with open(\"employees.csv\", \"r\", newline=\"\", encoding=\"utf-8-sig\") as f:`：以读模式重新打开刚写入的文件。",
+   "`reader = csv.DictReader(f)`：创建字典读取器，第一行会自动作为列名。",
+   "`for row in reader:`：逐行遍历，每次得到一个字典。",
+   "`print(row[\"工号\"], row[\"姓名\"], row[\"薪水\"])`：按列名取值并输出。"
+  ]
+ },
+ {
+  "id": "ed2",
+  "type": "design",
+  "no": 2,
+  "ch": 6,
+  "title": "场景二：简单员工管理系统（8000 / 100 / 3% / 3000+5%）",
+  "tag": "类 / 继承 / 多态",
+  "prompt": "公司有经理、技术人员、推销人员、销售经理；共有属性：姓名、级别、工号、月薪总额；新工号=现有最大工号+1；promote() 改变级别。经理 8000 元/月；技术 100 元/小时；推销 3% 提成；销售经理 3000 元/月+5% 提成。创建对象并输出信息。",
+  "code": "class Employee:\n    max_id = 1000\n\n    def __init__(self, name, level=\"初级\"):\n        Employee.max_id += 1\n        self.name = name\n        self.level = level\n        self.eid = str(Employee.max_id)\n        self.salary = 0\n\n    def promote(self, new_level):\n        self.level = new_level\n\n    def calc_salary(self):\n        return self.salary\n\n    def show(self):\n        print(f\"工号:{self.eid} 姓名:{self.name} 级别:{self.level} 类别:{type(self).__name__} 月薪:{self.calc_salary():.2f}\")\n\nclass Manager(Employee):\n    def calc_salary(self):\n        return 8000\n\nclass Technician(Employee):\n    def __init__(self, name, hours, level=\"初级\"):\n        super().__init__(name, level)\n        self.hours = hours\n    def calc_salary(self):\n        return self.hours * 100\n\nclass Salesperson(Employee):\n    def __init__(self, name, sales, level=\"初级\"):\n        super().__init__(name, level)\n        self.sales = sales\n    def calc_salary(self):\n        return self.sales * 0.03\n\nclass SalesManager(Employee):\n    def __init__(self, name, sales, level=\"初级\"):\n        super().__init__(name, level)\n        self.sales = sales\n    def calc_salary(self):\n        return 3000 + self.sales * 0.05\n\nstaff = [Manager(\"张经理\"), Technician(\"李技术\", 160), Salesperson(\"王销售\", 50000), SalesManager(\"赵经理\", 50000)]\nstaff[0].promote(\"高级\")\nfor person in staff:\n    person.show()",
+  "points": [
+   "Employee 负责共有属性、自动工号、promote() 和 show()；子类只需重写 calc_salary()。",
+   "Employee.max_id 是类属性，每次创建对象 +1；若已有员工数据，应先设成已有最大工号。",
+   "多态：show() 里调用 self.calc_salary()，运行时会找到各子类自己的算法。",
+   "销售经理继承 Employee 或 Salesperson 都可以；本题直接继承 Employee，单独实现 3000+5%。"
+  ],
+  "analysis": "这是一道面向对象综合题：Employee 是基类，保存姓名、级别、工号等共性属性，并定义 `promote()` 和 `calc_salary()` 等通用接口。类属性 `max_id` 被所有实例共享，初始化新员工时加 1，从而生成递增工号。Manager、Technician、Salesperson、SalesManager 继承 Employee，并分别重写 `calc_salary()` 实现不同薪资公式：经理固定 8000，技术员按小时数×100，推销员按销售额×3%，销售经理按 3000 + 销售额×5%。把不同子类对象放进同一个 `staff` 列表后循环调用 `show()`，体现多态：各自执行对应子类的薪资计算。",
+  "codeNotes": [
+   "`class Employee:`：定义基类，描述所有员工的共同属性和方法。",
+   "`max_id = 1000`：类属性，所有 Employee 实例共享，用来记录当前最大工号。",
+   "`Employee.max_id += 1`：每创建一个新员工就递增类属性；通过类名访问，避免只改到某个实例。",
+   "`self.name = name`、`self.level = level`：保存姓名和级别等实例属性；每个对象都有自己的一份。",
+   "`self.eid = str(Employee.max_id)`：把最新工号转成字符串并保存。",
+   "`def promote(self, new_level):`：定义晋升方法，修改当前对象的级别。",
+   "`def calc_salary(self): return self.salary`：基类提供默认的薪资计算接口，子类会重写。",
+   "`def show(self):`：输出员工的工号、姓名、级别、实际类型名和月薪；`type(self).__name__` 会得到具体子类的名字。",
+   "`class Manager(Employee):`：定义继承 Employee 的经理类。",
+   "`def calc_salary(self): return 8000`：重写为固定月薪 8000。",
+   "`super().__init__(name, level)`：子类构造函数先调用父类构造函数，完成姓名、级别、工号等公共属性的初始化。",
+   "`self.hours = hours` 与 `return self.hours * 100`：技术员保存工时并按每小时 100 元计算月薪。",
+   "`self.sales = sales` 与 `return self.sales * 0.03`：推销员保存销售额并按 3% 提成。",
+   "`return 3000 + self.sales * 0.05`：销售经理在 3000 元底薪基础上再拿销售额的 5%。",
+   "`staff = [Manager(...), ...]`：把不同子类的对象放进同一个列表，便于统一处理。",
+   "`staff[0].promote(\"高级\")`：调用继承来的方法，把第一个对象的级别改为高级。",
+   "`for person in staff: person.show()`：遍历列表并调用 show；由于 `calc_salary()` 被重写，每个对象会按自己的规则计算薪资。"
+  ]
+ },
+ {
+  "id": "ed3",
+  "type": "design",
+  "no": 3,
+  "ch": 7,
+  "title": "场景三：学生信息的存储和读写",
+  "tag": "CSV / 平均分",
+  "prompt": "把 4 名学生（学号 2023001~2023004，赵一 88、钱二 92、孙三 76、李四 85）写入 students.csv；逐行读取，输出每名学生并计算平均成绩。",
+  "code": "import csv\n\nstudents = [\n    {\"学号\": \"2023001\", \"姓名\": \"赵一\", \"成绩\": 88},\n    {\"学号\": \"2023002\", \"姓名\": \"钱二\", \"成绩\": 92},\n    {\"学号\": \"2023003\", \"姓名\": \"孙三\", \"成绩\": 76},\n    {\"学号\": \"2023004\", \"姓名\": \"李四\", \"成绩\": 85},\n]\n\nwith open(\"students.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    writer = csv.DictWriter(f, fieldnames=[\"学号\", \"姓名\", \"成绩\"])\n    writer.writeheader()\n    writer.writerows(students)\n\nscores = []\nwith open(\"students.csv\", \"r\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    for row in csv.DictReader(f):\n        score = float(row[\"成绩\"])\n        scores.append(score)\n        print(row[\"学号\"], row[\"姓名\"], score)\n\nif scores:\n    print(\"平均成绩：\", sum(scores) / len(scores))",
+  "points": [
+   "读回来的成绩是字符串，求和前必须 float() 或 int() 转换。",
+   "平均分要在遍历结束后计算；考虑空列表的情况避免除以 0。",
+   "csv.DictReader 用表头作为键，列顺序变化也不易出错。"
+  ],
+  "analysis": "本题与职工 CSV 类似，但增加了数值统计。先把 4 名学生的记录写成 CSV；读取时用 `DictReader` 逐行取字典，成绩字段从 CSV 读出来是字符串，因此要用 `float(row[\"成绩\"])` 转成数值，才能正确求和。把每个成绩加入 `scores` 列表，同时输出学生信息；所有行处理完后用 `sum(scores) / len(scores)` 计算平均分。四名学生的成绩总和是 341，平均分为 85.25。",
+  "codeNotes": [
+   "`import csv`：导入 CSV 模块。",
+   "`students = [...]`：准备四名学生的字典列表，包含学号、姓名、成绩。",
+   "`with open(\"students.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:`：以写模式打开文件，处理换行和中文编码。",
+   "`writer = csv.DictWriter(f, fieldnames=[\"学号\", \"姓名\", \"成绩\"])`：创建字典写入器并指定列顺序。",
+   "`writer.writeheader()` 和 `writer.writerows(students)`：先写表头，再把四条记录写入文件。",
+   "`scores = []`：建立列表，用于保存读取出来的成绩。",
+   "`for row in csv.DictReader(f):`：用字典读取器逐行读取；每行自动变成一个以列名为键的字典。",
+   "`score = float(row[\"成绩\"])`：CSV 中的内容都是文本，必须转为浮点数才能计算平均分。",
+   "`scores.append(score)`：把当前学生的成绩保存进列表。",
+   "`print(row[\"学号\"], row[\"姓名\"], score)`：输出当前行学生的学号、姓名和成绩。",
+   "`if scores: print(\"平均成绩：\", sum(scores) / len(scores))`：在列表非空时求总分除以人数，输出平均分。"
+  ]
+ },
+ {
+  "id": "ed4",
+  "type": "design",
+  "no": 4,
+  "ch": 7,
+  "title": "场景四：商品销售数据的读写与统计",
+  "tag": "CSV / 销售额",
+  "prompt": "商品数据：A001 笔记本 单价12.5 数量20；A002 签字笔 单价3.0 数量50；A003 文件夹 单价8.0 数量15。写入 goods.csv；读取并计算每种商品销售额和所有商品总销售额。",
+  "code": "import csv\n\ngoods = [\n    {\"商品编号\": \"A001\", \"商品名称\": \"笔记本\", \"单价\": 12.5, \"数量\": 20},\n    {\"商品编号\": \"A002\", \"商品名称\": \"签字笔\", \"单价\": 3.0, \"数量\": 50},\n    {\"商品编号\": \"A003\", \"商品名称\": \"文件夹\", \"单价\": 8.0, \"数量\": 15},\n]\n\nwith open(\"goods.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    writer = csv.DictWriter(f, fieldnames=[\"商品编号\", \"商品名称\", \"单价\", \"数量\"])\n    writer.writeheader()\n    writer.writerows(goods)\n\ntotal = 0\nwith open(\"goods.csv\", \"r\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    for row in csv.DictReader(f):\n        price = float(row[\"单价\"])\n        qty = int(row[\"数量\"])\n        amount = price * qty\n        total += amount\n        print(row[\"商品编号\"], row[\"商品名称\"], \"销售额：\", amount)\n\nprint(\"总销售额：\", total)",
+  "points": [
+   "单价要 float()、数量要 int()，再计算 amount。",
+   "每行销售额 = 单价 × 数量；总销售额在循环中累加。",
+   "本题答案：笔记本 250.0，签字笔 150.0，文件夹 120.0，总计 520.0。"
+  ],
+  "analysis": "本题需要把商品单价和数量写入 CSV，再读回来计算销售额。写入阶段用 `DictWriter` 保存商品编号、名称、单价和数量。读取阶段要注意：CSV 里读出来的每个字段都是字符串，所以单价要用 `float()` 转换，数量要用 `int()` 转换；销售额 = 单价 × 数量，逐行累加到 `total`。三件商品的销售额分别是 250.0、150.0、120.0，总销售额 520.0。",
+  "codeNotes": [
+   "`import csv`：导入 CSV 模块。",
+   "`goods = [...]`：准备三条商品记录的字典列表，包含编号、名称、单价、数量。",
+   "`with open(\"goods.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:`：以写模式打开文件并正确设置换行和编码。",
+   "`writer = csv.DictWriter(f, fieldnames=[\"商品编号\", \"商品名称\", \"单价\", \"数量\"])`：定义写入的列名和顺序。",
+   "`writer.writeheader()`、`writer.writerows(goods)`：写入表头以及全部商品数据。",
+   "`total = 0`：创建累加器，用于保存所有商品的销售额总和。",
+   "`with open(\"goods.csv\", \"r\", newline=\"\", encoding=\"utf-8-sig\") as f:`：以读模式重新打开文件。",
+   "`for row in csv.DictReader(f):`：逐行读取，每行是包含列名对应值的字典。",
+   "`price = float(row[\"单价\"])`、`qty = int(row[\"数量\"])`：把文本字段转成浮点数和整数。",
+   "`amount = price * qty`：计算当前商品的销售额。",
+   "`total += amount`：把当前销售额累加到总和。",
+   "`print(...)`：依次输出商品编号、名称和当前销售额。",
+   "`print(\"总销售额：\", total)`：全部商品处理完后输出总销售额。"
+  ]
+ },
+ {
+  "id": "ed5",
+  "type": "design",
+  "no": 5,
+  "ch": 6,
+  "title": "场景五：简单员工管理系统（9000 / 200 / 3%）",
+  "tag": "类 / 继承",
+  "prompt": "与场景二同样的员工系统，但薪资标准改为：经理 9000 元/月；技术人员 200 元/小时；推销人员 3% 提成。注意原题同时出现“销售经理”字样，但本场景未给销售经理的工资规则；按已给的三类实现。",
+  "code": "class Employee:\n    max_id = 1000\n    def __init__(self, name, level=\"初级\"):\n        Employee.max_id += 1\n        self.eid = str(Employee.max_id)\n        self.name = name\n        self.level = level\n    def promote(self, new_level):\n        self.level = new_level\n    def calc_salary(self):\n        return 0\n    def show(self):\n        print(f\"工号:{self.eid} 姓名:{self.name} 级别:{self.level} 类别:{type(self).__name__} 月薪:{self.calc_salary():.2f}\")\n\nclass Manager(Employee):\n    def calc_salary(self):\n        return 9000\n\nclass Technician(Employee):\n    def __init__(self, name, hours, level=\"初级\"):\n        super().__init__(name, level)\n        self.hours = hours\n    def calc_salary(self):\n        return self.hours * 200\n\nclass Salesperson(Employee):\n    def __init__(self, name, sales, level=\"初级\"):\n        super().__init__(name, level)\n        self.sales = sales\n    def calc_salary(self):\n        return self.sales * 0.03\n\nstaff = [Manager(\"张经理\"), Technician(\"李技术\", 160), Salesperson(\"王销售\", 50000)]\nstaff[0].promote(\"高级\")\nfor person in staff:\n    person.show()",
+  "points": [
+   "工号、姓名、级别、promote()、show() 放在基类 Employee 中复用。",
+   "Manager/Technician/Salesperson 重写 calc_salary()，分别实现 9000、200×小时、3%×销售额。",
+   "如果考试要求销售经理，可仿照场景二增加 SalesManager 类；本题原文未给销售经理工资规则。"
+  ],
+  "analysis": "本题与场景二使用同一套类层次结构，只是薪资标准不同：经理固定 9000，技术员按每小时 200 元计算，推销员按销售额的 3% 提成。Employee 负责工号、姓名、级别和晋升等公共逻辑，三个子类只需重写自己的 `calc_salary()`。题目提到了销售经理，但本场景没有给出销售经理的工资规则，因此参考实现只创建已明确规则的三类员工，避免自行假设一个不符合题意的公式。",
+  "codeNotes": [
+   "`class Employee:`：定义员工基类。",
+   "`max_id = 1000`：所有对象共享的类属性，用于生成工号。",
+   "`Employee.max_id += 1`：新对象创建时工号自增。",
+   "`self.eid = str(Employee.max_id)`：把新工号转为字符串保存到实例属性。",
+   "`self.name = name`、`self.level = level`：保存姓名和级别。",
+   "`def promote(self, new_level):`：定义晋升方法，改变当前员工的级别。",
+   "`def calc_salary(self): return 0`：基类给出默认实现，具体金额由子类决定。",
+   "`class Manager(Employee):`：经理类继承 Employee。",
+   "`def calc_salary(self): return 9000`：经理月薪固定为 9000。",
+   "`super().__init__(name, level)`：在技术员/推销员构造函数中先初始化父类属性。",
+   "`self.hours = hours`、`return self.hours * 200`：技术员按小时计算，每小时 200 元。",
+   "`self.sales = sales`、`return self.sales * 0.03`：推销员按销售额 3% 提成。",
+   "`staff = [Manager(...), Technician(...), Salesperson(...)]`：创建三类员工对象放到列表里。",
+   "`staff[0].promote(\"高级\")`：演示调用继承来的晋升方法。",
+   "`for person in staff: person.show()`：统一循环调用，不同对象输出各自的薪资。"
+  ]
+ },
+ {
+  "id": "ed6",
+  "type": "design",
+  "no": 6,
+  "ch": 6,
+  "title": "场景六：银行账户类设计与继承",
+  "tag": "Account / Savings / Credit",
+  "prompt": "基类 Account：账号、户名、余额；方法 deposit(amount)、withdraw(amount)、show_info()。子类 SavingsAccount 增加利率，方法 add_interest()；子类 CreditAccount 增加透支额度，取款允许在额度内取款。创建对象并演示存款、取款、计息或透支取款。",
+  "code": "class Account:\n    def __init__(self, account_no, owner, balance=0):\n        self.account_no = account_no\n        self.owner = owner\n        self.balance = balance\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"存款金额必须大于0\")\n        self.balance += amount\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError(\"取款金额必须大于0\")\n        if amount > self.balance:\n            raise ValueError(\"余额不足\")\n        self.balance -= amount\n    def show_info(self):\n        print(f\"账号:{self.account_no} 户名:{self.owner} 余额:{self.balance:.2f}\")\n\nclass SavingsAccount(Account):\n    def __init__(self, account_no, owner, balance=0, rate=0.02):\n        super().__init__(account_no, owner, balance)\n        self.rate = rate\n    def add_interest(self):\n        interest = self.balance * self.rate\n        self.balance += interest\n        return interest\n\nclass CreditAccount(Account):\n    def __init__(self, account_no, owner, balance=0, overdraft=5000):\n        super().__init__(account_no, owner, balance)\n        self.overdraft = overdraft\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError(\"取款金额必须大于0\")\n        if amount > self.balance + self.overdraft:\n            raise ValueError(\"超过透支额度\")\n        self.balance -= amount\n\ns = SavingsAccount(\"S001\", \"张三\", 10000, 0.03)\nc = CreditAccount(\"C001\", \"李四\", 1000, 5000)\ns.show_info()\nc.show_info()\ns.deposit(2000)\ns.add_interest()\ns.withdraw(1000)\nc.withdraw(3000)\ns.show_info()\nc.show_info()",
+  "points": [
+   "Account 放公共属性和方法；SavingsAccount、CreditAccount 用 super().__init__() 初始化父类属性。",
+   "add_interest：interest = balance * rate，再 balance += interest。",
+   "CreditAccount 重写 withdraw()：可提取金额上限 = balance + overdraft，取款后余额可为负。",
+   "取款前检查金额合法性和额度；演示时可以捕获 ValueError 输出提示。"
+  ],
+  "analysis": "本题围绕银行账户的继承和多态展开。Account 基类封装账号、户名、余额，提供存款、取款和显示信息；存款和取款都先校验金额必须大于 0，普通账户取款时还要保证余额足够。SavingsAccount 继承 Account，新增利率和 `add_interest()`，把余额乘以利率得到的利息加到账户上。CreditAccount 也继承 Account，但重写 `withdraw()`：允许在余额加透支额度范围内取款，因此余额可能变成负数。最后创建储蓄账户和信用账户，演示存款、计息、取款和透支取款。",
+  "codeNotes": [
+   "`class Account:`：定义银行账户基类。",
+   "`def __init__(self, account_no, owner, balance=0):`：初始化账号、户名和余额；`balance=0` 是默认参数。",
+   "`self.account_no = account_no`、`self.owner = owner`、`self.balance = balance`：把三个属性保存到当前对象。",
+   "`def deposit(self, amount):`：定义存款方法。",
+   "`if amount <= 0: raise ValueError(...)`：金额不合法时抛出异常并给出原因。",
+   "`self.balance += amount`：把存款金额加到余额。",
+   "`def withdraw(self, amount):`：定义普通账户取款方法。",
+   "`if amount > self.balance: raise ValueError(\"余额不足\")`：普通账户取款不能超过当前余额。",
+   "`self.balance -= amount`：扣减取款金额。",
+   "`def show_info(self):`：定义显示账号信息的方法，使用 `:.2f` 保留两位小数。",
+   "`class SavingsAccount(Account):`：储蓄账户继承普通账户。",
+   "`super().__init__(account_no, owner, balance)`：调用父类构造函数，复用账号、户名、余额的初始化。",
+   "`self.rate = rate`：保存年利率（或题目约定的利率）。",
+   "`def add_interest(self):`：定义计算利息的方法。",
+   "`interest = self.balance * self.rate`：用当前余额乘以利率得到利息。",
+   "`self.balance += interest`、`return interest`：利息加入余额，并返回本次利息便于查看。",
+   "`class CreditAccount(Account):`：信用账户继承普通账户。",
+   "`self.overdraft = overdraft`：保存允许透支的额度。",
+   "`def withdraw(self, amount):`：重写取款方法，覆盖父类规则。",
+   "`if amount > self.balance + self.overdraft: raise ValueError(\"超过透支额度\")`：判断取款是否超过余额与额度之和。",
+   "`self.balance -= amount`：信用账户取款后余额可能为负数。",
+   "`s = SavingsAccount(...)`、`c = CreditAccount(...)`：分别创建储蓄账户和信用账户对象。",
+   "`s.deposit(2000)`、`s.add_interest()`、`s.withdraw(1000)`：依次演示储蓄账户的存款、计息、取款。",
+   "`c.withdraw(3000)`：在余额 1000、额度 5000 的条件下取 3000，演示透支。",
+   "`s.show_info()`、`c.show_info()`：输出操作后的账户情况。"
+  ]
+ }
+];
+
 var PY_DETAIL = {
  "c1-01": {
   "analysis": "Guido van Rossum（吉多·范罗苏姆）是 Python 的创始人，1989 年开始设计，1991 年发布第一个版本。James Gosling 是 Java 之父，Bjarne Stroustrup 设计了 C++，Dennis Ritchie 设计了 C 语言，因此选 A。"
@@ -10023,7 +10414,7 @@ function renderHome() {
       '</div>' +
     '</div>' +
     '<div class="hero-metrics">' +
-      '<div class="metric"><b>' + (BANK.length + BIG.length + pyExamQCount()) + '</b><span>题总量</span></div>' +
+      '<div class="metric"><b>' + (BANK.length + BIG.length + pyExamQCount() + pyExamBigCount()) + '</b><span>题总量</span></div>' +
       '<div class="metric"><b>5</b><span>覆盖章节</span></div>' +
       '<div class="metric"><b>' + ws + '</b><span>错题本</span></div>' +
     '</div>' +
@@ -10043,7 +10434,7 @@ function renderHome() {
             quickBtn('daily', 'spark', 'tone-orange', '每日一练', '随机 10 题 · 热身') +
             quickBtn('random', 'shuffle', 'tone-purple', '随机 30 题', '打乱题库 · 查漏补缺') +
             quickBtn('exam', 'clock', 'tone-blue', '综合小测', '10 题 · 限时 10 分钟') +
-            '<button type="button" class="quick" data-act="bank-open"><span class="tile tone-teal">' + ic('layers', 22) + '</span><span><b>全部题库</b><small>' + (BANK.length + BIG.length + pyExamQCount()) + ' 道 · 按题型查看</small></span></button>' +
+            '<button type="button" class="quick" data-act="bank-open"><span class="tile tone-teal">' + ic('layers', 22) + '</span><span><b>全部题库</b><small>' + (BANK.length + BIG.length + pyExamQCount() + pyExamBigCount()) + ' 道 · 按题型查看</small></span></button>' +
             '<button type="button" class="quick" data-act="tab" data-tab="big"><span class="tile tone-blue">' + ic('code', 22) + '</span><span><b>编程大题</b><small>' + BIG.length + ' 道 · 在线判分</small></span></button>' +
             '<button type="button" class="quick" data-act="examq-open"><span class="tile tone-orange">' + ic('flag', 22) + '</span><span><b>考点题型</b><small>' + pyExamQCount() + ' 道 · 多选判断填空</small></span></button>' +
           '</div>' +
@@ -10059,7 +10450,7 @@ function renderHome() {
         '<section class="section">' +
           '<div class="section-head"><h2 class="section-title">学习工具</h2><span class="section-note">按需取用</span></div>' +
           '<div class="tool-grid">' +
-            toolBtn('tab', 'big', 'code', 'tone-blue', '编程大题', BIG.length + ' 道 · 在线判分') +
+            toolBtn('tab', 'big', 'code', 'tone-blue', '编程大题', (BIG.length + pyExamBigCount()) + ' 道 · 判分 + 详解') +
             toolBtn('open-textbook', '', 'book', 'tone-orange', '课本精读', '5 章 · 课文与例题') +
             toolBtn('open-pyex', '', 'code', 'tone-purple', '课本实例', '58 例 · 题目 + 代码 + 解析') +
             toolBtn('open-pysym', '', 'layers', 'tone-teal', '符号函数', '156 条 · 用法与示例') +
@@ -10316,20 +10707,21 @@ function renderPySymbols() {
 function renderPyExam() {
   var ex = (typeof PY_EXAM !== 'undefined' && PY_EXAM) ? PY_EXAM : { types: [], chapters: [], algorithms: [], designs: [], tips: [] };
   var qd = pyExamQData();
+  var examBig = pyExamBigList();
   var typeMap = {
     '单选题': { act: 'start', attr: ' data-set="all"', count: BANK.length },
     '多选题': { act: 'examq-open', attr: ' data-type="multi"', count: (qd.multi || []).length },
     '判断题': { act: 'examq-open', attr: ' data-type="judge"', count: (qd.judge || []).length },
     '填空题': { act: 'examq-open', attr: ' data-type="fill"', count: (qd.fill || []).length },
-    '算法题': { act: 'examq-open', attr: ' data-type="algo"', count: (qd.algo || []).length },
-    '设计题': { act: 'examq-open', attr: ' data-type="design"', count: (qd.design || []).length }
+    '算法题': { act: 'big-exam-open', attr: ' data-type="algo"', count: examBig.filter(function (q) { return q.type === 'algo'; }).length, verb: '查看大题' },
+    '设计题': { act: 'big-exam-open', attr: ' data-type="design"', count: examBig.filter(function (q) { return q.type === 'design'; }).length, verb: '查看大题' }
   };
   var types = (ex.types || []).map(function (t, i) {
     var key = String(t.name || '').replace(/\s+/g, '');
     var lk = typeMap[key] || { act: 'examq-open', attr: '', count: pyExamQCount() };
     return '<button type="button" class="pex-type" data-act="' + lk.act + '"' + lk.attr + '>' +
       '<span class="pex-tno">' + (i + 1) + '</span><b>' + esc(t.name) + '</b><p>' + fmt(t.desc || '') + '</p>' +
-      '<span class="pex-go"><span>开始刷题 · ' + lk.count + ' 道</span>' + ic('chev', 16) + '</span></button>';
+      '<span class="pex-go"><span>' + (lk.verb || '开始刷题') + ' · ' + lk.count + ' 道</span>' + ic('chev', 16) + '</span></button>';
   }).join('');
   var chapters = (ex.chapters || []).map(function (c) {
     return '<details class="card pex-item"' + (c.ch === 1 ? ' open' : '') + '>' +
@@ -10337,26 +10729,32 @@ function renderPyExam() {
       '<div class="pex-body"><ul class="pex-points">' + (c.points || []).map(function (p) { return '<li>' + fmt(p) + '</li>'; }).join('') + '</ul></div>' +
     '</details>';
   }).join('');
-  var algorithms = (ex.algorithms || []).map(function (a) {
-    return '<details class="card pex-item">' +
-      '<summary class="pex-sum"><span class="pex-tag">' + esc(a.tag || '算法题') + '</span><b>' + esc(a.title) + '</b></summary>' +
-      '<div class="pex-body">' +
-        '<p class="pex-prompt">' + fmt(a.prompt || '') + '</p>' +
-        '<pre class="code pex-code">' + esc(a.code || '') + '</pre>' +
-        '<ul class="pex-points">' + (a.points || []).map(function (p) { return '<li>' + fmt(p) + '</li>'; }).join('') + '</ul>' +
-      '</div>' +
-    '</details>';
-  }).join('');
-  var designs = (ex.designs || []).map(function (a) {
-    return '<details class="card pex-item">' +
-      '<summary class="pex-sum"><span class="pex-tag">' + esc(a.tag || '设计题') + '</span><b>' + esc(a.title) + '</b></summary>' +
-      '<div class="pex-body">' +
-        '<p class="pex-prompt">' + fmt(a.prompt || '') + '</p>' +
-        '<pre class="code pex-code">' + esc(a.code || '') + '</pre>' +
-        '<ul class="pex-points">' + (a.points || []).map(function (p) { return '<li>' + fmt(p) + '</li>'; }).join('') + '</ul>' +
-      '</div>' +
-    '</details>';
-  }).join('');
+  var algorithms = examBig.filter(function (q) { return q.type === 'algo'; }).map(function (q) { return pyExamBigCard(q); }).join('');
+  if (!algorithms) {
+    algorithms = (ex.algorithms || []).map(function (a) {
+      return '<details class="card pex-item">' +
+        '<summary class="pex-sum"><span class="pex-tag">' + esc(a.tag || '算法题') + '</span><b>' + esc(a.title) + '</b></summary>' +
+        '<div class="pex-body">' +
+          '<p class="pex-prompt">' + fmt(a.prompt || '') + '</p>' +
+          '<pre class="code pex-code">' + esc(a.code || '') + '</pre>' +
+          '<ul class="pex-points">' + (a.points || []).map(function (p) { return '<li>' + fmt(p) + '</li>'; }).join('') + '</ul>' +
+        '</div>' +
+      '</details>';
+    }).join('');
+  }
+  var designs = examBig.filter(function (q) { return q.type === 'design'; }).map(function (q) { return pyExamBigCard(q); }).join('');
+  if (!designs) {
+    designs = (ex.designs || []).map(function (a) {
+      return '<details class="card pex-item">' +
+        '<summary class="pex-sum"><span class="pex-tag">' + esc(a.tag || '设计题') + '</span><b>' + esc(a.title) + '</b></summary>' +
+        '<div class="pex-body">' +
+          '<p class="pex-prompt">' + fmt(a.prompt || '') + '</p>' +
+          '<pre class="code pex-code">' + esc(a.code || '') + '</pre>' +
+          '<ul class="pex-points">' + (a.points || []).map(function (p) { return '<li>' + fmt(p) + '</li>'; }).join('') + '</ul>' +
+        '</div>' +
+      '</details>';
+    }).join('');
+  }
   var tips = (ex.tips || []).map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('');
   return '<header class="page-head">' +
       '<div class="head-topline"><span class="eyebrow">Python · 课程考核要点</span><span class="pill">' + (ex.types || []).length + ' 类题型 · ' + (ex.chapters || []).length + ' 章</span></div>' +
@@ -10470,12 +10868,12 @@ function renderPyExamQ() {
     FOOT + tabbar() + '</main>';
 }
 
-var PY_BANK_KIND_LABEL = { single: '单选', multi: '多选', judge: '判断', fill: '填空', algo: '算法', design: '设计', big: '编程' };
+var PY_BANK_KIND_LABEL = { single: '单选', multi: '多选', judge: '判断', fill: '填空', algo: '算法', design: '设计', big: '大题' };
 var PY_BANK_KIND_TONE = { single: 'blue', multi: 'purple', judge: 'orange', fill: 'teal', algo: 'green', design: 'purple', big: 'blue' };
 
 function pyBankCounts() {
   var d = pyExamQData();
-  var c = { all: 0, single: BANK.length, multi: (d.multi || []).length, judge: (d.judge || []).length, fill: (d.fill || []).length, algo: (d.algo || []).length, design: (d.design || []).length, big: BIG.length };
+  var c = { all: 0, single: BANK.length, multi: (d.multi || []).length, judge: (d.judge || []).length, fill: (d.fill || []).length, algo: (d.algo || []).length, design: (d.design || []).length, big: BIG.length + pyExamBigCount() };
   Object.keys(c).forEach(function (k) { if (k !== 'all') c.all += c[k]; });
   return c;
 }
@@ -10498,6 +10896,9 @@ function pyBankAllItems() {
   BIG.forEach(function (q) {
     items.push({ id: q.id, ch: q.ch, kind: 'big', title: q.title, tag: (q.pts || 0) + ' 分' });
   });
+  pyExamBigList().forEach(function (q) {
+    items.push({ id: q.id, ch: q.ch, kind: 'big', title: q.title, tag: (q.type === 'algo' ? '算法' : '设计') + ' · ' + (q.type === 'algo' ? '10' : '20') + ' 分' });
+  });
   return items;
 }
 
@@ -10505,7 +10906,7 @@ function renderPyBank() {
   var counts = pyBankCounts();
   var cur = bankKind === 'all' || counts[bankKind] ? bankKind : 'all';
   bankKind = cur;
-  var defs = [['all', '全部'], ['single', '单选'], ['multi', '多选'], ['judge', '判断'], ['fill', '填空'], ['algo', '算法'], ['design', '设计'], ['big', '编程']];
+  var defs = [['all', '全部'], ['single', '单选'], ['multi', '多选'], ['judge', '判断'], ['fill', '填空'], ['algo', '算法'], ['design', '设计'], ['big', '大题']];
   var segs = defs.map(function (x) {
     return '<button type="button" class="' + (cur === x[0] ? 'active' : '') + '" data-act="bank-type" data-type="' + x[0] + '">' + x[1] + ' ' + counts[x[0]] + '</button>';
   }).join('');
@@ -11269,23 +11670,54 @@ function bigRow(q, i) {
   '</button>';
 }
 
+function pyExamBigList() {
+  return (typeof PY_EXAM_BIG !== 'undefined' && PY_EXAM_BIG) ? PY_EXAM_BIG : [];
+}
+function pyExamBigCount() { return pyExamBigList().length; }
+function pyExamBigFind(id) {
+  var arr = pyExamBigList();
+  for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+  return null;
+}
+function pyExamBigCard(q) {
+  var kind = q.type === 'algo' ? 'algo' : 'design';
+  var label = kind === 'algo' ? '算法题' : '设计题';
+  return '<details class="card exq-item exq-detail pbig-card" data-qid="' + esc(q.id) + '" data-kind="' + kind + '">' +
+    '<summary class="exq-sum"><span class="exq-kind exq-' + kind + '">' + label + '</span><b>' + esc(q.title || '') + '</b></summary>' +
+    '<div class="exq-detail-body">' +
+      '<p class="exq-stem">' + fmt(q.prompt || '') + '</p>' +
+      '<div class="exq-code-label">参考代码</div>' +
+      '<pre class="code exq-code">' + esc(q.code || '') + '</pre>' +
+      '<div class="fb-label">详细解析</div><div class="fb-exp">' + fmt(q.analysis || '') + '</div>' +
+      codeNotesHtml(q.codeNotes) +
+      (q.points && q.points.length ? '<div class="fb-label">得分点 / 考点</div><ul class="exq-points">' + q.points.map(function (p) { return '<li>' + fmt(p) + '</li>'; }).join('') + '</ul>' : '') +
+    '</div>' +
+  '</details>';
+}
+
 function renderBigList() {
   var sm = bigSummary();
   var base = BIG.filter(function (q) { return q.group !== 'textbook'; });
   var tb = BIG.filter(function (q) { return q.group === 'textbook'; });
+  var examBig = pyExamBigList();
   var rows = base.map(bigRow).join('');
   var tbRows = tb.map(bigRow).join('');
+  var examRows = examBig.map(pyExamBigCard).join('');
   var tbNote = tb.length ? '<span class="section-note">来自教材实例与训练</span>' : '';
   return '<header class="page-head">' +
-      '<div class="head-topline"><span class="eyebrow">编程大题</span><span class="pill">' + sm.count + ' 道 · ' + sm.total + ' 分</span></div>' +
+      '<div class="head-topline"><span class="eyebrow">编程大题</span><span class="pill">' + sm.count + ' 道判分 · ' + examBig.length + ' 道解析</span></div>' +
       '<h1 class="large-title">把思路<br>写成代码</h1>' +
-      '<p class="page-desc">基础题加课本例题，全部支持在线运行。按得分点判分：代码结构和运行结果都能拿分，写错也能看到卡在哪。</p>' +
+      '<p class="page-desc">基础题和课本例题支持在线运行、按得分点判分；课程考核要点里的 7 道算法题、6 个设计题也都收在这里，展开就能看参考代码、详细解析和逐段代码说明。</p>' +
     '</header>' +
     '<section class="card big-hero">' +
       '<div class="big-hero-top"><span>当前最佳总分</span><b>' + sm.bestSum + '<small> / ' + sm.total + '</small></b></div>' +
       '<div class="bar"><i style="width:' + (sm.total ? Math.round(sm.bestSum * 100 / sm.total) : 0) + '%"></i></div>' +
-      '<p class="big-hero-note">已完成 ' + sm.done + ' / ' + sm.count + ' 道 · ' + base.length + ' 道基础 + ' + tb.length + ' 道课本例题。首次运行会加载 Python 运行环境（约 12 MB），需要联网，之后会走缓存。</p>' +
+      '<p class="big-hero-note">已完成 ' + sm.done + ' / ' + sm.count + ' 道 · ' + base.length + ' 道基础 + ' + tb.length + ' 道课本例题。' + (examBig.length ? '另有 ' + examBig.length + ' 道考点大题（参考解析）。' : '') + '首次运行会加载 Python 运行环境（约 12 MB），需要联网，之后会走缓存。</p>' +
     '</section>' +
+    (examBig.length ? '<section class="section" id="pbig-section">' +
+      '<div class="section-head"><h2 class="section-title">考核要点大题</h2><span class="section-note">7 算法 + 6 设计 · 展开看详解</span></div>' +
+      '<div class="exq-list exq-list-detail">' + examRows + '</div>' +
+    '</section>' : '') +
     '<section class="section">' +
       '<div class="section-head"><h2 class="section-title">基础大题</h2><span class="section-note">点开写代码</span></div>' +
       '<div class="card list-card">' + rows + '</div>' +
@@ -12010,9 +12442,22 @@ function onClick(e) {
     }
     if (bk === 'big') {
       if (bigBusy) { showToast('代码运行中，请稍候'); return; }
-      if (!BIG_BY_ID[bid]) return;
-      tab = 'big'; view = 'home'; bigCur = bid; bigOut = null; bigStdin = ''; bigBackCh = 0;
+      if (BIG_BY_ID[bid]) {
+        tab = 'big'; view = 'home'; bigCur = bid; bigOut = null; bigStdin = ''; bigBackCh = 0;
+        render(); window.scrollTo(0, 0);
+        return;
+      }
+      var ebig = pyExamBigFind(bid);
+      if (!ebig) return;
+      tab = 'big'; view = 'home'; bigCur = null; bigOut = null; bigStdin = ''; bigBackCh = 0;
       render(); window.scrollTo(0, 0);
+      setTimeout(function () {
+        var el = document.querySelector('.pbig-card[data-qid="' + bid + '"]');
+        if (!el) return;
+        el.open = true;
+        el.classList.add('pbig-focus');
+        el.scrollIntoView({ block: 'start' });
+      }, 60);
       return;
     }
     exqType = bk; exqFocus = bid; tab = 'home'; view = 'examq';
@@ -12027,6 +12472,16 @@ function onClick(e) {
     return;
   }
 
+  if (act === 'big-exam-open') {
+    clearTimer(); session = null; sheetOpen = false; dialog = null;
+    tab = 'big'; view = 'home'; bigCur = null; bigOut = null; bigStdin = ''; bigBackCh = 0;
+    render(); window.scrollTo(0, 0);
+    setTimeout(function () {
+      var sec = document.getElementById('pbig-section');
+      if (sec) sec.scrollIntoView({ block: 'start' });
+    }, 60);
+    return;
+  }
   if (act === 'examq-open') { clearTimer(); session = null; sheetOpen = false; dialog = null; exqType = host.dataset.type || 'all'; tab = 'home'; view = 'examq'; render(); window.scrollTo(0, 0); return; }
   if (act === 'examq-type') { exqType = host.dataset.type || 'all'; render(); window.scrollTo(0, 0); return; }
   if (act === 'examq-opt') { examqPick(host); return; }
