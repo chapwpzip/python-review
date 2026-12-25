@@ -1134,7 +1134,11 @@ pre.code{font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;backgro
 
 /* ---------- python exam points ---------- */
 .pex-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.pex-type{background:var(--surface);border:.5px solid rgba(60,60,67,.06);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-card)}
+.pex-type{display:block;width:100%;background:var(--surface);border:.5px solid rgba(60,60,67,.06);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-card);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pex-type:hover{border-color:rgba(0,122,255,.35);box-shadow:0 4px 18px rgba(0,122,255,.12)}
+.pex-type:active{transform:scale(.99)}
+.pex-go{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--blue);color:#fff;font-size:var(--fs-12);font-weight:600;line-height:1.2}
+.pex-go svg{flex:none}
 .pex-tno{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--blue-soft);color:var(--blue);align-items:center;justify-content:center;font-size:var(--fs-12);font-weight:700;margin-bottom:5px}
 .pex-type b{display:block;font-size:var(--fs-15);font-weight:600;margin-bottom:3px}
 .pex-type p{font-size:var(--fs-13);line-height:1.65;color:var(--muted);margin:0}
@@ -1226,6 +1230,17 @@ pre.code{font-family:var(--mono);font-size:var(--fs-13);line-height:1.65;backgro
 .exq-points{margin:10px 0 0;padding-left:20px;font-size:var(--fs-15);line-height:1.8;color:var(--label)}
 .exq-points li{margin:5px 0}
 .exq-points code{font-family:var(--mono);font-size:.92em;padding:1px 5px;border-radius:5px;background:var(--fill)}
+.bank-filter{margin-top:12px}
+.bank-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.bank-row{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:var(--surface);border:.5px solid rgba(60,60,67,.06);box-shadow:var(--shadow-card);font:inherit;color:inherit;cursor:pointer}
+.bank-row:active{transform:scale(.995)}
+.bank-badge{flex:none;font-size:11px;font-weight:600;border-radius:7px;padding:3px 7px;line-height:1.35}
+.bank-main{flex:1;min-width:0}
+.bank-title{display:block;font-size:var(--fs-14);font-weight:600;line-height:1.55;color:var(--label);overflow-wrap:anywhere}
+.bank-title code{font-family:var(--mono);font-size:.92em;padding:1px 4px;border-radius:4px;background:var(--fill)}
+.bank-meta{display:block;margin-top:2px;font-size:var(--fs-12);color:var(--muted)}
+.bank-arrow{flex:none;color:var(--muted);margin-top:4px}
+.exq-focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px rgba(0,122,255,.12)!important}
 @media (min-width:980px){
   .exq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 }
@@ -9884,6 +9899,8 @@ var pyExQuery = '';
 var pySymCat = '';
 var pySymQuery = '';
 var exqType = 'all';
+var exqFocus = '';
+var bankKind = 'all';
 var bigBackCh = 0;
 var openKnow = {};
 var _bigCache = null;
@@ -10026,7 +10043,7 @@ function renderHome() {
             quickBtn('daily', 'spark', 'tone-orange', '每日一练', '随机 10 题 · 热身') +
             quickBtn('random', 'shuffle', 'tone-purple', '随机 30 题', '打乱题库 · 查漏补缺') +
             quickBtn('exam', 'clock', 'tone-blue', '综合小测', '10 题 · 限时 10 分钟') +
-            quickBtn('all', 'layers', 'tone-teal', '全部 ' + BANK.length + ' 题', '完整过一遍题库') +
+            '<button type="button" class="quick" data-act="bank-open"><span class="tile tone-teal">' + ic('layers', 22) + '</span><span><b>全部题库</b><small>' + (BANK.length + BIG.length + pyExamQCount()) + ' 道 · 按题型查看</small></span></button>' +
             '<button type="button" class="quick" data-act="tab" data-tab="big"><span class="tile tone-blue">' + ic('code', 22) + '</span><span><b>编程大题</b><small>' + BIG.length + ' 道 · 在线判分</small></span></button>' +
             '<button type="button" class="quick" data-act="examq-open"><span class="tile tone-orange">' + ic('flag', 22) + '</span><span><b>考点题型</b><small>' + pyExamQCount() + ' 道 · 多选判断填空</small></span></button>' +
           '</div>' +
@@ -10298,8 +10315,21 @@ function renderPySymbols() {
 
 function renderPyExam() {
   var ex = (typeof PY_EXAM !== 'undefined' && PY_EXAM) ? PY_EXAM : { types: [], chapters: [], algorithms: [], designs: [], tips: [] };
+  var qd = pyExamQData();
+  var typeMap = {
+    '单选题': { act: 'start', attr: ' data-set="all"', count: BANK.length },
+    '多选题': { act: 'examq-open', attr: ' data-type="multi"', count: (qd.multi || []).length },
+    '判断题': { act: 'examq-open', attr: ' data-type="judge"', count: (qd.judge || []).length },
+    '填空题': { act: 'examq-open', attr: ' data-type="fill"', count: (qd.fill || []).length },
+    '算法题': { act: 'examq-open', attr: ' data-type="algo"', count: (qd.algo || []).length },
+    '设计题': { act: 'examq-open', attr: ' data-type="design"', count: (qd.design || []).length }
+  };
   var types = (ex.types || []).map(function (t, i) {
-    return '<div class="pex-type"><span class="pex-tno">' + (i + 1) + '</span><b>' + esc(t.name) + '</b><p>' + fmt(t.desc || '') + '</p></div>';
+    var key = String(t.name || '').replace(/\s+/g, '');
+    var lk = typeMap[key] || { act: 'examq-open', attr: '', count: pyExamQCount() };
+    return '<button type="button" class="pex-type" data-act="' + lk.act + '"' + lk.attr + '>' +
+      '<span class="pex-tno">' + (i + 1) + '</span><b>' + esc(t.name) + '</b><p>' + fmt(t.desc || '') + '</p>' +
+      '<span class="pex-go"><span>开始刷题 · ' + lk.count + ' 道</span>' + ic('chev', 16) + '</span></button>';
   }).join('');
   var chapters = (ex.chapters || []).map(function (c) {
     return '<details class="card pex-item"' + (c.ch === 1 ? ' open' : '') + '>' +
@@ -10331,11 +10361,11 @@ function renderPyExam() {
   return '<header class="page-head">' +
       '<div class="head-topline"><span class="eyebrow">Python · 课程考核要点</span><span class="pill">' + (ex.types || []).length + ' 类题型 · ' + (ex.chapters || []).length + ' 章</span></div>' +
       '<h1 class="large-title">考试要点，一次过</h1>' +
-      '<p class="page-desc">按课程考核要点整理：先看题型分布，再按章过考点；7 道算法题和 6 个设计场景都配代码与要点，另配 ' + pyExamQCount() + ' 道考点练习，适合考前查漏补缺。</p>' +
+      '<p class="page-desc">按课程考核要点整理：点下面任一题型卡片，可直接刷对应题目；也可以按章过考点；7 道算法题和 6 个设计场景都配代码与要点，适合考前查漏补缺。</p>' +
     '</header>' +
     notesModeSwitch() +
     '<section class="card exq-cta"><div class="exq-cta-copy"><b>配套题型练习</b><p>共 ' + pyExamQCount() + ' 题：多选、判断、填空当场判分，算法和设计带参考答案。</p></div><button type="button" class="btn primary sm" data-act="examq-open">去练习</button></section>' +
-    '<section class="section"><div class="section-head"><h2 class="section-title">题型分布</h2><span class="section-note">先知道怎么考</span></div><div class="pex-types">' + types + '</div></section>' +
+    '<section class="section"><div class="section-head"><h2 class="section-title">题型练习</h2><span class="section-note">点击题型直接刷题</span></div><div class="pex-types">' + types + '</div></section>' +
     '<section class="section"><div class="section-head"><h2 class="section-title">章节考点</h2><span class="section-note">按章复习</span></div>' + chapters + '</section>' +
     '<section class="section"><div class="section-head"><h2 class="section-title">算法题（每题 10 分）</h2><span class="section-note">' + (ex.algorithms || []).length + ' 道</span></div>' + algorithms + '</section>' +
     '<section class="section"><div class="section-head"><h2 class="section-title">设计题（每题 20 分）</h2><span class="section-note">' + (ex.designs || []).length + ' 个场景</span></div>' + designs + '</section>' +
@@ -10386,7 +10416,7 @@ function pyExamQCard(kind, q) {
 
 function pyExamQDetail(kind, q) {
   var label = kind === 'algo' ? '算法题' : '设计题';
-  return '<details class="card exq-item exq-detail" data-kind="' + kind + '">' +
+  return '<details class="card exq-item exq-detail" data-qid="' + esc(q.id) + '" data-kind="' + kind + '">' +
     '<summary class="exq-sum"><span class="exq-kind exq-' + kind + '">' + label + '</span><b>' + esc(q.title || '') + '</b></summary>' +
     '<div class="exq-detail-body">' +
       '<p class="exq-stem">' + fmt(q.prompt || '') + '</p>' +
@@ -10437,6 +10467,66 @@ function renderPyExamQ() {
     '</header>' +
     '<div class="seg-scroll exq-filter"><div class="seg" role="tablist" aria-label="按题型筛选">' + segs + '</div></div>' +
     sections +
+    FOOT + tabbar() + '</main>';
+}
+
+var PY_BANK_KIND_LABEL = { single: '单选', multi: '多选', judge: '判断', fill: '填空', algo: '算法', design: '设计', big: '编程' };
+var PY_BANK_KIND_TONE = { single: 'blue', multi: 'purple', judge: 'orange', fill: 'teal', algo: 'green', design: 'purple', big: 'blue' };
+
+function pyBankCounts() {
+  var d = pyExamQData();
+  var c = { all: 0, single: BANK.length, multi: (d.multi || []).length, judge: (d.judge || []).length, fill: (d.fill || []).length, algo: (d.algo || []).length, design: (d.design || []).length, big: BIG.length };
+  Object.keys(c).forEach(function (k) { if (k !== 'all') c.all += c[k]; });
+  return c;
+}
+
+function pyBankAllItems() {
+  var items = [], d = pyExamQData();
+  BANK.forEach(function (q) {
+    items.push({ id: q.id, ch: q.ch, kind: 'single', title: q.stem, tag: q.tag || '' });
+  });
+  ['multi', 'judge', 'fill'].forEach(function (kind) {
+    (d[kind] || []).forEach(function (q) {
+      items.push({ id: q.id, ch: q.ch, kind: kind, title: q.stem, tag: q.tag || '' });
+    });
+  });
+  ['algo', 'design'].forEach(function (kind) {
+    (d[kind] || []).forEach(function (q) {
+      items.push({ id: q.id, ch: q.ch, kind: kind, title: q.title, tag: q.tag || '' });
+    });
+  });
+  BIG.forEach(function (q) {
+    items.push({ id: q.id, ch: q.ch, kind: 'big', title: q.title, tag: (q.pts || 0) + ' 分' });
+  });
+  return items;
+}
+
+function renderPyBank() {
+  var counts = pyBankCounts();
+  var cur = bankKind === 'all' || counts[bankKind] ? bankKind : 'all';
+  bankKind = cur;
+  var defs = [['all', '全部'], ['single', '单选'], ['multi', '多选'], ['judge', '判断'], ['fill', '填空'], ['algo', '算法'], ['design', '设计'], ['big', '编程']];
+  var segs = defs.map(function (x) {
+    return '<button type="button" class="' + (cur === x[0] ? 'active' : '') + '" data-act="bank-type" data-type="' + x[0] + '">' + x[1] + ' ' + counts[x[0]] + '</button>';
+  }).join('');
+  var items = pyBankAllItems().filter(function (it) { return cur === 'all' || it.kind === cur; });
+  var rows = items.map(function (it) {
+    return '<button type="button" class="bank-row" data-act="bank-q" data-kind="' + it.kind + '" data-id="' + esc(it.id) + '">' +
+      '<span class="bank-badge tone-' + PY_BANK_KIND_TONE[it.kind] + '">' + PY_BANK_KIND_LABEL[it.kind] + '</span>' +
+      '<span class="bank-main"><span class="bank-title">' + fmt(it.title) + '</span>' +
+      '<span class="bank-meta">第 ' + it.ch + ' 章' + (it.tag ? ' · ' + esc(it.tag) : '') + '</span></span>' +
+      '<span class="bank-arrow">' + ic('chev', 18) + '</span></button>';
+  }).join('');
+  return '<main class="page page-bank">' +
+    '<div class="exq-nav"><button type="button" class="icon-btn" data-act="home" aria-label="返回练习">' + ic('back', 20) + '</button><span class="exq-nav-title">Python · 题库</span><span class="pill">' + counts.all + ' 道</span></div>' +
+    '<header class="page-head">' +
+      '<div class="head-topline"><span class="eyebrow">Python · 统一题库</span><span class="pill">' + counts.all + ' 道题</span></div>' +
+      '<h1 class="large-title">全部题目，都在这里</h1>' +
+      '<p class="page-desc">单选、多选、判断、填空、算法、设计和编程大题都已收入题库。点任意一题就能打开练习，也可以按题型筛选。</p>' +
+    '</header>' +
+    '<div class="seg-scroll bank-filter"><div class="seg" role="tablist" aria-label="按题型筛选题库">' + segs + '</div></div>' +
+    '<div class="note-summary" id="bank-count" aria-live="polite">当前显示 <b>' + items.length + '</b> 道题</div>' +
+    '<section class="bank-list" id="bank-list">' + (rows || '<div class="card pad">这个题型暂时没有题目</div>') + '</section>' +
     FOOT + tabbar() + '</main>';
 }
 
@@ -11691,6 +11781,7 @@ function render() {
     if (view === 'quiz') html = renderQuiz();
     else if (view === 'result') html = renderResult();
     else if (view === 'examq') html = renderPyExamQ();
+    else if (view === 'bank') html = renderPyBank();
     else html = renderShell();
     if (sheetOpen) html += renderSheet();
     if (dialog) html += renderDialog();
@@ -11907,7 +11998,36 @@ function onClick(e) {
   if (subject === 'math') { onMathClick(act, host, e); return; }
   if (subject === 'en') { onEnglishClick(act, host, e); return; }
 
-  if (act === 'examq-open') { clearTimer(); session = null; sheetOpen = false; dialog = null; exqType = 'all'; tab = 'home'; view = 'examq'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'bank-open') { clearTimer(); session = null; sheetOpen = false; dialog = null; bankKind = 'all'; tab = 'home'; view = 'bank'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'bank-type') { bankKind = host.dataset.type || 'all'; render(); window.scrollTo(0, 0); return; }
+  if (act === 'bank-q') {
+    var bk = host.dataset.kind, bid = host.dataset.id;
+    if (bk === 'single') {
+      var bq = BY_ID[bid];
+      if (!bq) return;
+      begin([bid], '单选 · 第 ' + bq.ch + ' 章', 'practice', 0, 'bank');
+      return;
+    }
+    if (bk === 'big') {
+      if (bigBusy) { showToast('代码运行中，请稍候'); return; }
+      if (!BIG_BY_ID[bid]) return;
+      tab = 'big'; view = 'home'; bigCur = bid; bigOut = null; bigStdin = ''; bigBackCh = 0;
+      render(); window.scrollTo(0, 0);
+      return;
+    }
+    exqType = bk; exqFocus = bid; tab = 'home'; view = 'examq';
+    render(); window.scrollTo(0, 0);
+    setTimeout(function () {
+      var el = document.querySelector('.exq-item[data-qid="' + bid + '"]');
+      if (!el) return;
+      if (el.tagName === 'DETAILS') el.open = true;
+      el.classList.add('exq-focus');
+      el.scrollIntoView({ block: 'center' });
+    }, 60);
+    return;
+  }
+
+  if (act === 'examq-open') { clearTimer(); session = null; sheetOpen = false; dialog = null; exqType = host.dataset.type || 'all'; tab = 'home'; view = 'examq'; render(); window.scrollTo(0, 0); return; }
   if (act === 'examq-type') { exqType = host.dataset.type || 'all'; render(); window.scrollTo(0, 0); return; }
   if (act === 'examq-opt') { examqPick(host); return; }
   if (act === 'examq-check') { examqCheck(host.dataset.qid); return; }
